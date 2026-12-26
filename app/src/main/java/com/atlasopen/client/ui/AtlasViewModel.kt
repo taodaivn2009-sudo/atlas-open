@@ -165,11 +165,11 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
             safeMode = state.bundle.settings.safeMode,
             mcInfo = state.mcInfo
         )
-        _uiState.update {
-            it.copy(
+        _uiState.update { ui ->
+            ui.copy(
                 statusBanner = result.fold(
                     onSuccess = {
-                        if (it.overlayGranted) "Đang mở Minecraft Bedrock + Atlas HUD Overlay..."
+                        if (ui.overlayGranted) "Đang mở Minecraft Bedrock + Atlas HUD Overlay..."
                         else "Đang mở Minecraft Bedrock (bật quyền Overlay để hiện HUD trong game)."
                     },
                     onFailure = { err -> err.message ?: "Không thể mở Minecraft." }
