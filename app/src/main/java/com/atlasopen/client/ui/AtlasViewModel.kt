@@ -161,7 +161,7 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { ui ->
             ui.copy(
                 statusBanner = result.fold(
-                    onSuccess = { "Đã xuất gói AtlasOpen_Visuals.mcpack sang Minecraft! Hãy bật trong Settings > Global Resources." },
+                    onSuccess = { "Đã xuất gói AtlasOpen_FullPack.mcaddon sang Minecraft! Bật cả Resource Pack & Behavior Pack trong thế giới của bạn." },
                     onFailure = { err -> err.message ?: "Không thể xuất gói .mcpack." }
                 )
             )

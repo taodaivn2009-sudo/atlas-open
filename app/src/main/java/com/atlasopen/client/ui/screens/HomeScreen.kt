@@ -238,8 +238,8 @@ fun HomeScreen(
             ) {
                 Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = AtlasAccent)
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("Gói Visual Mod (.mcpack)", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = AtlasTextPrimary)
-                    Text("Xuất Fullbright, Glint Color & Render Options trực tiếp vào Minecraft 1.26.71.1.", fontSize = 11.sp, color = AtlasTextSecondary)
+                    Text("Gói Full Mod Pack (.mcaddon)", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = AtlasTextPrimary)
+                    Text("Xuất RP + Script Engine (Fullbright, XYZ, Speed, Combo, Reach, TNT Timer, Item Counter, Death Waypoint) vào MC 1.26.71.1.", fontSize = 11.sp, color = AtlasTextSecondary)
                 }
                 FilledTonalButton(
                     onClick = { viewModel.applyVisualMcpack() },
