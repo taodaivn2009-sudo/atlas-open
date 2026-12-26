@@ -1,0 +1,1349 @@
+{
+  "enums": {
+    "camera_perspective": {
+      "first_person": "Góc nhìn thứ nhất",
+      "third_person_back": "Góc nhìn thứ ba (sau)",
+      "third_person_front": "Góc nhìn thứ ba (trước)"
+    }
+  },
+  "generic": {
+    "delete": "Xóa",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "yes": "Có",
+    "no": "Không",
+    "ok": "OK",
+    "done": "Xong",
+    "add": "Thêm",
+    "edit": "Sửa",
+    "reset": "Đặt lại",
+    "or": "hoặc",
+    "none": "Không có"
+  },
+  "color": {
+    "red": "Đỏ",
+    "green": "Xanh lá",
+    "blue": "Xanh dương"
+  },
+  "menu": {
+    "mods_settings": "Mod và Cài đặt",
+    "show_menu_hint": "Nhấn {} để mở menu Atlas",
+    "profiles": "Hồ sơ",
+    "shaders": "Shader",
+    "skins": "Skin & Hình khối",
+    "shaders_screen": {
+      "load_from_packs": "Tải shader material.bin từ gói tài nguyên",
+      "detail": "v{} · {} vật liệu",
+      "detail_one": "v{} · 1 vật liệu",
+      "working": "Hoạt động",
+      "broken": "Lỗi",
+      "unknown": "Không rõ",
+      "empty": "Không có gói tài nguyên toàn cục nào đang bật chứa shader material.bin.",
+      "footer": "Bật hoặc tắt gói shader trong Cài đặt > Tài nguyên toàn cục."
+    },
+    "skins_screen": {
+      "load_custom_geometry": "Tải hình khối tùy chỉnh từ gói skin",
+      "detail": "v{} · {} skin",
+      "detail_one": "v{} · 1 skin",
+      "detail_geometry": " · {} có hình khối tùy chỉnh",
+      "geometry_on": "4D",
+      "geometry_off": "Bị chặn",
+      "geometry_disabled": "Tắt 4D",
+      "empty": "Chưa tải gói skin nào. Mở Skin cổ điển trong Phòng thay đồ để tải gói skin của bạn.",
+      "footer": "Chọn một skin trong Phòng thay đồ."
+    },
+    "add_profile": "Thêm hồ sơ",
+    "profile_exists": "Đã có hồ sơ mang tên này. Hãy chọn tên khác.",
+    "profile_name_invalid": "Nhập tên hồ sơ từ 2 đến 29 chữ cái, số hoặc dấu cách.",
+    "search_modules": "Tìm kiếm module",
+    "client_settings": "Cài đặt Client",
+    "player_skins": "Skin người chơi",
+    "client_settings_description": "Cài đặt chung của client",
+    "keybind_selector_tip": "Nhấn một phím hoặc nút tay cầm",
+    "hud": {
+      "tip": "Chạm/nhấp và kéo để di chuyển mod",
+      "tip2": "Nhấn giữ/nhấp chuột phải để mở cài đặt mod",
+      "controller_tip": "D-Pad / Cần trái: chọn    LB / RB: chuyển    A: giữ    Y: cài đặt",
+      "controller_tip2": "X: cài đặt client    Start: hồ sơ    B: đóng",
+      "controller_tip3": "L3: shader    R3: skin & hình khối",
+      "controller_tip_grabbed": "D-Pad / Cần trái: di chuyển    LT: chỉnh tinh    A hoặc B: thả"
+    },
+    "upgrade_watermark": "Nâng cấp lên Premium để tắt watermark vĩnh viễn",
+    "upgrade_color_picker": "Nâng cấp lên Premium để chỉnh màu bằng bảng chọn màu",
+    "upgrade_unlock_mods": "Nâng cấp lên Premium",
+    "safe_mode_active": "Chế độ An toàn đang bật",
+    "enable_to_preview": "Bật để xem trước",
+    "import_profile": "Nhập",
+    "export_profile": "Xuất",
+    "change_key": "Đổi phím",
+    "waiting_for_key": "Đang chờ nhấn phím...",
+    "unbound": "Chưa gán",
+    "users_online": "Người dùng Atlas trực tuyến: {}"
+  },
+  "settings": {
+    "menu_key": {
+      "name": "Phím mở trình chỉnh sửa HUD"
+    },
+    "secondary_menu_key": {
+      "name": "Phím phụ mở Menu"
+    },
+    "mod_list_key": {
+      "name": "Phím mở Cài đặt Client"
+    },
+    "show_modules_everywhere": {
+      "name": "Hiện module trong mọi màn hình game"
+    },
+    "search_descriptions": {
+      "name": "Tìm kiếm cả mô tả module"
+    },
+    "hud_snap_lines": {
+      "name": "Căn dính theo đường lưới màn hình"
+    },
+    "hud_snap_modules": {
+      "name": "Căn dính theo các module khác"
+    },
+    "menu_button": {
+      "name": "Hiện nút mở menu Atlas",
+      "values": {
+        "hide": "Không bao giờ",
+        "menus": "Trong Menu",
+        "always": "Luôn luôn"
+      }
+    },
+    "menu_button_opacity": {
+      "name": "Độ mờ nút menu Atlas"
+    },
+    "disable_vsync": {
+      "name": "Mở khóa giới hạn FPS"
+    },
+    "performance_mode": {
+      "name": "Chế độ Hiệu năng"
+    },
+    "send_user_presence": {
+      "name": "Hiển thị với người khác rằng bạn dùng Atlas Client"
+    },
+    "show_online_users": {
+      "name": "Hiện số người dùng Atlas đang trực tuyến"
+    },
+    "disable_watermark": {
+      "name": "Tắt watermark trong game"
+    },
+    "menu_blur": {
+      "name": "Làm mờ nền Menu"
+    },
+    "menu_blur_intensity": {
+      "name": "Cường độ làm mờ Menu"
+    },
+    "menu_layout": {
+      "name": "Bố cục Menu",
+      "values": {
+        "auto": "Tự động",
+        "compact": "Thu gọn",
+        "expanded": "Mở rộng"
+      }
+    },
+    "ui_scale": {
+      "name": "Tỉ lệ giao diện Atlas"
+    },
+    "ui_click_sounds": {
+      "name": "Âm thanh nhấn trong giao diện"
+    },
+    "language": {
+      "name": "Ngôn ngữ",
+      "values": {
+        "system": "Mặc định hệ thống"
+      }
+    }
+  },
+  "shared_settings": {
+    "text_size": {
+      "name": "Cỡ chữ"
+    },
+    "rounding": {
+      "name": "Bo góc"
+    },
+    "opacity": {
+      "name": "Độ mờ"
+    },
+    "border": {
+      "name": "Viền"
+    },
+    "scale": {
+      "name": "Tỉ lệ"
+    },
+    "precision": {
+      "name": "Số chữ số thập phân"
+    },
+    "text": {
+      "name": "Văn bản"
+    },
+    "prefix": {
+      "name": "Tiền tố"
+    },
+    "suffix": {
+      "name": "Hậu tố"
+    },
+    "width": {
+      "name": "Chiều rộng"
+    },
+    "height": {
+      "name": "Chiều cao"
+    },
+    "minecraft_font": {
+      "name": "Dùng phông chữ Minecraft"
+    },
+    "padding_x": {
+      "name": "Đệm ngang (X)"
+    },
+    "padding_y": {
+      "name": "Đệm dọc (Y)"
+    },
+    "button_text": {
+      "name": "Chữ trên nút"
+    },
+    "hide_element": {
+      "name": "Ẩn"
+    },
+    "bar_visual": {
+      "name": "Chế độ thanh tiến trình",
+      "desc": "Hiển thị thanh tiến trình thay vì phần trăm dạng chữ."
+    },
+    "bar_horizontal": {
+      "name": "Nằm ngang",
+      "desc": "Lấp đầy thanh từ trái sang phải thay vì từ dưới lên trên."
+    },
+    "bar_fill": {
+      "name": "Màu phần đầy",
+      "desc": "Màu của phần đã lấp đầy trên thanh."
+    },
+    "bar_background": {
+      "name": "Màu nền",
+      "desc": "Màu nền của thanh."
+    },
+    "bar_length": {
+      "name": "Chiều dài",
+      "desc": "Chiều dài của thanh theo hướng lấp đầy."
+    },
+    "bar_thickness": {
+      "name": "Độ dày",
+      "desc": "Độ dày của thanh vuông góc với hướng lấp đầy."
+    },
+    "bar_rounding": {
+      "name": "Bo góc",
+      "desc": "Độ bo tròn các góc của thanh."
+    },
+    "bar_padding": {
+      "name": "Khoảng đệm",
+      "desc": "Khoảng cách giữa nền và phần lấp đầy."
+    },
+    "key_bind": {
+      "name": "Phím bật/tắt"
+    },
+    "action_bind": {
+      "name": "Phím"
+    },
+    "background": {
+      "name": "Nền"
+    },
+    "background_color": {
+      "name": "Màu nền"
+    },
+    "text_color": {
+      "name": "Màu chữ"
+    },
+    "border_color": {
+      "name": "Màu viền"
+    },
+    "enabled": {
+      "name": "Đã bật"
+    },
+    "hud": {
+      "name": "HUD"
+    }
+  },
+  "mods": {
+    "auto_sprint": {
+      "name": "Tự động chạy nhanh",
+      "desc": "Tự động chạy nước rút khi di chuyển."
+    },
+    "no_disconnect": {
+      "name": "Không ngắt kết nối",
+      "desc": "Ngăn ngắt kết nối khi đưa ứng dụng chạy nền."
+    },
+    "cps_display": {
+      "name": "Hiển thị CPS",
+      "desc": "Hiển thị số lần nhấp mỗi giây (CPS) của bạn.",
+      "mode": {
+        "name": "Kiểu nhấp",
+        "values": {
+          "left": "Trái",
+          "right": "Phải",
+          "both": "Cả hai"
+        }
+      },
+      "attacks_for_left": {
+        "name": "Chỉ tính đòn tấn công là nhấp trái"
+      }
+    },
+    "break_indicator": {
+      "name": "Tiến độ đập khối",
+      "desc": "Hiển thị tiến độ khi bạn đang đập một khối.",
+      "last": {
+        "name": "Tiến độ gần nhất",
+        "desc": "Giữ lại tiến độ đập của khối vừa đào trước đó."
+      }
+    },
+    "bow_indicator": {
+      "name": "Thanh kéo cung",
+      "desc": "Hiển thị mức độ kéo của cung, nỏ hoặc đinh ba.",
+      "hide_when_charged": {
+        "name": "Ẩn khi kéo đầy",
+        "desc": "Ẩn chỉ báo khi cung đã được kéo đầy."
+      }
+    },
+    "player_tab": {
+      "name": "Danh sách người chơi",
+      "desc": "Hiển thị những người chơi trong thế giới hiện tại.",
+      "column_gap": {
+        "name": "Khoảng cách cột",
+        "desc": "Khoảng cách giữa các cột trong danh sách người chơi."
+      },
+      "hold": {
+        "name": "Hiện khi giữ phím",
+        "desc": "Chỉ hiển thị danh sách người chơi khi đang giữ phím đã gán."
+      }
+    },
+    "armor_hud": {
+      "name": "HUD Giáp",
+      "desc": "Hiển thị giáp và vật phẩm đang cầm trên tay ở HUD.",
+      "horizontal": {
+        "name": "Nằm ngang"
+      },
+      "durability": {
+        "name": "Hiện độ bền"
+      },
+      "adaptive_durability_color": {
+        "name": "Màu độ bền tự đổi"
+      },
+      "item_size": {
+        "name": "Kích thước vật phẩm"
+      }
+    },
+    "inventory_hud": {
+      "name": "HUD Túi đồ",
+      "desc": "Hiển thị túi đồ của bạn trên HUD.",
+      "background_style": {
+        "name": "Kiểu nền",
+        "desc": "Minecraft dùng kết cấu bảng và ô túi đồ của game. Cơ bản vẽ ô chữ nhật sáng hơn có viền sau mỗi ô.",
+        "values": {
+          "minecraft": "Minecraft",
+          "basic": "Cơ bản"
+        }
+      },
+      "show_hotbar": {
+        "name": "Hiện thanh vật phẩm",
+        "desc": "Hiển thị thêm thanh hotbar bên dưới túi đồ."
+      },
+      "show_counts": {
+        "name": "Hiện số lượng",
+        "desc": "Hiển thị số lượng xếp chồng trên mỗi vật phẩm."
+      },
+      "scale": {
+        "name": "Tỉ lệ",
+        "desc": "Kích thước hiển thị của túi đồ."
+      },
+      "minecraft_color": {
+        "name": "Màu Minecraft",
+        "desc": "Kiểu Minecraft: sắc màu phủ lên bảng và ô túi đồ."
+      },
+      "background_color": {
+        "name": "Màu nền",
+        "desc": "Kiểu Cơ bản: màu nền của bảng."
+      },
+      "slot_color": {
+        "name": "Màu ô",
+        "desc": "Kiểu Cơ bản: màu khung sáng hơn phía sau mỗi ô."
+      },
+      "outline_color": {
+        "name": "Màu viền",
+        "desc": "Kiểu Cơ bản: màu đường viền quanh ô."
+      }
+    },
+    "chunk_borders": {
+      "name": "Ranh giới Chunk",
+      "desc": "Hiển thị đường ranh giới giữa các chunk."
+    },
+    "fps_display": {
+      "name": "Hiển thị FPS",
+      "desc": "Hiển thị số khung hình mỗi giây (FPS) trên màn hình.",
+      "show_lows": {
+        "name": "Hiện FPS thấp nhất"
+      },
+      "lows_prefix": {
+        "name": "Tiền tố FPS thấp"
+      },
+      "lows_suffix": {
+        "name": "Hậu tố FPS thấp"
+      }
+    },
+    "frame_time_display": {
+      "name": "Thời gian khung hình",
+      "desc": "Hiển thị thời gian cần để kết xuất một khung hình.",
+      "interval": {
+        "name": "Chu kỳ cập nhật",
+        "desc": "Tần suất cập nhật thời gian khung hình (tính bằng ms)."
+      }
+    },
+    "clock": {
+      "name": "Đồng hồ",
+      "desc": "Hiển thị thời gian hiện tại.",
+      "twenty_four_hour_time": {
+        "name": "Định dạng 24 giờ",
+        "desc": "Hiển thị thời gian theo định dạng 24 giờ."
+      },
+      "date_format": {
+        "name": "Định dạng ngày",
+        "values": {
+          "mmddyyyy": "MM/DD/YYYY",
+          "ddmmyyyy": "DD/MM/YYYY",
+          "yyyymmdd": "YYYY/MM/DD"
+        }
+      },
+      "show_seconds": {
+        "name": "Hiện giây",
+        "desc": "Hiển thị giây trên đồng hồ."
+      },
+      "show_date": {
+        "name": "Hiện ngày",
+        "desc": "Hiển thị ngày hiện tại."
+      }
+    },
+    "fullbright": {
+      "name": "Sáng toàn phần",
+      "desc": "Làm thế giới sáng hoàn toàn (không áp dụng cho Vibrant Visuals).",
+      "gamma": {
+        "name": "Độ sáng (Gamma)"
+      }
+    },
+    "hitboxes": {
+      "name": "Khung va chạm (Hitbox)",
+      "desc": "Hiển thị vùng có thể đánh trúng của thực thể.",
+      "box_color": {
+        "name": "Màu khung"
+      },
+      "outline_thickness": {
+        "name": "Độ dày viền",
+        "desc": "Độ dày viền hitbox trong không gian thế giới, tối đa 1/4 khối. 0 giữ nguyên viền 1 px."
+      },
+      "players_only": {
+        "name": "Chỉ người chơi"
+      },
+      "show_eye_line": {
+        "name": "Hiện đường tầm mắt"
+      },
+      "eye_line_color": {
+        "name": "Màu đường tầm mắt"
+      },
+      "show_looking_at": {
+        "name": "Hiện hướng nhìn"
+      },
+      "looking_at_color": {
+        "name": "Màu hướng nhìn"
+      },
+      "bounding_box": {
+        "name": "Khung bao"
+      }
+    },
+    "ping_display": {
+      "name": "Hiển thị Ping",
+      "desc": "Hiển thị độ trễ (ping) khi kết nối vào máy chủ."
+    },
+    "quick_drop": {
+      "name": "Vứt nhanh",
+      "desc": "Vứt nhanh vật phẩm khi nhấn nút ở chế độ cảm ứng.",
+      "java_drop": {
+        "name": "Nhấn giữ để vứt (kiểu Java)"
+      }
+    },
+    "offhand_shortcut": {
+      "name": "Phím tắt tay phụ",
+      "desc": "Đổi vật phẩm đang chọn với vật phẩm ở tay phụ. Thế giới hoặc máy chủ cần bật thử nghiệm tay phụ."
+    },
+    "inventory_hotkeys": {
+      "name": "Phím tắt thanh vật phẩm",
+      "desc": "Các nút trên màn hình và phím tắt để chuyển nhanh từng ô hotbar.",
+      "slots": {
+        "slot_1": "Ô 1",
+        "slot_2": "Ô 2",
+        "slot_3": "Ô 3",
+        "slot_4": "Ô 4",
+        "slot_5": "Ô 5",
+        "slot_6": "Ô 6",
+        "slot_7": "Ô 7",
+        "slot_8": "Ô 8",
+        "slot_9": "Ô 9"
+      }
+    },
+    "quick_perspective": {
+      "name": "Đổi góc nhìn nhanh",
+      "desc": "Cho phép đổi góc nhìn nhanh khi chơi trên thiết bị cảm ứng.",
+      "quick_switch": {
+        "name": "Chuyển tạm thời",
+        "desc": "Tạm thời chuyển sang góc nhìn đã chọn khi đang giữ, rồi quay lại góc nhìn cũ."
+      },
+      "perspective": {
+        "name": "Góc nhìn",
+        "desc": "Góc nhìn sẽ chuyển sang khi giữ nút Chuyển tạm thời."
+      }
+    },
+    "speed_display": {
+      "name": "Hiển thị Tốc độ",
+      "desc": "Hiển thị tốc độ di chuyển của bạn."
+    },
+    "zoom": {
+      "name": "Thu phóng (Zoom)",
+      "desc": "Phóng to góc máy nhìn ra xa.",
+      "zoom_amount": {
+        "name": "Mức phóng to"
+      },
+      "animation": {
+        "name": "Hiệu ứng chuyển động",
+        "desc": "Bật hoặc tắt hiệu ứng mượt khi thu phóng."
+      },
+      "animation_speed": {
+        "name": "Tốc độ hiệu ứng",
+        "desc": "Tốc độ của hiệu ứng thu phóng."
+      },
+      "hold": {
+        "name": "Nhấn giữ"
+      },
+      "dpi_adjust": {
+        "name": "Điều chỉnh độ nhạy"
+      }
+    },
+    "command_shortcuts": {
+      "name": "Lệnh viết tắt",
+      "desc": "Lệnh rút gọn như /gms, /gmc, v.v.",
+      "alias": {
+        "name": "Từ viết tắt"
+      },
+      "replacement": {
+        "name": "Lệnh thay thế"
+      },
+      "shortcuts": {
+        "name": "Danh sách lệnh viết tắt"
+      }
+    },
+    "command_hotkey": {
+      "name": "Phím tắt Lệnh",
+      "desc": "Gán một lệnh Minecraft (/) hoặc Atlas (.) vào nút trên màn hình và phím bàn phím.",
+      "command": {
+        "name": "Lệnh"
+      },
+      "atlas_command": {
+        "name": "Chạy lệnh Atlas"
+      },
+      "hotkeys": {
+        "name": "Danh sách phím tắt lệnh"
+      }
+    },
+    "environment": {
+      "name": "Môi trường & Thời tiết",
+      "desc": "Tùy chỉnh hình ảnh môi trường, màu sương mù và thời tiết.",
+      "editing_time": {
+        "name": "Chỉnh thời gian"
+      },
+      "new_time": {
+        "name": "Thời gian"
+      },
+      "edit_weather": {
+        "name": "Chỉnh thời tiết"
+      },
+      "rain_amount": {
+        "name": "Mức độ mưa"
+      },
+      "thunderstorm_amount": {
+        "name": "Mức độ giông bão"
+      },
+      "editing_fog": {
+        "name": "Chỉnh sương mù"
+      },
+      "fog_color": {
+        "name": "Màu sương mù"
+      }
+    },
+    "coordinates_display": {
+      "name": "Tọa độ",
+      "desc": "Xem tọa độ hiện tại của người chơi."
+    },
+    "text_hotkey": {
+      "name": "Phím tắt Tin nhắn",
+      "desc": "Gán một tin nhắn chat vào nút trên màn hình và phím bàn phím.",
+      "hotkeys": {
+        "name": "Danh sách phím tắt tin nhắn"
+      }
+    },
+    "view_model": {
+      "name": "Góc nhìn Vật phẩm",
+      "desc": "Tùy chỉnh vị trí và kích thước vật phẩm cầm trên tay.",
+      "translation_x": {
+        "name": "Dịch chuyển X"
+      },
+      "translation_y": {
+        "name": "Dịch chuyển Y"
+      },
+      "translation_z": {
+        "name": "Dịch chuyển Z"
+      },
+      "rotation_x": {
+        "name": "Xoay X"
+      },
+      "rotation_y": {
+        "name": "Xoay Y"
+      },
+      "rotation_z": {
+        "name": "Xoay Z"
+      },
+      "scale_x": {
+        "name": "Tỉ lệ X"
+      },
+      "scale_y": {
+        "name": "Tỉ lệ Y"
+      },
+      "scale_z": {
+        "name": "Tỉ lệ Z"
+      },
+      "left_hand": {
+        "name": "Chế độ tay trái"
+      }
+    },
+    "hurt_cam": {
+      "name": "Tắt rung khi trúng đòn",
+      "desc": "Tắt hiệu ứng rung màn hình khi bị sát thương."
+    },
+    "server_display": {
+      "name": "Hiển thị Máy chủ",
+      "desc": "Hiển thị tên máy chủ đang chơi.",
+      "show_featured_name": {
+        "name": "Hiện tên máy chủ nổi bật"
+      },
+      "show_numeric_ip": {
+        "name": "Hiện địa chỉ IP số (x.x.x.x)"
+      },
+      "messages": {
+        "no_server": "Không có máy chủ"
+      }
+    },
+    "keystrokes": {
+      "name": "Hiển thị Phím bấm",
+      "desc": "Hiển thị các phím di chuyển và trạng thái nhấn.",
+      "keystroke_size": {
+        "name": "Kích thước phím"
+      },
+      "space_bar": {
+        "name": "Phím cách (Space)"
+      },
+      "space_bar_size": {
+        "name": "Chiều cao phím cách"
+      },
+      "unpressed_color": {
+        "name": "Màu khi chưa nhấn"
+      },
+      "pressed_color": {
+        "name": "Màu khi đang nhấn"
+      },
+      "unpressed_text_color": {
+        "name": "Màu chữ khi chưa nhấn"
+      },
+      "pressed_text_color": {
+        "name": "Màu chữ khi đang nhấn"
+      }
+    },
+    "cinematic_camera": {
+      "name": "Camera điện ảnh",
+      "desc": "Làm camera xoay mượt và điện ảnh như bản Java Edition.",
+      "intensity": {
+        "name": "Cường độ"
+      }
+    },
+    "gyro": {
+      "name": "Cảm biến xoay (Gyro)",
+      "desc": "Ngắm bằng cách xoay điện thoại hoặc tay cầm tương thích.",
+      "input_source": {
+        "name": "Nguồn đầu vào",
+        "desc": "Chọn loại thiết bị điều khiển ngắm bằng gyro.",
+        "values": {
+          "auto": "Tự động",
+          "phone": "Điện thoại",
+          "controller": "Tay cầm"
+        }
+      },
+      "device": {
+        "name": "Thiết bị Gyro",
+        "desc": "Chọn cảm biến gyro đang kết nối để sử dụng.",
+        "values": {
+          "auto": "Tự động"
+        }
+      },
+      "sensitivity": {
+        "name": "Độ nhạy",
+        "desc": "Tốc độ xoay tâm theo mỗi độ xoay thiết bị."
+      },
+      "vertical_ratio": {
+        "name": "Tỉ lệ trục dọc",
+        "desc": "Tốc độ ngắm dọc so với ngắm ngang."
+      },
+      "dynamic_sensitivity": {
+        "name": "Độ nhạy động",
+        "desc": "Tăng độ nhạy khi bạn xoay nhanh hơn."
+      },
+      "fast_sensitivity": {
+        "name": "Độ nhạy nhanh",
+        "desc": "Độ nhạy khi kích hoạt chế độ độ nhạy động."
+      },
+      "acceleration_start_speed": {
+        "name": "Tốc độ bắt đầu tăng tốc (độ/giây)",
+        "desc": "Tốc độ xoay bắt đầu tăng độ nhạy."
+      },
+      "acceleration_full_speed": {
+        "name": "Tốc độ đạt tăng tốc tối đa (độ/giây)",
+        "desc": "Tốc độ xoay đạt tới mức độ nhạy nhanh."
+      },
+      "deadzone_cutoff": {
+        "name": "Vùng chết (độ/giây)",
+        "desc": "Bỏ qua chuyển động gyro dưới tốc độ này."
+      },
+      "deadzone_recovery_width": {
+        "name": "Làm mượt vùng chết (độ/giây)",
+        "desc": "Làm mượt ranh giới của vùng chết."
+      },
+      "smoothing_time": {
+        "name": "Thời gian làm mượt (ms)",
+        "desc": "Ổn định các chuyển động ngắm nhỏ. Giá trị cao hơn sẽ tăng độ trễ."
+      },
+      "smoothing_bypass_speed": {
+        "name": "Ngưỡng bỏ làm mượt (độ/giây)",
+        "desc": "Giảm làm mượt khi xoay nhanh hơn."
+      },
+      "activation_mode": {
+        "name": "Chế độ kích hoạt",
+        "desc": "Điều khiển khi nào ngắm gyro hoạt động.",
+        "values": {
+          "toggle": "Bật/Tắt",
+          "hold_to_enable": "Giữ để bật",
+          "hold_to_pause": "Giữ để tạm dừng"
+        }
+      },
+      "calibrate": {
+        "name": "Hiệu chuẩn",
+        "desc": "Khắc phục trôi gyro trong phiên này (độ chính xác tùy thuộc cảm biến của máy)."
+      },
+      "measure_noise": {
+        "name": "Chẩn đoán",
+        "desc": "Đo độ trôi và nhiễu mà không thay đổi hiệu chuẩn."
+      },
+      "invert_horizontal": {
+        "name": "Đảo chiều ngang",
+        "desc": "Đảo ngược hướng ngắm ngang."
+      },
+      "invert_vertical": {
+        "name": "Đảo chiều dọc",
+        "desc": "Đảo ngược hướng ngắm dọc."
+      },
+      "messages": {
+        "calibration": {
+          "requires_enabled": "Hãy bật Gyro trước khi bắt đầu hiệu chuẩn.",
+          "prompt": "Đặt điện thoại hoặc tay cầm lên bề mặt phẳng và cố định.",
+          "diagnostics_prompt": "Đặt điện thoại hoặc tay cầm lên bề mặt phẳng và cố định.",
+          "success": "Hiệu chuẩn hoàn tất. Đã áp dụng bù trôi cho phiên chơi này.",
+          "failed_samples": "Hiệu chuẩn thất bại: không đủ mẫu gyro. Hãy thử lại.",
+          "failed_accelerometer_samples": "Hiệu chuẩn thất bại: không đủ mẫu kiểm tra chuyển động. Hãy thử lại.",
+          "failed_motion": "Hiệu chuẩn thất bại: thiết bị đã bị dịch chuyển. Giữ yên và thử lại.",
+          "failed_stability": "Hiệu chuẩn thất bại: chỉ số trôi không ổn định. Giữ yên thiết bị và thử lại.",
+          "verification_failed_samples": "Hiệu chuẩn thất bại: không đủ mẫu xác minh. Hiệu chuẩn cũ được giữ nguyên.",
+          "verification_failed_accelerometer_samples": "Hiệu chuẩn thất bại: không đủ mẫu kiểm tra chuyển động khi xác minh. Hiệu chuẩn cũ được giữ nguyên.",
+          "verification_failed_motion": "Hiệu chuẩn thất bại: thiết bị đã dịch chuyển khi xác minh. Hiệu chuẩn cũ được giữ nguyên.",
+          "verification_failed_stability": "Hiệu chuẩn thất bại: chỉ số xác minh không ổn định. Hiệu chuẩn cũ được giữ nguyên.",
+          "verification_failed_bias_mismatch": "Hiệu chuẩn thất bại: kết quả xác minh không khớp. Hiệu chuẩn cũ được giữ nguyên.",
+          "unexpected_failure": "Không thể hoàn tất hiệu chuẩn do mất trạng thái xác minh. Hiệu chuẩn cũ được giữ nguyên.",
+          "source_changed": "Nguồn gyro đã thay đổi hoặc ngắt kết nối nên phép đo bị hủy.",
+          "diagnostics_success": "Chẩn đoán Gyro đạt yêu cầu.",
+          "diagnostics_failed": "Chẩn đoán Gyro phát hiện vấn đề về cảm biến hoặc độ ổn định."
+        },
+        "unavailable": "Hiện không có cảm biến gyro khả dụng trên điện thoại hoặc tay cầm.",
+        "phone_unavailable": "Không tìm thấy cảm biến gyro trên điện thoại.",
+        "controller_unavailable": "Không tìm thấy cảm biến gyro trên tay cầm.",
+        "report": {
+          "verification_difference": "Chênh lệch độ trôi xác minh (X / Y / Z):",
+          "limit": "giới hạn:",
+          "accelerometer_sample_rate": "Tần số mẫu gia tốc kế:",
+          "accelerometer_samples": "Số mẫu gia tốc kế:",
+          "applied_correction": "Mức bù đã áp dụng (X / Y / Z):",
+          "motion_check": "Kiểm tra chuyển động:",
+          "gyro_and_accelerometer": "gyro + gia tốc kế",
+          "gyro_only": "chỉ gyro",
+          "stationary_noise": "Nhiễu khi đứng yên:",
+          "samples": "Số mẫu:",
+          "complete": "Chẩn đoán hoàn tất. Không có thay đổi hiệu chuẩn nào được áp dụng.",
+          "cause_both": "Nguyên nhân: chỉ số gyro và kiểm tra chuyển động biến động quá nhiều.",
+          "cause_motion_check": "Nguyên nhân: chỉ số kiểm tra chuyển động biến động quá nhiều.",
+          "cause_variation_and_movement": "Nguyên nhân: chỉ số gyro dao động mạnh và chuyển động quá lớn.",
+          "cause_variation": "Nguyên nhân: chỉ số gyro dao động quá mạnh.",
+          "cause_movement": "Nguyên nhân: chuyển động gyro quá lớn.",
+          "mean_acceleration": "Gia tốc trung bình (X / Y / Z):",
+          "acceleration_deviation": "Độ lệch RMS gia tốc:",
+          "gravity_error": "Sai số trọng lực trung bình:",
+          "peak_acceleration_error": "Sai số biên độ gia tốc cực đại:",
+          "acceleration_change": "Biến thiên gia tốc tối đa giữa hai khối liền kề:",
+          "mean_rate": "Tốc độ trung bình (X / Y / Z):",
+          "standard_deviation": "Độ lệch chuẩn (X / Y / Z):",
+          "peak_sample": "Mẫu cực đại (X / Y / Z):",
+          "peak_speed": "Tốc độ góc cực đại:",
+          "mean_change": "Biến thiên trung bình tối đa giữa hai khối liền kề (X / Y / Z):",
+          "sample_rate": "Tần số lấy mẫu:",
+          "few_samples": "Chẩn đoán không thu đủ mẫu gyro. Kết quả đo hiển thị bên dưới.",
+          "few_motion_check_samples": "Chẩn đoán không thu đủ mẫu kiểm tra chuyển động. Kết quả đo hiển thị bên dưới.",
+          "unstable": "Chỉ số trôi không ổn định. Kết quả đo hiển thị bên dưới.",
+          "moved": "Thiết bị đã di chuyển trong lúc chẩn đoán. Kết quả đo hiển thị bên dưới."
+        }
+      }
+    },
+    "haptics": {
+      "name": "Phản hồi rung",
+      "desc": "Thêm phản hồi rung cho các thao tác trong game.",
+      "vibrate_on_attack": {
+        "name": "Rung khi tấn công",
+        "desc": "Rung nhẹ khi bạn tấn công một thực thể."
+      },
+      "vibrate_while_breaking_blocks": {
+        "name": "Rung khi đập khối",
+        "desc": "Rung nhịp khi đào với cảm giác thay đổi theo loại khối."
+      },
+      "vibrate_while_charging_bow": {
+        "name": "Rung khi kéo cung",
+        "desc": "Tăng dần nhịp rung khi kéo cung, nỏ hoặc đinh ba."
+      },
+      "vibrate_on_damage": {
+        "name": "Rung khi nhận sát thương",
+        "desc": "Tạo xung rung rõ rệt khi bạn bị mất máu."
+      },
+      "vibrate_on_low_health": {
+        "name": "Rung khi máu thấp",
+        "desc": "Rung theo nhịp tim khi máu của bạn xuống mức nguy hiểm."
+      },
+      "low_health_threshold": {
+        "name": "Ngưỡng máu nhịp tim",
+        "desc": "Bắt đầu rung nhịp tim khi máu ở mức này hoặc thấp hơn. 2 điểm máu bằng 1 tim."
+      }
+    },
+    "crosshair": {
+      "name": "Tâm ngắm",
+      "desc": "Các tùy chọn liên quan đến tâm ngắm Minecraft.",
+      "red_when_entity_in_reach": {
+        "name": "Đỏ khi mục tiêu trong tầm đánh",
+        "desc": "Đổi tâm ngắm sang màu đỏ khi kẻ địch nằm trong tầm tấn công."
+      }
+    },
+    "reach_display": {
+      "name": "Hiển thị Tầm đánh",
+      "desc": "Hiển thị khoảng cách tầm đánh khi bạn tấn công thực thể."
+    },
+    "third_person_nametag": {
+      "name": "Bảng tên góc nhìn thứ ba",
+      "desc": "Hiển thị bảng tên của bạn ở góc nhìn thứ ba. Vào lại game để áp dụng."
+    },
+    "audio_subtitles": {
+      "name": "Phụ đề âm thanh",
+      "desc": "Hiển thị tên và hướng phát ra của các âm thanh trong game."
+    },
+    "freelook": {
+      "name": "Nhìn tự do (Freelook)",
+      "desc": "Cho phép nhìn xung quanh mà không làm xoay hướng nhân vật (góc nhìn 360°).",
+      "hold": {
+        "name": "Nhấn giữ"
+      }
+    },
+    "waypoints": {
+      "name": "Điểm đánh dấu (Waypoints)",
+      "desc": "Xem các điểm đánh dấu của client đặt ở bất cứ đâu. Dùng lệnh .waypoint trong chat để quản lý.",
+      "add_death_waypoint": {
+        "name": "Tạo điểm đánh dấu khi chết",
+        "desc": "Tự động tạo một điểm đánh dấu tại vị trí bạn chết."
+      },
+      "remove_death_waypoints_on_leave": {
+        "name": "Xóa điểm chết khi rời thế giới",
+        "desc": "Xóa các điểm đánh dấu vị trí chết của thế giới hiện tại khi bạn thoát ra."
+      },
+      "messages": {
+        "waypoint_already_exists": "Điểm đánh dấu này đã tồn tại",
+        "not_in_world": "Bạn phải ở trong một thế giới để tạo điểm đánh dấu"
+      }
+    },
+    "render_options": {
+      "name": "Tùy chọn Kết xuất",
+      "desc": "Điều chỉnh kết xuất để tăng hiệu năng. Có thể giúp tăng FPS.",
+      "disable_entities": {
+        "name": "Tắt kết xuất thực thể"
+      },
+      "disable_block_entities": {
+        "name": "Tắt kết xuất khối thực thể"
+      },
+      "disable_particles": {
+        "name": "Tắt hạt hiệu ứng (Particles)"
+      }
+    },
+    "block_overlay": {
+      "name": "Viền chọn khối",
+      "desc": "Thay đổi diện mạo viền chọn khối mặc định.",
+      "outline": {
+        "name": "Đường viền"
+      },
+      "outline_thickness": {
+        "name": "Độ dày viền",
+        "desc": "Độ dày đường viền khối trong không gian thế giới, tối đa 1/4 khối. 0 giữ nguyên viền 1 px."
+      },
+      "color": {
+        "name": "Màu 1"
+      },
+      "color2": {
+        "name": "Màu 2"
+      },
+      "color_wave": {
+        "name": "Sóng màu"
+      },
+      "color_wave_speed": {
+        "name": "Tốc độ sóng màu"
+      },
+      "render_through_blocks": {
+        "name": "Hiện viền xuyên khối"
+      }
+    },
+    "motion_blur": {
+      "name": "Làm mờ chuyển động",
+      "desc": "Tạo hiệu ứng mờ chuyển động trên màn hình. Đẹp nhất khi FPS cao và tắt VSync.",
+      "intensity": {
+        "name": "Cường độ"
+      },
+      "frame_blending": {
+        "name": "Làm mờ kiểu cũ",
+        "desc": "Dùng phương pháp trộn khung hình cũ thay vì làm mờ theo chuyển động camera."
+      },
+      "exclude_yourself": {
+        "name": "Loại trừ nhân vật của bạn",
+        "desc": "Không áp dụng mờ chuyển động lên nhân vật của bạn ở góc nhìn thứ ba."
+      }
+    },
+    "tnt_timer": {
+      "name": "Đếm ngược TNT",
+      "desc": "Hiển thị thời gian còn lại trước khi TNT phát nổ.",
+      "fg_color": {
+        "name": "Màu chữ nổi"
+      }
+    },
+    "auto_gg": {
+      "name": "Tự động GG",
+      "desc": "Tự gửi tin nhắn trong chat khi kết thúc minigame trên The Hive, CubeCraft, Lifeboat hoặc Galaxite.",
+      "text": {
+        "name": "Tin nhắn"
+      },
+      "messages": {
+        "invalid_text_length": "Tin nhắn AutoGG phải ngắn hơn 20 ký tự"
+      }
+    },
+    "auto_requeue": {
+      "name": "Tự động ghép trận lại",
+      "desc": "Tự động vào lại hàng chờ cùng minigame sau khi bị loại hoặc kết thúc trận trên The Hive và Galaxite.",
+      "on_elimination": {
+        "name": "Ghép lại khi bị loại"
+      },
+      "delay": {
+        "name": "Độ trễ (giây)"
+      }
+    },
+    "nickname": {
+      "name": "Biệt danh (Nickname)",
+      "desc": "Đặt biệt danh riêng cho bảng tên của bạn và trong khung chat.",
+      "nickname": {
+        "name": "Biệt danh"
+      }
+    },
+    "player_effect_hud": {
+      "name": "HUD Hiệu ứng thuốc",
+      "desc": "Hiển thị các hiệu ứng thuốc đang có trên HUD.",
+      "show_effect_names": {
+        "name": "Hiện tên hiệu ứng"
+      },
+      "hud_size": {
+        "name": "Kích thước HUD"
+      }
+    },
+    "paperdoll": {
+      "name": "Hình nhân HUD (Paper Doll)",
+      "desc": "Điều chỉnh vị trí và kích thước hình nhân vật trên HUD.",
+      "size": {
+        "name": "Tỉ lệ kích thước"
+      },
+      "always_show": {
+        "name": "Luôn hiển thị nhân vật"
+      }
+    },
+    "light_overlay": {
+      "name": "Lớp phủ Ánh sáng",
+      "desc": "Hiển thị vùng quái có thể sinh ra vào ban đêm (màu vàng) và mọi lúc (màu đỏ).",
+      "distance": {
+        "name": "Khoảng cách hiển thị"
+      }
+    },
+    "minimap": {
+      "name": "Bản đồ nhỏ (Minimap)",
+      "desc": "Hiển thị bản đồ thu nhỏ trên HUD.",
+      "size": {
+        "name": "Kích thước"
+      },
+      "zoom_out": {
+        "name": "Thu phóng"
+      },
+      "bg_opacity": {
+        "name": "Độ mờ nền"
+      },
+      "shading_enabled": {
+        "name": "Đổ bóng"
+      },
+      "show_chunk_borders": {
+        "name": "Hiện ranh giới Chunk",
+        "desc": "Hiển thị đường ranh giới chunk trên bản đồ nhỏ."
+      },
+      "player_heads": {
+        "name": "Đầu người chơi",
+        "desc": "Hiển thị người chơi khác bằng đầu skin kèm mũi tên hướng nhìn. Chỉ hoạt động ở thế giới cục bộ."
+      },
+      "mob_heads": {
+        "name": "Đầu sinh vật (Mob)",
+        "desc": "Hiển thị sinh vật gần đó bằng biểu tượng đầu từ gói tài nguyên của bạn. Chỉ hoạt động ở thế giới cục bộ."
+      }
+    },
+    "health_warn": {
+      "name": "Cảnh báo máu thấp",
+      "desc": "Hiển thị cảnh báo trên màn hình khi máu xuống dưới ngưỡng.",
+      "health_threshold": {
+        "name": "Ngưỡng máu"
+      },
+      "vignette_color": {
+        "name": "Màu viền cảnh báo"
+      },
+      "fade": {
+        "name": "Độ mờ vào trong"
+      }
+    },
+    "cps_limiter": {
+      "name": "Giới hạn CPS",
+      "desc": "Giới hạn số lần nhấp trung bình mỗi giây của bạn.",
+      "max_cps": {
+        "name": "CPS tối đa"
+      }
+    },
+    "direction_hud": {
+      "name": "HUD La bàn",
+      "desc": "Hiển thị hướng xoay của người chơi dạng la bàn.",
+      "fade_out_factor": {
+        "name": "Độ mờ hai đầu"
+      }
+    },
+    "dynamic_lighting": {
+      "name": "Ánh sáng động",
+      "desc": "Mô phỏng ánh sáng động từ vật phẩm cầm trên tay (không áp dụng cho Vibrant Visuals)."
+    },
+    "quick_hide_hud": {
+      "name": "Ẩn nhanh HUD",
+      "desc": "Bật và tắt ẩn HUD chỉ bằng một nút bấm.",
+      "hold": {
+        "name": "Nhấn giữ thay vì chạm để hiện lại HUD"
+      },
+      "hide_hand": {
+        "name": "Ẩn tay"
+      },
+      "hide_outline": {
+        "name": "Ẩn viền chọn khối"
+      },
+      "messages": {
+        "tip_hold": "Chạm & giữ tại đây hoặc nhấn nút quay lại để hiện HUD",
+        "tip_tap": "Chạm tại đây hoặc nhấn nút quay lại để hiện HUD"
+      }
+    },
+    "item_counter": {
+      "name": "Bộ đếm Vật phẩm",
+      "desc": "Hiển thị số lượng thuốc, mũi tên, pha lê End, v.v. trong túi đồ.",
+      "potions": {
+        "name": "Hiện Thuốc"
+      },
+      "arrows": {
+        "name": "Hiện Mũi tên"
+      },
+      "crystals": {
+        "name": "Hiện Pha lê End"
+      },
+      "totems": {
+        "name": "Hiện Totem"
+      },
+      "xp_bottles": {
+        "name": "Hiện Bình kinh nghiệm"
+      },
+      "overlay_color": {
+        "name": "Màu lớp phủ"
+      },
+      "always_show": {
+        "name": "Hiện cả khi bằng 0"
+      }
+    },
+    "debug_menu": {
+      "name": "Menu Gỡ lỗi (F3)",
+      "desc": "Hiển thị menu thông số chi tiết giống phím F3 bản Java Edition. Nhấn nút quay lại để tắt.",
+      "hide_mods": {
+        "name": "Ẩn các module"
+      }
+    },
+    "disable_ore_ui": {
+      "name": "Tắt giao diện OreUI",
+      "desc": "Dùng giao diện cổ điển trên các màn hình được hỗ trợ. Khởi động lại game để áp dụng.",
+      "play_screen": {
+        "name": "Màn hình Chơi",
+        "desc": "Dùng giao diện cổ điển cho màn hình thế giới, bạn bè và máy chủ."
+      },
+      "main_menu": {
+        "name": "Menu chính",
+        "desc": "Dùng giao diện menu chính cổ điển."
+      },
+      "create_world": {
+        "name": "Tạo thế giới",
+        "desc": "Dùng giao diện cổ điển cho màn hình tạo thế giới và mẫu."
+      },
+      "edit_world": {
+        "name": "Chỉnh sửa thế giới",
+        "desc": "Dùng giao diện cổ điển cho màn hình cài đặt thế giới."
+      },
+      "death_screen": {
+        "name": "Màn hình chết",
+        "desc": "Dùng màn hình chết cổ điển."
+      },
+      "bed_screen": {
+        "name": "Màn hình ngủ",
+        "desc": "Dùng màn hình ngủ cổ điển."
+      },
+      "settings_screens": {
+        "name": "Cài đặt",
+        "desc": "Dùng giao diện cài đặt cổ điển."
+      },
+      "realms_screens": {
+        "name": "Realms",
+        "desc": "Dùng giao diện Realms cổ điển."
+      },
+      "misc": {
+        "name": "Các màn hình khác",
+        "desc": "Dùng bản cổ điển cho mọi màn hình khác có hỗ trợ."
+      }
+    },
+    "combo_counter": {
+      "name": "Đếm Combo",
+      "desc": "Hiển thị chuỗi combo tấn công của bạn."
+    },
+    "fast_inventory": {
+      "name": "Mở túi đồ nhanh",
+      "desc": "Mở túi đồ ngay lập tức thay vì chờ máy chủ phản hồi, hữu ích khi ping cao.",
+      "ping_threshold": {
+        "name": "Kích hoạt khi ping trên"
+      }
+    },
+    "touch_controls_unlocker": {
+      "name": "Mở khóa Điều khiển cảm ứng",
+      "desc": "Gỡ bỏ các giới hạn trong màn hình tùy chỉnh nút cảm ứng.",
+      "unlock_top_zone": {
+        "name": "Mở khóa vùng trên cùng",
+        "desc": "Cho phép kéo nút vào vùng đỏ ở phía trên màn hình."
+      },
+      "unlock_opacity": {
+        "name": "Mở khóa độ mờ",
+        "desc": "Hạ độ mờ tối thiểu của nút từ 15% xuống 0%."
+      },
+      "unlock_size": {
+        "name": "Mở khóa kích thước",
+        "desc": "Tăng kích thước tối đa của nút lên 400%."
+      }
+    },
+    "invert_hotbar": {
+      "name": "Đảo chiều thanh vật phẩm",
+      "desc": "Xếp vật phẩm vào thanh hotbar từ phải sang trái khi nhặt hoặc chuyển nhanh."
+    },
+    "gui_scale_changer": {
+      "name": "Chỉnh tỉ lệ GUI",
+      "desc": "(CẢNH BÁO: Với màn hình cảm ứng, mod này có thể làm lệch chạm thanh hotbar! Vào lại game để đặt lại tỉ lệ GUI.) Thay đổi tỉ lệ GUI Minecraft theo giá trị tùy chỉnh.",
+      "gui_scale": {
+        "name": "Tỉ lệ GUI"
+      }
+    },
+    "movable_bossbar": {
+      "name": "Di chuyển Thanh máu Boss",
+      "desc": "Di chuyển thanh máu boss trong game."
+    },
+    "movable_scoreboard": {
+      "name": "Di chuyển Bảng điểm",
+      "desc": "Di chuyển bảng điểm (scoreboard) trong game."
+    },
+    "movable_chat": {
+      "name": "Di chuyển Khung chat",
+      "desc": "Di chuyển khung chat trong game."
+    },
+    "crystal_optimizer": {
+      "name": "Tối ưu Pha lê End",
+      "desc": "Xóa pha lê ngay lập tức khi bạn đánh thay vì chờ máy chủ phản hồi, rất hữu ích khi ping cao."
+    },
+    "item_physics": {
+      "name": "Vật lý Vật phẩm",
+      "desc": "Hiệu ứng vật lý chân thực cho các vật phẩm rơi trên đất.",
+      "disable_shadows": {
+        "name": "Tắt đổ bóng"
+      }
+    },
+    "air_swing": {
+      "name": "Vung tay vào không khí",
+      "desc": "Vung tay khi chạm vào không khí trên màn hình cảm ứng."
+    },
+    "shulker_preview": {
+      "name": "Xem trước Hộp Shulker",
+      "desc": "Hiển thị đồ bên trong hộp Shulker khi di chuột/chạm vào nó trong túi đồ.",
+      "messages": {
+        "contains": "Chứa {} ô vật phẩm"
+      }
+    },
+    "glint_color": {
+      "name": "Màu ánh sáng Phù phép",
+      "desc": "Tùy chỉnh màu sắc hiệu ứng lấp lánh của vật phẩm phù phép.",
+      "glint_color": {
+        "name": "Màu ánh sáng"
+      }
+    },
+    "slime_chunk_overlay": {
+      "name": "Lớp phủ Chunk Slime",
+      "desc": "Hiển thị lớp phủ trong game đánh dấu các chunk có thể sinh Slime.",
+      "render_radius": {
+        "name": "Bán kính hiển thị lớp phủ (tính theo chunk)"
+      },
+      "overlay_bottom": {
+        "name": "Độ cao Y bắt đầu khung lớp phủ"
+      },
+      "overlay_height": {
+        "name": "Chiều cao của khung lớp phủ"
+      }
+    },
+    "quick_item_move": {
+      "name": "Chuyển vật phẩm nhanh",
+      "desc": "Chuyển nhanh vật phẩm trong túi đồ hoặc rương chỉ bằng cách chạm vào nó."
+    },
+    "control_debug": {
+      "name": "Gỡ lỗi Điều khiển",
+      "desc": "Chỉ dành cho bản dựng gỡ lỗi (debug)"
+    }
+  },
+  "services": {
+    "ingame_pack_changing": {
+      "hint": "Với Atlas Client, bạn có thể đổi gói tài nguyên mà không cần thoát thế giới! Hãy thử trong mục Tài nguyên toàn cục."
+    },
+    "custom_skins": {
+      "hint": "Atlas nay đã hỗ trợ skin 4D từ gói skin của riêng bạn! Hãy chọn trong mục Skin cổ điển.",
+      "load_failed": "Game không thể tải gói skin này.",
+      "skins_rejected": "Một số skin trong gói này không thể tải được."
+    },
+    "shader_packs": {
+      "checking": "Đang kiểm tra shader...",
+      "older_format": "Tạo cho phiên bản game cũ hơn (định dạng {})",
+      "newer_format": "Tạo cho phiên bản game mới hơn (định dạng {})",
+      "unreadable": "Tạo cho phiên bản game khác hoặc bị hỏng (không đọc được vật liệu {})",
+      "other_platform": "Tạo cho nền tảng khác (không có shader cho thiết bị này)",
+      "compile_failed": "Shader không hoạt động trên thiết bị này (lỗi biên dịch vật liệu {})",
+      "encrypted": "Không thể kiểm tra shader đã mã hóa"
+    }
+  },
+  "screen": {
+    "gyro_calibration": {
+      "calibration_title": "Hiệu chuẩn Gyro",
+      "diagnostics_title": "Chẩn đoán Gyro",
+      "input": "Đầu vào",
+      "no_device": "Không có cảm biến chuyển động",
+      "calibration_instructions": "Giữ thiết bị hoàn toàn đứng yên trong suốt quá trình kiểm tra.",
+      "diagnostics_instructions": "Giữ thiết bị hoàn toàn đứng yên cho đến khi đo xong. Thao tác này KHÔNG hiệu chuẩn gyro.",
+      "start_calibration": "Bắt đầu Hiệu chuẩn",
+      "start_diagnostics": "Bắt đầu Chẩn đoán",
+      "starting": "Đang chuẩn bị cảm biến chuyển động",
+      "measuring": "Đang đo độ trôi khi đứng yên",
+      "verifying": "Đang xác minh mức bù",
+      "diagnosing": "Đang phân tích chất lượng cảm biến",
+      "keep_still": "Không di chuyển hay chạm vào thiết bị cho đến khi bước này hoàn tất.",
+      "preparing": "Đang chuẩn bị cảm biến",
+      "remaining": "còn lại",
+      "samples": "mẫu gyro"
+    }
+  },
+  "premium": {
+    "unlock_all": "Nâng cấp lên Premium để mở khóa toàn bộ mod, bao gồm Minimap, Lớp phủ Ánh sáng, Điểm đánh dấu, Nhìn tự do và nhiều hơn nữa!",
+    "unlock_feature": "Nâng cấp lên Premium để mở khóa {} và tất cả các mod Premium khác.",
+    "offer_ad": "Hoặc xem một quảng cáo có thưởng để mở khóa toàn bộ mod Premium được hỗ trợ trong phiên chơi này.",
+    "offer_trial": "Hoặc bắt đầu dùng thử miễn phí một lần để mở khóa toàn bộ mod Premium được hỗ trợ trong 1 giờ. Bản dùng thử sẽ kết thúc khi bạn đóng game.",
+    "watch_ad": "Xem quảng cáo",
+    "start_trial": "Bắt đầu dùng thử",
+    "get": "Mua Premium",
+    "no_thanks": "Không, cảm ơn",
+    "trial_error": "Không thể bắt đầu dùng thử, vui lòng thử lại sau.",
+    "trial_unavailable": "Bản dùng thử miễn phí không khả dụng trên thiết bị này.",
+    "trial_started": "Đã mở khóa các mod Premium trong 1 giờ.",
+    "trial_ending": "Bản dùng thử Premium của bạn sẽ kết thúc sau 5 phút.",
+    "trial_ended": "Bản dùng thử Premium của bạn đã kết thúc.",
+    "ad_multiplayer_warning": "Xem quảng cáo sẽ tạm thời rời khỏi Minecraft. Bạn có thể bị ngắt kết nối khỏi trận chơi mạng này. Tiếp tục?"
+  },
+  "message": {
+    "vsync_disable_warning": "Mở khóa FPS có thể làm nóng máy và chai pin nhanh hơn. Bạn có chắc chắn muốn bật không?",
+    "reset_settings_warning": "Đặt lại tất cả cài đặt trên trang này về mặc định?",
+    "safe_mode": "Chế độ An toàn đang bật, các mod và cài đặt của Atlas sẽ không được lưu!",
+    "skin_saved": "Đã lưu skin vào thư mục Downloads",
+    "blocked_hive": "Nhìn tự do và Mở túi đồ nhanh sẽ bị tắt trên The Hive.",
+    "blocked_galaxite": "Nhìn tự do sẽ bị tắt trên Galaxite.",
+    "blocked_cubecraft": "Gyro sẽ bị tắt trên CubeCraft.",
+    "blocked_on_server": "Mod này bị chặn trên {}",
+    "blocked_no_experiment": "Máy chủ hoặc thế giới này chưa bật thử nghiệm Tay phụ (Off-hand Parity)"
+  },
+  "command": {
+    "internal_error_message": "Đã xảy ra lỗi nội bộ khi chạy lệnh này",
+    "toggle": {
+      "module_not_found": "Không tìm thấy module nào như vậy",
+      "desc": "Bật hoặc tắt các module.",
+      "enabled": "Đã bật {}",
+      "disabled": "Đã tắt {}"
+    },
+    "say": {
+      "invalid_length": "Độ dài tin nhắn không hợp lệ (phải từ 1–255 ký tự)",
+      "desc": "Gửi một tin nhắn vào khung chat."
+    },
+    "not_in_game": "Bạn phải ở trong một thế giới để dùng lệnh này",
+    "usage": "Cách dùng: {}",
+    "unknown": "Lệnh không hợp lệ.",
+    "valid_commands": "Tất cả lệnh hợp lệ:",
+    "set": {
+      "desc": "Đặt hoặc bật/tắt một cài đặt.",
+      "no_group": "Không có nhóm cài đặt nào tên {}",
+      "options": "Các tùy chọn khả dụng:",
+      "missing_value": "Vui lòng chỉ định giá trị cần đặt, hoặc dùng 'toggle' để chuyển đổi bật/tắt",
+      "not_settable": "Bạn không thể đặt giá trị cho cài đặt này",
+      "not_toggleable": "Bạn không thể bật/tắt cài đặt này",
+      "success": "Đã đặt '{}' thành {}",
+      "current": "{} đang được đặt là {}",
+      "no_setting": "Không có cài đặt nào tên '{}'"
+    },
+    "waypoint": {
+      "desc": "Quản lý điểm đánh dấu (cần bật module Điểm đánh dấu)",
+      "module_disabled": "Cần bật module Điểm đánh dấu trước",
+      "created": "Đã tạo điểm đánh dấu {} tại {}, {}, {}",
+      "removed": "Đã xóa điểm đánh dấu {}",
+      "not_found": "Không tìm thấy điểm đánh dấu: {}",
+      "teleporting": "Đang dịch chuyển tới điểm đánh dấu {}"
+    }
+  }
+}

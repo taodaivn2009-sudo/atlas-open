@@ -1,0 +1,1349 @@
+{
+  "enums": {
+    "camera_perspective": {
+      "first_person": "First Person",
+      "third_person_back": "Third Person Back",
+      "third_person_front": "Third Person Front"
+    }
+  },
+  "generic": {
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "done": "Done",
+    "add": "Add",
+    "edit": "Edit",
+    "reset": "Reset",
+    "or": "or",
+    "none": "None"
+  },
+  "color": {
+    "red": "Red",
+    "green": "Green",
+    "blue": "Blue"
+  },
+  "menu": {
+    "mods_settings": "Mods and Settings",
+    "show_menu_hint": "Press {} to show Atlas menu",
+    "profiles": "Profiles",
+    "shaders": "Shaders",
+    "skins": "Skins & Geometry",
+    "shaders_screen": {
+      "load_from_packs": "Load material.bin shaders from resource packs",
+      "detail": "v{} · {} materials",
+      "detail_one": "v{} · 1 material",
+      "working": "Works",
+      "broken": "Broken",
+      "unknown": "Unknown",
+      "empty": "No active global resource pack has material.bin shaders.",
+      "footer": "Turn shader packs on or off in Settings > Global Resources."
+    },
+    "skins_screen": {
+      "load_custom_geometry": "Load custom geometry from skin packs",
+      "detail": "v{} · {} skins",
+      "detail_one": "v{} · 1 skin",
+      "detail_geometry": " · {} with custom geometry",
+      "geometry_on": "4D",
+      "geometry_off": "Blocked",
+      "geometry_disabled": "4D off",
+      "empty": "No skin packs loaded yet. Open Classic Skins in the Dressing Room to load your own skin packs.",
+      "footer": "Choose a skin in the Dressing Room."
+    },
+    "add_profile": "Add profile",
+    "profile_exists": "A profile with this name already exists. Choose a different name.",
+    "profile_name_invalid": "Enter a profile name with 2 to 29 letters, numbers or spaces.",
+    "search_modules": "Search modules",
+    "client_settings": "Client Settings",
+    "player_skins": "Player Skins",
+    "client_settings_description": "Global client settings",
+    "keybind_selector_tip": "Press a key or controller button",
+    "hud": {
+      "tip": "Tap/click and drag to move mods",
+      "tip2": "Long press/right-click to open a mod's settings",
+      "controller_tip": "D-Pad / Left Stick: select    LB / RB: cycle    A: grab    Y: settings",
+      "controller_tip2": "X: client settings    Start: profiles    B: close",
+      "controller_tip3": "L3: shaders    R3: skins & geometry",
+      "controller_tip_grabbed": "D-Pad / Left Stick: move    LT: fine    A or B: drop"
+    },
+    "upgrade_watermark": "Upgrade to Premium to disable watermark permanently",
+    "upgrade_color_picker": "Upgrade to Premium to edit colors with the color picker",
+    "upgrade_unlock_mods": "Upgrade to Premium",
+    "safe_mode_active": "Safe Mode is currently active",
+    "enable_to_preview": "Enable to preview",
+    "import_profile": "Import",
+    "export_profile": "Export",
+    "change_key": "Change Key",
+    "waiting_for_key": "Waiting for key press...",
+    "unbound": "Unbound",
+    "users_online": "Atlas users online: {}"
+  },
+  "settings": {
+    "menu_key": {
+      "name": "HUD Editor Key"
+    },
+    "secondary_menu_key": {
+      "name": "Secondary Menu Open"
+    },
+    "mod_list_key": {
+      "name": "Client Settings Key"
+    },
+    "show_modules_everywhere": {
+      "name": "Show modules in game screens"
+    },
+    "search_descriptions": {
+      "name": "Search module descriptions"
+    },
+    "hud_snap_lines": {
+      "name": "Snap to screen lines"
+    },
+    "hud_snap_modules": {
+      "name": "Snap to other modules"
+    },
+    "menu_button": {
+      "name": "Show Atlas menu open button",
+      "values": {
+        "hide": "Never",
+        "menus": "In Menus",
+        "always": "Always"
+      }
+    },
+    "menu_button_opacity": {
+      "name": "Atlas menu button opacity"
+    },
+    "disable_vsync": {
+      "name": "Unlock FPS limit"
+    },
+    "performance_mode": {
+      "name": "Performance Mode"
+    },
+    "send_user_presence": {
+      "name": "Show others you use Atlas Client"
+    },
+    "show_online_users": {
+      "name": "Show online Atlas user count"
+    },
+    "disable_watermark": {
+      "name": "Disable in-game watermark"
+    },
+    "menu_blur": {
+      "name": "Menu Blur"
+    },
+    "menu_blur_intensity": {
+      "name": "Menu Blur Intensity"
+    },
+    "menu_layout": {
+      "name": "Menu Layout",
+      "values": {
+        "auto": "Auto",
+        "compact": "Compact",
+        "expanded": "Expanded"
+      }
+    },
+    "ui_scale": {
+      "name": "Atlas UI Scale"
+    },
+    "ui_click_sounds": {
+      "name": "Click sounds in UI"
+    },
+    "language": {
+      "name": "Language",
+      "values": {
+        "system": "System default"
+      }
+    }
+  },
+  "shared_settings": {
+    "text_size": {
+      "name": "Text Size"
+    },
+    "rounding": {
+      "name": "Rounding"
+    },
+    "opacity": {
+      "name": "Opacity"
+    },
+    "border": {
+      "name": "Border"
+    },
+    "scale": {
+      "name": "Scale"
+    },
+    "precision": {
+      "name": "Precision"
+    },
+    "text": {
+      "name": "Text"
+    },
+    "prefix": {
+      "name": "Prefix"
+    },
+    "suffix": {
+      "name": "Suffix"
+    },
+    "width": {
+      "name": "Width"
+    },
+    "height": {
+      "name": "Height"
+    },
+    "minecraft_font": {
+      "name": "Use Minecraft Font"
+    },
+    "padding_x": {
+      "name": "Padding X"
+    },
+    "padding_y": {
+      "name": "Padding Y"
+    },
+    "button_text": {
+      "name": "Button Text"
+    },
+    "hide_element": {
+      "name": "Hide"
+    },
+    "bar_visual": {
+      "name": "Bar Mode",
+      "desc": "Show a filled progress bar instead of a text percentage."
+    },
+    "bar_horizontal": {
+      "name": "Horizontal",
+      "desc": "Fill the bar left-to-right instead of bottom-to-top."
+    },
+    "bar_fill": {
+      "name": "Fill Color",
+      "desc": "Color of the filled portion of the bar."
+    },
+    "bar_background": {
+      "name": "Background Color",
+      "desc": "Color of the bar background."
+    },
+    "bar_length": {
+      "name": "Length",
+      "desc": "Length of the bar along the fill direction."
+    },
+    "bar_thickness": {
+      "name": "Thickness",
+      "desc": "Thickness of the bar across the fill direction."
+    },
+    "bar_rounding": {
+      "name": "Rounding",
+      "desc": "Corner rounding of the bar."
+    },
+    "bar_padding": {
+      "name": "Padding",
+      "desc": "Gap between the background and the fill."
+    },
+    "key_bind": {
+      "name": "Enable Key"
+    },
+    "action_bind": {
+      "name": "Key"
+    },
+    "background": {
+      "name": "Background"
+    },
+    "background_color": {
+      "name": "Background Color"
+    },
+    "text_color": {
+      "name": "Text Color"
+    },
+    "border_color": {
+      "name": "Border Color"
+    },
+    "enabled": {
+      "name": "Enabled"
+    },
+    "hud": {
+      "name": "HUD"
+    }
+  },
+  "mods": {
+    "auto_sprint": {
+      "name": "Auto Sprint",
+      "desc": "Automatically sprint when walking."
+    },
+    "no_disconnect": {
+      "name": "No Disconnect",
+      "desc": "Prevent disconnection when putting the app in the background."
+    },
+    "cps_display": {
+      "name": "CPS Display",
+      "desc": "Displays your clicks per second.",
+      "mode": {
+        "name": "Click Type",
+        "values": {
+          "left": "Left",
+          "right": "Right",
+          "both": "Both"
+        }
+      },
+      "attacks_for_left": {
+        "name": "Count only attacks as left click"
+      }
+    },
+    "break_indicator": {
+      "name": "Break Indicator",
+      "desc": "Shows how far along you are in breaking a block.",
+      "last": {
+        "name": "Last Progress",
+        "desc": "Use the break progress of the previously mined block."
+      }
+    },
+    "bow_indicator": {
+      "name": "Bow Indicator",
+      "desc": "Shows the charge of a drawn bow, crossbow, or trident.",
+      "hide_when_charged": {
+        "name": "Hide When Charged",
+        "desc": "Hide the indicator once the bow is fully charged."
+      }
+    },
+    "player_tab": {
+      "name": "Player Tab",
+      "desc": "Shows the players in the current world.",
+      "column_gap": {
+        "name": "Column Gap",
+        "desc": "Space between player list columns."
+      },
+      "hold": {
+        "name": "Show While Held",
+        "desc": "Only show the player list while the bind button is held."
+      }
+    },
+    "armor_hud": {
+      "name": "Armor HUD",
+      "desc": "Shows your armor and the item in your hand in the HUD.",
+      "horizontal": {
+        "name": "Horizontal"
+      },
+      "durability": {
+        "name": "Show Durability"
+      },
+      "adaptive_durability_color": {
+        "name": "Adaptive Durability Color"
+      },
+      "item_size": {
+        "name": "Item Size"
+      }
+    },
+    "inventory_hud": {
+      "name": "Inventory HUD",
+      "desc": "Shows your inventory in the HUD.",
+      "background_style": {
+        "name": "Background Style",
+        "desc": "Minecraft uses the game's inventory panel and slot textures. Basic draws a lighter, outlined rect behind each slot.",
+        "values": {
+          "minecraft": "Minecraft",
+          "basic": "Basic"
+        }
+      },
+      "show_hotbar": {
+        "name": "Show Hotbar",
+        "desc": "Also shows the hotbar below the inventory."
+      },
+      "show_counts": {
+        "name": "Show Stack Counts",
+        "desc": "Draws the stack size on each item."
+      },
+      "scale": {
+        "name": "Scale",
+        "desc": "Size of the inventory display."
+      },
+      "minecraft_color": {
+        "name": "Minecraft Color",
+        "desc": "Minecraft style: tint of the panel and slot textures."
+      },
+      "background_color": {
+        "name": "Background Color",
+        "desc": "Basic style: panel background color."
+      },
+      "slot_color": {
+        "name": "Slot Color",
+        "desc": "Basic style: the lighter rect behind each slot."
+      },
+      "outline_color": {
+        "name": "Outline Color",
+        "desc": "Basic style: slot outline color."
+      }
+    },
+    "chunk_borders": {
+      "name": "Chunk Borders",
+      "desc": "Shows borders between chunks."
+    },
+    "fps_display": {
+      "name": "FPS Display",
+      "desc": "Shows your frames per second (FPS) on the screen.",
+      "show_lows": {
+        "name": "Show lowest framerate"
+      },
+      "lows_prefix": {
+        "name": "Low Prefix"
+      },
+      "lows_suffix": {
+        "name": "Low Suffix"
+      }
+    },
+    "frame_time_display": {
+      "name": "Frame Time Display",
+      "desc": "Displays the time it takes to render a frame",
+      "interval": {
+        "name": "Update Interval",
+        "desc": "How often the frame time updates (in ms)"
+      }
+    },
+    "clock": {
+      "name": "Clock",
+      "desc": "Displays the current time.",
+      "twenty_four_hour_time": {
+        "name": "24 Hour Time",
+        "desc": "Display time in 24-hour format."
+      },
+      "date_format": {
+        "name": "Date Format",
+        "values": {
+          "mmddyyyy": "MM/DD/YYYY",
+          "ddmmyyyy": "DD/MM/YYYY",
+          "yyyymmdd": "YYYY/MM/DD"
+        }
+      },
+      "show_seconds": {
+        "name": "Show Seconds",
+        "desc": "Display seconds on the clock."
+      },
+      "show_date": {
+        "name": "Show Date",
+        "desc": "Display the current date."
+      }
+    },
+    "fullbright": {
+      "name": "Fullbright",
+      "desc": "Makes the world fully bright (non-Vibrant Visuals).",
+      "gamma": {
+        "name": "Gamma"
+      }
+    },
+    "hitboxes": {
+      "name": "Hitboxes",
+      "desc": "Reveals entities' hittable areas.",
+      "box_color": {
+        "name": "Box Color"
+      },
+      "outline_thickness": {
+        "name": "Outline Thickness",
+        "desc": "World-space thickness of the hitbox outline, up to one quarter of a block. 0 keeps the 1 px outline."
+      },
+      "players_only": {
+        "name": "Players Only"
+      },
+      "show_eye_line": {
+        "name": "Show Eye Line"
+      },
+      "eye_line_color": {
+        "name": "Eye Line Color"
+      },
+      "show_looking_at": {
+        "name": "Show Looking At"
+      },
+      "looking_at_color": {
+        "name": "Looking At Color"
+      },
+      "bounding_box": {
+        "name": "Bounding Box"
+      }
+    },
+    "ping_display": {
+      "name": "Ping Display",
+      "desc": "Shows your ping when connected to a server."
+    },
+    "quick_drop": {
+      "name": "Quick Drop",
+      "desc": "Quickly drop an item when pressing a button in touchscreen mode.",
+      "java_drop": {
+        "name": "Hold to Drop (Java)"
+      }
+    },
+    "offhand_shortcut": {
+      "name": "Offhand Shortcut",
+      "desc": "Swaps the selected item with your offhand item. The world or server needs the offhand experiment enabled."
+    },
+    "inventory_hotkeys": {
+      "name": "Hotbar Shortcuts",
+      "desc": "On-screen buttons and keybinds to switch to each hotbar slot.",
+      "slots": {
+        "slot_1": "Slot 1",
+        "slot_2": "Slot 2",
+        "slot_3": "Slot 3",
+        "slot_4": "Slot 4",
+        "slot_5": "Slot 5",
+        "slot_6": "Slot 6",
+        "slot_7": "Slot 7",
+        "slot_8": "Slot 8",
+        "slot_9": "Slot 9"
+      }
+    },
+    "quick_perspective": {
+      "name": "Quick Perspective",
+      "desc": "Allows you to change perspective quickly while playing, for touchscreen devices.",
+      "quick_switch": {
+        "name": "Quick Switch",
+        "desc": "Temporarily switches to the selected perspective while held, then restores the previous perspective."
+      },
+      "perspective": {
+        "name": "Perspective",
+        "desc": "The perspective to switch to while Quick Switch is held."
+      }
+    },
+    "speed_display": {
+      "name": "Speed Display",
+      "desc": "Shows your speed."
+    },
+    "zoom": {
+      "name": "Zoom",
+      "desc": "Makes the camera zoom into the distance.",
+      "zoom_amount": {
+        "name": "Zoom Modifier"
+      },
+      "animation": {
+        "name": "Animation",
+        "desc": "Whether to have a zoom animation or not"
+      },
+      "animation_speed": {
+        "name": "Animation speed",
+        "desc": "The speed of the animation"
+      },
+      "hold": {
+        "name": "Hold"
+      },
+      "dpi_adjust": {
+        "name": "Sensitivity Adjust"
+      }
+    },
+    "command_shortcuts": {
+      "name": "Command Shortcuts",
+      "desc": "Shortcuts for commands like /gms, /gmc, etc.",
+      "alias": {
+        "name": "Alias"
+      },
+      "replacement": {
+        "name": "Replacement"
+      },
+      "shortcuts": {
+        "name": "Command Shortcuts"
+      }
+    },
+    "command_hotkey": {
+      "name": "Command Hotkey",
+      "desc": "Bind a Minecraft (/) or Atlas (.) command to a button on the screen and a keyboard key.",
+      "command": {
+        "name": "Command"
+      },
+      "atlas_command": {
+        "name": "Run Atlas command"
+      },
+      "hotkeys": {
+        "name": "Command Hotkeys"
+      }
+    },
+    "environment": {
+      "name": "Environment & Weather",
+      "desc": "Edits visuals related to the environment, fog color, and the weather.",
+      "editing_time": {
+        "name": "Edit Time"
+      },
+      "new_time": {
+        "name": "Time"
+      },
+      "edit_weather": {
+        "name": "Edit Weather"
+      },
+      "rain_amount": {
+        "name": "Rain Amount"
+      },
+      "thunderstorm_amount": {
+        "name": "Thunder Amount"
+      },
+      "editing_fog": {
+        "name": "Edit Fog"
+      },
+      "fog_color": {
+        "name": "Fog Color"
+      }
+    },
+    "coordinates_display": {
+      "name": "Coordinates",
+      "desc": "View the player's coordinates."
+    },
+    "text_hotkey": {
+      "name": "Chat Text Hotkey",
+      "desc": "Bind a chat message to a button on the screen and a keyboard key.",
+      "hotkeys": {
+        "name": "Text Hotkeys"
+      }
+    },
+    "view_model": {
+      "name": "View Model",
+      "desc": "Customize the item-in-hand view.",
+      "translation_x": {
+        "name": "Displacement X"
+      },
+      "translation_y": {
+        "name": "Displacement Y"
+      },
+      "translation_z": {
+        "name": "Displacement Z"
+      },
+      "rotation_x": {
+        "name": "Rotation X"
+      },
+      "rotation_y": {
+        "name": "Rotation Y"
+      },
+      "rotation_z": {
+        "name": "Rotation Z"
+      },
+      "scale_x": {
+        "name": "Scale X"
+      },
+      "scale_y": {
+        "name": "Scale Y"
+      },
+      "scale_z": {
+        "name": "Scale Z"
+      },
+      "left_hand": {
+        "name": "Left hand mode"
+      }
+    },
+    "hurt_cam": {
+      "name": "Hurt Cam",
+      "desc": "Disables camera shake when hurt."
+    },
+    "server_display": {
+      "name": "Server Display",
+      "desc": "Displays the server's name.",
+      "show_featured_name": {
+        "name": "Show Featured Server"
+      },
+      "show_numeric_ip": {
+        "name": "Show Numeric IP (x.x.x.x)"
+      },
+      "messages": {
+        "no_server": "No server"
+      }
+    },
+    "keystrokes": {
+      "name": "Keystrokes",
+      "desc": "Displays movement keys and states.",
+      "keystroke_size": {
+        "name": "Key Size"
+      },
+      "space_bar": {
+        "name": "Space Bar"
+      },
+      "space_bar_size": {
+        "name": "Space Bar Height"
+      },
+      "unpressed_color": {
+        "name": "Unpressed Color"
+      },
+      "pressed_color": {
+        "name": "Pressed Color"
+      },
+      "unpressed_text_color": {
+        "name": "Unpressed Text Color"
+      },
+      "pressed_text_color": {
+        "name": "Pressed Text Color"
+      }
+    },
+    "cinematic_camera": {
+      "name": "Cinematic Camera",
+      "desc": "Makes your camera smooth and cinematic like in Java Edition.",
+      "intensity": {
+        "name": "Intensity"
+      }
+    },
+    "gyro": {
+      "name": "Gyro",
+      "desc": "Aim by rotating your phone or a compatible controller.",
+      "input_source": {
+        "name": "Input Source",
+        "desc": "Choose which type of device controls gyro aim.",
+        "values": {
+          "auto": "Auto",
+          "phone": "Phone",
+          "controller": "Controller"
+        }
+      },
+      "device": {
+        "name": "Gyro Device",
+        "desc": "Choose which connected gyro to use.",
+        "values": {
+          "auto": "Automatic"
+        }
+      },
+      "sensitivity": {
+        "name": "Sensitivity",
+        "desc": "Aim speed per degree of device rotation."
+      },
+      "vertical_ratio": {
+        "name": "Vertical Ratio",
+        "desc": "Vertical aim speed compared with horizontal aim."
+      },
+      "dynamic_sensitivity": {
+        "name": "Dynamic Sensitivity",
+        "desc": "Increases sensitivity as you move faster."
+      },
+      "fast_sensitivity": {
+        "name": "Fast Sensitivity",
+        "desc": "Sensitivity when dynamic sensitivity is triggered"
+      },
+      "acceleration_start_speed": {
+        "name": "Acceleration Start (deg/s)",
+        "desc": "Movement speed where scaling begins."
+      },
+      "acceleration_full_speed": {
+        "name": "Acceleration Full (deg/s)",
+        "desc": "Movement speed where fast sensitivity is reached."
+      },
+      "deadzone_cutoff": {
+        "name": "Deadzone (deg/s)",
+        "desc": "Ignores gyro movement below this speed."
+      },
+      "deadzone_recovery_width": {
+        "name": "Deadzone Softening (deg/s)",
+        "desc": "Softens the edge of the deadzone."
+      },
+      "smoothing_time": {
+        "name": "Smoothing Time (ms)",
+        "desc": "Steadies small aim movements. Higher values add delay."
+      },
+      "smoothing_bypass_speed": {
+        "name": "Smoothing Bypass (deg/s)",
+        "desc": "Reduces smoothing as movement gets faster."
+      },
+      "activation_mode": {
+        "name": "Activation Mode",
+        "desc": "Controls when gyro aim is active.",
+        "values": {
+          "toggle": "Toggle",
+          "hold_to_enable": "Hold to Enable",
+          "hold_to_pause": "Hold to Pause"
+        }
+      },
+      "calibrate": {
+        "name": "Calibrate",
+        "desc": "Corrects gyro drift for this session (not perfect depending on your gyroscope sensor)."
+      },
+      "measure_noise": {
+        "name": "Diagnostics",
+        "desc": "Measures drift and noise without changing calibration."
+      },
+      "invert_horizontal": {
+        "name": "Invert Horizontal",
+        "desc": "Reverses horizontal aim."
+      },
+      "invert_vertical": {
+        "name": "Invert Vertical",
+        "desc": "Reverses vertical aim."
+      },
+      "messages": {
+        "calibration": {
+          "requires_enabled": "Enable Gyro before starting calibration.",
+          "prompt": "Set your phone or controller down on a stable, level surface.",
+          "diagnostics_prompt": "Set your phone or controller down on a stable, level surface.",
+          "success": "Calibration complete. Drift correction is applied for this session.",
+          "failed_samples": "Calibration failed: not enough gyro samples. Try again.",
+          "failed_accelerometer_samples": "Calibration failed: not enough motion-check samples. Try again.",
+          "failed_motion": "Calibration failed: the device moved. Keep it still and try again.",
+          "failed_stability": "Calibration failed: the drift reading was not stable. Keep the device still and try again.",
+          "verification_failed_samples": "Calibration failed: not enough verification samples. Your previous calibration was not changed.",
+          "verification_failed_accelerometer_samples": "Calibration failed: not enough motion-check samples during verification. Your previous calibration was not changed.",
+          "verification_failed_motion": "Calibration failed: the device moved during verification. Your previous calibration was not changed.",
+          "verification_failed_stability": "Calibration failed: the verification reading was not stable. Your previous calibration was not changed.",
+          "verification_failed_bias_mismatch": "Calibration failed: the verification reading did not match. Your previous calibration was not changed.",
+          "unexpected_failure": "Calibration could not finish because its verification state was lost. Your previous calibration was not changed.",
+          "source_changed": "The gyro input changed or disconnected, so the measurement was cancelled.",
+          "diagnostics_success": "Gyro diagnostics passed.",
+          "diagnostics_failed": "Gyro diagnostics detected a sensor or stability problem."
+        },
+        "unavailable": "No usable phone or controller gyroscope is currently available.",
+        "phone_unavailable": "No gyroscope found on phone.",
+        "controller_unavailable": "No controller gyroscope found.",
+        "report": {
+          "verification_difference": "Verification drift difference (X / Y / Z):",
+          "limit": "limit:",
+          "accelerometer_sample_rate": "Accelerometer sample rate:",
+          "accelerometer_samples": "Accelerometer samples:",
+          "applied_correction": "Applied correction (X / Y / Z):",
+          "motion_check": "Motion check:",
+          "gyro_and_accelerometer": "gyro + accelerometer",
+          "gyro_only": "gyro only",
+          "stationary_noise": "Stationary noise:",
+          "samples": "Samples:",
+          "complete": "Diagnostics complete. No calibration changes were made.",
+          "cause_both": "Cause: gyro and motion-check readings changed too much.",
+          "cause_motion_check": "Cause: motion-check readings changed too much.",
+          "cause_variation_and_movement": "Cause: gyro readings varied too much and movement was too high.",
+          "cause_variation": "Cause: gyro readings varied too much.",
+          "cause_movement": "Cause: gyro movement was too high.",
+          "mean_acceleration": "Mean acceleration (X / Y / Z):",
+          "acceleration_deviation": "Acceleration RMS deviation:",
+          "gravity_error": "Mean gravity error:",
+          "peak_acceleration_error": "Peak acceleration magnitude error:",
+          "acceleration_change": "Maximum adjacent-block acceleration change:",
+          "mean_rate": "Mean rate (X / Y / Z):",
+          "standard_deviation": "Standard deviation (X / Y / Z):",
+          "peak_sample": "Peak sample (X / Y / Z):",
+          "peak_speed": "Peak angular speed:",
+          "mean_change": "Maximum adjacent-block mean change (X / Y / Z):",
+          "sample_rate": "Sample rate:",
+          "few_samples": "Diagnostics did not get enough gyro samples. The measurements are shown below.",
+          "few_motion_check_samples": "Diagnostics did not get enough motion-check samples. The measurements are shown below.",
+          "unstable": "The drift reading was not stable. The measurements are shown below.",
+          "moved": "The device moved during diagnostics. The measurements are shown below."
+        }
+      }
+    },
+    "haptics": {
+      "name": "Haptics",
+      "desc": "Adds tactile feedback to gameplay actions.",
+      "vibrate_on_attack": {
+        "name": "Vibrate on attack",
+        "desc": "Vibrate briefly when you attack an entity."
+      },
+      "vibrate_while_breaking_blocks": {
+        "name": "Vibrate while breaking blocks",
+        "desc": "Pulse while mining, with a feel that changes based on the block type."
+      },
+      "vibrate_while_charging_bow": {
+        "name": "Vibrate while charging bows",
+        "desc": "Increasing pulse speed when charging a bow, crossbow, or trident."
+      },
+      "vibrate_on_damage": {
+        "name": "Vibrate when taking damage",
+        "desc": "Deliver a firm tactile impact when you take damage."
+      },
+      "vibrate_on_low_health": {
+        "name": "Vibrate at low health",
+        "desc": "Pulse like a heartbeat when your health is critically low."
+      },
+      "low_health_threshold": {
+        "name": "Heartbeat health threshold",
+        "desc": "Start the heartbeat at or below this many health points. Two health points equal one heart."
+      }
+    },
+    "crosshair": {
+      "name": "Crosshair",
+      "desc": "Options related to your Minecraft crosshair.",
+      "red_when_entity_in_reach": {
+        "name": "Red when entity in Reach",
+        "desc": "Makes the crosshair red when an enemy is within attacking reach."
+      }
+    },
+    "reach_display": {
+      "name": "Reach Display",
+      "desc": "Displays your reach when you attack an entity."
+    },
+    "third_person_nametag": {
+      "name": "Name Tag",
+      "desc": "Displays your name tag in third person. Rejoin game to apply."
+    },
+    "audio_subtitles": {
+      "name": "Audio Subtitles",
+      "desc": "Shows the names and direction of sounds being played."
+    },
+    "freelook": {
+      "name": "Freelook",
+      "desc": "Allows you to look around while not moving your character. (360° Perspective)",
+      "hold": {
+        "name": "Hold"
+      }
+    },
+    "waypoints": {
+      "name": "Waypoints",
+      "desc": "View the client's waypoints, which are markers that you can set anywhere. Use the waypoint command (type .waypoint in chat) to manage waypoints.",
+      "add_death_waypoint": {
+        "name": "Add waypoint on death",
+        "desc": "Creates a waypoint where you died."
+      },
+      "remove_death_waypoints_on_leave": {
+        "name": "Remove death waypoint on Leave",
+        "desc": "Deletes death waypoints from the current world when you leave it."
+      },
+      "messages": {
+        "waypoint_already_exists": "This waypoint already exists",
+        "not_in_world": "You must be in a world to create a waypoint"
+      }
+    },
+    "render_options": {
+      "name": "Render Options",
+      "desc": "Change render options for performance. May increase FPS.",
+      "disable_entities": {
+        "name": "Disable Entity Rendering"
+      },
+      "disable_block_entities": {
+        "name": "Disable Block Entity Rendering"
+      },
+      "disable_particles": {
+        "name": "Disable Particles"
+      }
+    },
+    "block_overlay": {
+      "name": "Block Overlay",
+      "desc": "Changes the appearance of the vanilla block overlay",
+      "outline": {
+        "name": "Outline"
+      },
+      "outline_thickness": {
+        "name": "Outline Thickness",
+        "desc": "World-space thickness of the block outline, up to one quarter of a block. 0 keeps the 1 px outline."
+      },
+      "color": {
+        "name": "Color"
+      },
+      "color2": {
+        "name": "Color 2"
+      },
+      "color_wave": {
+        "name": "Color Wave"
+      },
+      "color_wave_speed": {
+        "name": "Color Wave Speed"
+      },
+      "render_through_blocks": {
+        "name": "Outline goes through blocks"
+      }
+    },
+    "motion_blur": {
+      "name": "Motion Blur",
+      "desc": "Creates a motion blur effect on the screen. Best with higher FPS and unlocked FPS/VSync off",
+      "intensity": {
+        "name": "Intensity"
+      },
+      "frame_blending": {
+        "name": "Legacy motion blur",
+        "desc": "Use the legacy frame blending motion blur method instead of camera motion blur."
+      },
+      "exclude_yourself": {
+        "name": "Exclude yourself",
+        "desc": "Exclude yourself from motion blur when in third person"
+      }
+    },
+    "tnt_timer": {
+      "name": "TNT Timer",
+      "desc": "Shows time before TNT explosions.",
+      "fg_color": {
+        "name": "Foreground Color"
+      }
+    },
+    "auto_gg": {
+      "name": "Auto GG",
+      "desc": "Sends a message in chat when a minigame in The Hive, CubeCraft, Lifeboat, or Galaxite ends.",
+      "text": {
+        "name": "Message"
+      },
+      "messages": {
+        "invalid_text_length": "AutoGG message must be under 20 characters"
+      }
+    },
+    "auto_requeue": {
+      "name": "Auto Requeue",
+      "desc": "Queues the same minigame again after you're eliminated or it ends, on The Hive and Galaxite.",
+      "on_elimination": {
+        "name": "Requeue when eliminated"
+      },
+      "delay": {
+        "name": "Delay (seconds)"
+      }
+    },
+    "nickname": {
+      "name": "Nickname",
+      "desc": "Set your own nickname as your name tag and in chat",
+      "nickname": {
+        "name": "Nickname"
+      }
+    },
+    "player_effect_hud": {
+      "name": "Potion Effect HUD",
+      "desc": "Shows your potion effects in the HUD.",
+      "show_effect_names": {
+        "name": "Show Effect Names"
+      },
+      "hud_size": {
+        "name": "HUD Size"
+      }
+    },
+    "paperdoll": {
+      "name": "Paper Doll",
+      "desc": "Modify the position and size of the HUD paper doll",
+      "size": {
+        "name": "Size Modifier"
+      },
+      "always_show": {
+        "name": "Always show player"
+      }
+    },
+    "light_overlay": {
+      "name": "Light Overlay",
+      "desc": "Shows areas where monsters can spawn at night (yellow) and any time (red).",
+      "distance": {
+        "name": "Render Distance"
+      }
+    },
+    "minimap": {
+      "name": "Minimap",
+      "desc": "Shows a small map on the HUD.",
+      "size": {
+        "name": "Size"
+      },
+      "zoom_out": {
+        "name": "Zoom"
+      },
+      "bg_opacity": {
+        "name": "Background Opacity"
+      },
+      "shading_enabled": {
+        "name": "Shadows"
+      },
+      "show_chunk_borders": {
+        "name": "Show Chunk Borders",
+        "desc": "Show chunk border lines on the minimap."
+      },
+      "player_heads": {
+        "name": "Player Heads",
+        "desc": "Show other players as their skin's head, with an arrow for the direction they're facing. Only in local worlds."
+      },
+      "mob_heads": {
+        "name": "Mob Heads",
+        "desc": "Show nearby mobs as their head from your texture pack. Only in local worlds."
+      }
+    },
+    "health_warn": {
+      "name": "Low Health Warning",
+      "desc": "Shows a warning on your screen when your health is below the threshold.",
+      "health_threshold": {
+        "name": "Health Threshold"
+      },
+      "vignette_color": {
+        "name": "Vignette Color"
+      },
+      "fade": {
+        "name": "Inner Fade"
+      }
+    },
+    "cps_limiter": {
+      "name": "CPS Limiter",
+      "desc": "Limits your average clicks per second.",
+      "max_cps": {
+        "name": "Max CPS"
+      }
+    },
+    "direction_hud": {
+      "name": "Direction HUD",
+      "desc": "Displays a compass-like view of the player's rotation",
+      "fade_out_factor": {
+        "name": "Fade out"
+      }
+    },
+    "dynamic_lighting": {
+      "name": "Dynamic Lighting",
+      "desc": "Simulates dynamic lighting from the item held in your hand (non-Vibrant Visuals)."
+    },
+    "quick_hide_hud": {
+      "name": "Quick Hide HUD",
+      "desc": "Enable and disable hide HUD with a button.",
+      "hold": {
+        "name": "Hold instead of tap to show HUD"
+      },
+      "hide_hand": {
+        "name": "Hide Hand"
+      },
+      "hide_outline": {
+        "name": "Hide Block Outline"
+      },
+      "messages": {
+        "tip_hold": "Tap & hold here or press back to show HUD",
+        "tip_tap": "Tap here or press back to show HUD"
+      }
+    },
+    "item_counter": {
+      "name": "Item Counter",
+      "desc": "Displays the count of potions, arrows, crystals, etc. in your inventory.",
+      "potions": {
+        "name": "Show Potions"
+      },
+      "arrows": {
+        "name": "Show Arrows"
+      },
+      "crystals": {
+        "name": "Show Crystals"
+      },
+      "totems": {
+        "name": "Show Totems"
+      },
+      "xp_bottles": {
+        "name": "Show XP Bottles"
+      },
+      "overlay_color": {
+        "name": "Overlay Color"
+      },
+      "always_show": {
+        "name": "Show 0"
+      }
+    },
+    "debug_menu": {
+      "name": "Debug Menu",
+      "desc": "Shows a detailed Java Edition F3-like debug menu. Press the back button to deactivate.",
+      "hide_mods": {
+        "name": "Hide modules"
+      }
+    },
+    "disable_ore_ui": {
+      "name": "Disable OreUI",
+      "desc": "Use the classic interface on screens that support it. Restart the game to apply changes.",
+      "play_screen": {
+        "name": "Play screen",
+        "desc": "Use the classic worlds, friends, and servers screen."
+      },
+      "main_menu": {
+        "name": "Main menu",
+        "desc": "Use the classic main menu."
+      },
+      "create_world": {
+        "name": "Create world",
+        "desc": "Use the classic create world and template screens."
+      },
+      "edit_world": {
+        "name": "Edit world",
+        "desc": "Use the classic world settings screen."
+      },
+      "death_screen": {
+        "name": "Death screen",
+        "desc": "Use the classic death screen."
+      },
+      "bed_screen": {
+        "name": "Bed screen",
+        "desc": "Use the classic sleeping screen."
+      },
+      "settings_screens": {
+        "name": "Settings",
+        "desc": "Use the classic settings screens."
+      },
+      "realms_screens": {
+        "name": "Realms",
+        "desc": "Use the classic Realms screens."
+      },
+      "misc": {
+        "name": "Other screens",
+        "desc": "Use the classic version of any other screen that has one."
+      }
+    },
+    "combo_counter": {
+      "name": "Combo Counter",
+      "desc": "Shows your attack combo count."
+    },
+    "fast_inventory": {
+      "name": "Fast Inventory",
+      "desc": "Opens your inventory immediately instead of waiting for the server's response, useful for high-ping situations.",
+      "ping_threshold": {
+        "name": "Activate above ping"
+      }
+    },
+    "touch_controls_unlocker": {
+      "name": "Touch Controls Unlocker",
+      "desc": "Removes limits from the touch control customization screen.",
+      "unlock_top_zone": {
+        "name": "Unlock top zone",
+        "desc": "Lets buttons be moved into the red zone at the top of the screen."
+      },
+      "unlock_opacity": {
+        "name": "Unlock opacity",
+        "desc": "Lowers the minimum button opacity from 15% to 0%."
+      },
+      "unlock_size": {
+        "name": "Unlock size",
+        "desc": "Raises the maximum button size to 400%."
+      }
+    },
+    "invert_hotbar": {
+      "name": "Invert Hotbar",
+      "desc": "Fills hotbar slots from right to left when items are picked up or quick-moved/shift-clicked."
+    },
+    "gui_scale_changer": {
+      "name": "GUI Scale Changer",
+      "desc": "(WARNING: For touchscreen, this mod might break hotbar touch! Rejoin the game to reset GUI scale.) Changes the Minecraft GUI scale with custom values.",
+      "gui_scale": {
+        "name": "GUI Scale"
+      }
+    },
+    "movable_bossbar": {
+      "name": "Movable Bossbar",
+      "desc": "Move the in-game bossbar."
+    },
+    "movable_scoreboard": {
+      "name": "Movable Scoreboard",
+      "desc": "Move the in-game scoreboard."
+    },
+    "movable_chat": {
+      "name": "Movable Chat",
+      "desc": "Move the in-game chat."
+    },
+    "crystal_optimizer": {
+      "name": "Crystal Optimizer",
+      "desc": "Immediately removes crystals when you attack them instead of waiting for the server's response, especially useful for high-ping situations."
+    },
+    "item_physics": {
+      "name": "Item Physics",
+      "desc": "Realistic physics for dropped items",
+      "disable_shadows": {
+        "name": "Remove Shadows"
+      }
+    },
+    "air_swing": {
+      "name": "Air Swing",
+      "desc": "Swing when tapping air on touchscreen."
+    },
+    "shulker_preview": {
+      "name": "Shulker Preview",
+      "desc": "Shows the contents of a shulker box when hovering over it in your inventory.",
+      "messages": {
+        "contains": "Contains {} stack(s)"
+      }
+    },
+    "glint_color": {
+      "name": "Enchantment Glint Color",
+      "desc": "Customize the color of all enchantment glints.",
+      "glint_color": {
+        "name": "Glint Color"
+      }
+    },
+    "slime_chunk_overlay": {
+      "name": "Slime Chunk Overlay",
+      "desc": "Shows an in-game overlay where chunks are slime chunks.",
+      "render_radius": {
+        "name": "Radius, in chunks, in which to render the overlay"
+      },
+      "overlay_bottom": {
+        "name": "What Y height to start the overlay box at"
+      },
+      "overlay_height": {
+        "name": "How tall the overlay box should be"
+      }
+    },
+    "quick_item_move": {
+      "name": "Quick Item Move",
+      "desc": "Quick move an item in an inventory or container by tapping it."
+    },
+    "control_debug": {
+      "name": "Control Debug",
+      "desc": "Debug builds only"
+    }
+  },
+  "services": {
+    "ingame_pack_changing": {
+      "hint": "With Atlas Client, you can now change resource packs without leaving! Try it by going to Global Resources."
+    },
+    "custom_skins": {
+      "hint": "Atlas now supports 4D skins from your own skin packs! Choose one in Classic Skins.",
+      "load_failed": "The game couldn't load this skin pack.",
+      "skins_rejected": "Some skins in this pack couldn't be loaded."
+    },
+    "shader_packs": {
+      "checking": "Checking shaders...",
+      "older_format": "Made for an older game version (format {})",
+      "newer_format": "Made for a newer game version (format {})",
+      "unreadable": "Made for a different version of the game, or damaged ({} material can't be read)",
+      "other_platform": "Made for another platform (no shaders for this device)",
+      "compile_failed": "A shader doesn't work on this device ({} material fails to compile)",
+      "encrypted": "Encrypted shaders can't be checked"
+    }
+  },
+  "screen": {
+    "gyro_calibration": {
+      "calibration_title": "Gyro Calibration",
+      "diagnostics_title": "Gyro Diagnostics",
+      "input": "Input",
+      "no_device": "No motion sensor",
+      "calibration_instructions": "Keep your device completely still for the duration of the test.",
+      "diagnostics_instructions": "Keep your device completely still until the measurement finishes. This will NOT calibrate gyro.",
+      "start_calibration": "Start Calibration",
+      "start_diagnostics": "Start Diagnostics",
+      "starting": "Preparing the motion sensor",
+      "measuring": "Measuring stationary drift",
+      "verifying": "Verifying the correction",
+      "diagnosing": "Analyzing sensor quality",
+      "keep_still": "Do not move or touch the device until this step finishes.",
+      "preparing": "Preparing sensor",
+      "remaining": "remaining",
+      "samples": "gyro samples"
+    }
+  },
+  "premium": {
+    "unlock_all": "Upgrade to Premium to unlock all mods, including Minimap, Light Overlay, Waypoints, Freelook, and more!",
+    "unlock_feature": "Upgrade to Premium to unlock {} and all other Premium mods.",
+    "offer_ad": "Or watch a rewarded ad to unlock all supported Premium mods for this game session.",
+    "offer_trial": "Or start a one-time free trial to unlock all supported Premium mods for one hour. The trial ends when you close the game.",
+    "watch_ad": "Watch Ad",
+    "start_trial": "Start Trial",
+    "get": "Get Premium",
+    "no_thanks": "No thanks",
+    "trial_error": "Couldn't start the trial, please try again later.",
+    "trial_unavailable": "The free trial isn't available on this device.",
+    "trial_started": "Premium mods unlocked for one hour.",
+    "trial_ending": "Your Premium trial ends in 5 minutes.",
+    "trial_ended": "Your Premium trial has ended.",
+    "ad_multiplayer_warning": "Watching an ad temporarily leaves Minecraft. You may disconnect from this multiplayer game. Continue?"
+  },
+  "message": {
+    "vsync_disable_warning": "Unlocking FPS can overheat your device and degrade battery quicker. Do you really want to do it?",
+    "reset_settings_warning": "Reset all settings in this page to defaults?",
+    "safe_mode": "Safe Mode is active, Atlas mods and settings will not be saved!",
+    "skin_saved": "Skin saved to Downloads folder",
+    "blocked_hive": "Freelook and Fast Inventory will be disabled on The Hive.",
+    "blocked_galaxite": "Freelook will be disabled on Galaxite.",
+    "blocked_cubecraft": "Gyro will be disabled on CubeCraft.",
+    "blocked_on_server": "This mod is blocked on {}",
+    "blocked_no_experiment": "This server or world doesn't have the Off-hand Parity experiment enabled"
+  },
+  "command": {
+    "internal_error_message": "An internal error occurred while running this command",
+    "toggle": {
+      "module_not_found": "No such module",
+      "desc": "Enable or disable modules.",
+      "enabled": "{} has been enabled",
+      "disabled": "{} has been disabled"
+    },
+    "say": {
+      "invalid_length": "Invalid message length (must be 1-255 characters)",
+      "desc": "Say something in chat."
+    },
+    "not_in_game": "You must be in a world to use this command",
+    "usage": "Usage: {}",
+    "unknown": "Unknown command.",
+    "valid_commands": "All valid commands:",
+    "set": {
+      "desc": "Sets or toggles a setting.",
+      "no_group": "No setting group with name {}",
+      "options": "Possible options:",
+      "missing_value": "Please specify the setting to set to, or use 'toggle' to toggle between true/false",
+      "not_settable": "You can't set the value of this setting",
+      "not_toggleable": "You can't toggle the value of this setting",
+      "success": "Set '{}' to {}",
+      "current": "{} is set to {}",
+      "no_setting": "No setting with name '{}'"
+    },
+    "waypoint": {
+      "desc": "Manage waypoints (must enable the Waypoints module)",
+      "module_disabled": "The waypoints module must be enabled",
+      "created": "Successfully created waypoint {} at {}, {}, {}",
+      "removed": "Successfully removed waypoint {}",
+      "not_found": "No such waypoint: {}",
+      "teleporting": "Teleporting to waypoint {}"
+    }
+  }
+}

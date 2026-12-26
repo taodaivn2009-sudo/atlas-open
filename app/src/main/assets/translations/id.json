@@ -1,0 +1,1349 @@
+{
+  "enums": {
+    "camera_perspective": {
+      "first_person": "Orang Pertama",
+      "third_person_back": "Orang Ketiga Belakang",
+      "third_person_front": "Orang Ketiga Depan"
+    }
+  },
+  "generic": {
+    "delete": "Hapus",
+    "save": "Simpan",
+    "cancel": "Batal",
+    "close": "Tutup",
+    "yes": "Ya",
+    "no": "Tidak",
+    "ok": "OK",
+    "done": "Selesai",
+    "add": "Tambah",
+    "edit": "Edit",
+    "reset": "Reset",
+    "or": "atau",
+    "none": "Tidak ada"
+  },
+  "color": {
+    "red": "Merah",
+    "green": "Hijau",
+    "blue": "Biru"
+  },
+  "menu": {
+    "mods_settings": "Mod dan Pengaturan",
+    "show_menu_hint": "Tekan {} untuk menampilkan menu Atlas",
+    "profiles": "Profil",
+    "shaders": "Shader",
+    "skins": "Skin & Geometri",
+    "shaders_screen": {
+      "load_from_packs": "Muat shader material.bin dari paket sumber daya",
+      "detail": "v{} · {} material",
+      "detail_one": "v{} · 1 material",
+      "working": "Berfungsi",
+      "broken": "Rusak",
+      "unknown": "Tidak diketahui",
+      "empty": "Tidak ada paket sumber daya global aktif yang memiliki shader material.bin.",
+      "footer": "Aktifkan atau nonaktifkan paket shader di Pengaturan > Sumber Daya Global."
+    },
+    "skins_screen": {
+      "load_custom_geometry": "Muat geometri kustom dari paket skin",
+      "detail": "v{} · {} skin",
+      "detail_one": "v{} · 1 skin",
+      "detail_geometry": " · {} dengan geometri kustom",
+      "geometry_on": "4D",
+      "geometry_off": "Diblokir",
+      "geometry_disabled": "4D mati",
+      "empty": "Belum ada paket skin yang dimuat. Buka Skin Klasik di Ruang Ganti untuk memuat paket skinmu sendiri.",
+      "footer": "Pilih skin di Ruang Ganti."
+    },
+    "add_profile": "Tambah Profil",
+    "profile_exists": "Profil dengan nama ini sudah ada. Pilih nama lain.",
+    "profile_name_invalid": "Masukkan nama profil berisi 2 sampai 29 huruf, angka, atau spasi.",
+    "search_modules": "Cari mod",
+    "client_settings": "Pengaturan Client",
+    "player_skins": "Skin Pemain",
+    "client_settings_description": "Pengaturan global client",
+    "keybind_selector_tip": "Tekan tombol di keyboard atau controller",
+    "hud": {
+      "tip": "Ketuk/klik dan seret untuk memindahkan mod",
+      "tip2": "Tekan lama/klik kanan untuk membuka pengaturan mod",
+      "controller_tip": "D-Pad / Stik Kiri: pilih    LB / RB: ganti    A: pegang    Y: pengaturan",
+      "controller_tip2": "X: pengaturan client    Start: profil    B: tutup",
+      "controller_tip3": "L3: shader    R3: skin & geometri",
+      "controller_tip_grabbed": "D-Pad / Stik Kiri: pindah    LT: halus    A atau B: lepas"
+    },
+    "upgrade_watermark": "Upgrade ke Premium untuk mematikan watermark selamanya",
+    "upgrade_color_picker": "Upgrade ke Premium untuk mengedit warna dengan pemilih warna",
+    "upgrade_unlock_mods": "Upgrade ke Premium",
+    "safe_mode_active": "Mode Aman sedang aktif",
+    "enable_to_preview": "Aktifkan untuk pratinjau",
+    "import_profile": "Impor",
+    "export_profile": "Ekspor",
+    "change_key": "Ganti Tombol",
+    "waiting_for_key": "Menunggu tombol ditekan...",
+    "unbound": "Belum Diatur",
+    "users_online": "Pengguna Atlas online: {}"
+  },
+  "settings": {
+    "menu_key": {
+      "name": "Tombol Editor HUD"
+    },
+    "secondary_menu_key": {
+      "name": "Tombol Menu Kedua"
+    },
+    "mod_list_key": {
+      "name": "Tombol Pengaturan Client"
+    },
+    "show_modules_everywhere": {
+      "name": "Tampilkan Mod di Layar Game"
+    },
+    "search_descriptions": {
+      "name": "Cari Deskripsi Mod"
+    },
+    "hud_snap_lines": {
+      "name": "Snap ke Garis Layar"
+    },
+    "hud_snap_modules": {
+      "name": "Snap ke Mod Lain"
+    },
+    "menu_button": {
+      "name": "Tampilkan Tombol Buka Menu Atlas",
+      "values": {
+        "hide": "Tidak Pernah",
+        "menus": "Di Menu",
+        "always": "Selalu"
+      }
+    },
+    "menu_button_opacity": {
+      "name": "Opasitas Tombol Menu Atlas"
+    },
+    "disable_vsync": {
+      "name": "Buka Batas FPS"
+    },
+    "performance_mode": {
+      "name": "Mode Performa"
+    },
+    "send_user_presence": {
+      "name": "Beri Tahu Pemain Lain Kamu Pakai Atlas Client"
+    },
+    "show_online_users": {
+      "name": "Tampilkan Jumlah Pengguna Atlas Online"
+    },
+    "disable_watermark": {
+      "name": "Matikan Watermark dalam Game"
+    },
+    "menu_blur": {
+      "name": "Blur Menu"
+    },
+    "menu_blur_intensity": {
+      "name": "Intensitas Blur Menu"
+    },
+    "menu_layout": {
+      "name": "Tata Letak Menu",
+      "values": {
+        "auto": "Otomatis",
+        "compact": "Ringkas",
+        "expanded": "Luas"
+      }
+    },
+    "ui_scale": {
+      "name": "Skala UI Atlas"
+    },
+    "ui_click_sounds": {
+      "name": "Suara Klik di UI"
+    },
+    "language": {
+      "name": "Bahasa",
+      "values": {
+        "system": "Bawaan Sistem"
+      }
+    }
+  },
+  "shared_settings": {
+    "text_size": {
+      "name": "Ukuran Teks"
+    },
+    "rounding": {
+      "name": "Radius Sudut"
+    },
+    "opacity": {
+      "name": "Opasitas"
+    },
+    "border": {
+      "name": "Border"
+    },
+    "scale": {
+      "name": "Skala"
+    },
+    "precision": {
+      "name": "Presisi"
+    },
+    "text": {
+      "name": "Teks"
+    },
+    "prefix": {
+      "name": "Awalan"
+    },
+    "suffix": {
+      "name": "Akhiran"
+    },
+    "width": {
+      "name": "Lebar"
+    },
+    "height": {
+      "name": "Tinggi"
+    },
+    "minecraft_font": {
+      "name": "Pakai Font Minecraft"
+    },
+    "padding_x": {
+      "name": "Padding X"
+    },
+    "padding_y": {
+      "name": "Padding Y"
+    },
+    "button_text": {
+      "name": "Teks Tombol"
+    },
+    "hide_element": {
+      "name": "Sembunyikan"
+    },
+    "bar_visual": {
+      "name": "Mode Bar",
+      "desc": "Tampilkan bar progres yang terisi, bukan persentase teks."
+    },
+    "bar_horizontal": {
+      "name": "Horizontal",
+      "desc": "Isi bar dari kiri ke kanan, bukan dari bawah ke atas."
+    },
+    "bar_fill": {
+      "name": "Warna Isi",
+      "desc": "Warna bagian bar yang terisi."
+    },
+    "bar_background": {
+      "name": "Warna Latar",
+      "desc": "Warna latar bar."
+    },
+    "bar_length": {
+      "name": "Panjang",
+      "desc": "Panjang bar searah pengisian."
+    },
+    "bar_thickness": {
+      "name": "Ketebalan",
+      "desc": "Ketebalan bar melintang terhadap arah pengisian."
+    },
+    "bar_rounding": {
+      "name": "Radius Sudut",
+      "desc": "Radius sudut bar."
+    },
+    "bar_padding": {
+      "name": "Padding",
+      "desc": "Jarak antara latar dan isi."
+    },
+    "key_bind": {
+      "name": "Tombol Aktif"
+    },
+    "action_bind": {
+      "name": "Tombol"
+    },
+    "background": {
+      "name": "Latar"
+    },
+    "background_color": {
+      "name": "Warna Latar"
+    },
+    "text_color": {
+      "name": "Warna Teks"
+    },
+    "border_color": {
+      "name": "Warna Border"
+    },
+    "enabled": {
+      "name": "Aktif"
+    },
+    "hud": {
+      "name": "HUD"
+    }
+  },
+  "mods": {
+    "auto_sprint": {
+      "name": "Auto Sprint",
+      "desc": "Otomatis sprint saat berjalan."
+    },
+    "no_disconnect": {
+      "name": "Anti Disconnect",
+      "desc": "Mencegah koneksi terputus saat aplikasi berjalan di latar belakang."
+    },
+    "cps_display": {
+      "name": "Tampilan CPS",
+      "desc": "Menampilkan jumlah klik per detik.",
+      "mode": {
+        "name": "Jenis Klik",
+        "values": {
+          "left": "Kiri",
+          "right": "Kanan",
+          "both": "Keduanya"
+        }
+      },
+      "attacks_for_left": {
+        "name": "Hitung Hanya Serangan sebagai Klik Kiri"
+      }
+    },
+    "break_indicator": {
+      "name": "Indikator Penghancuran",
+      "desc": "Menunjukkan seberapa jauh kamu menghancurkan blok.",
+      "last": {
+        "name": "Progres Terakhir",
+        "desc": "Pakai progres penghancuran blok yang terakhir kamu gali."
+      }
+    },
+    "bow_indicator": {
+      "name": "Indikator Busur",
+      "desc": "Menunjukkan tarikan busur, busur silang, atau trident.",
+      "hide_when_charged": {
+        "name": "Sembunyikan Saat Penuh",
+        "desc": "Sembunyikan indikator setelah busur tertarik penuh."
+      }
+    },
+    "player_tab": {
+      "name": "Daftar Pemain",
+      "desc": "Menampilkan pemain di dunia saat ini.",
+      "column_gap": {
+        "name": "Jarak Kolom",
+        "desc": "Jarak antar kolom daftar pemain."
+      },
+      "hold": {
+        "name": "Tampilkan Saat Ditahan",
+        "desc": "Tampilkan daftar pemain hanya saat tombolnya ditahan."
+      }
+    },
+    "armor_hud": {
+      "name": "HUD Armor",
+      "desc": "Menampilkan armor dan item di tanganmu di HUD.",
+      "horizontal": {
+        "name": "Horizontal"
+      },
+      "durability": {
+        "name": "Tampilkan Durabilitas"
+      },
+      "adaptive_durability_color": {
+        "name": "Warna Durabilitas Adaptif"
+      },
+      "item_size": {
+        "name": "Ukuran Item"
+      }
+    },
+    "inventory_hud": {
+      "name": "HUD Inventaris",
+      "desc": "Menampilkan inventarismu di HUD.",
+      "background_style": {
+        "name": "Gaya Latar",
+        "desc": "Minecraft memakai tekstur panel dan slot inventaris dari game. Dasar menggambar kotak yang lebih terang dengan garis tepi di belakang tiap slot.",
+        "values": {
+          "minecraft": "Minecraft",
+          "basic": "Dasar"
+        }
+      },
+      "show_hotbar": {
+        "name": "Tampilkan Hotbar",
+        "desc": "Menampilkan juga hotbar di bawah inventaris."
+      },
+      "show_counts": {
+        "name": "Tampilkan Jumlah Tumpukan",
+        "desc": "Menggambar jumlah tumpukan di tiap item."
+      },
+      "scale": {
+        "name": "Skala",
+        "desc": "Ukuran tampilan inventaris."
+      },
+      "minecraft_color": {
+        "name": "Warna Minecraft",
+        "desc": "Gaya Minecraft: rona tekstur panel dan slot."
+      },
+      "background_color": {
+        "name": "Warna Latar",
+        "desc": "Gaya Dasar: warna latar panel."
+      },
+      "slot_color": {
+        "name": "Warna Slot",
+        "desc": "Gaya Dasar: kotak yang lebih terang di belakang tiap slot."
+      },
+      "outline_color": {
+        "name": "Warna Garis Tepi",
+        "desc": "Gaya Dasar: warna garis tepi slot."
+      }
+    },
+    "chunk_borders": {
+      "name": "Batas Chunk",
+      "desc": "Menampilkan batas antar chunk."
+    },
+    "fps_display": {
+      "name": "Tampilan FPS",
+      "desc": "Menampilkan frame per detik (FPS) di layar.",
+      "show_lows": {
+        "name": "Tampilkan FPS Terendah"
+      },
+      "lows_prefix": {
+        "name": "Awalan Terendah"
+      },
+      "lows_suffix": {
+        "name": "Akhiran Terendah"
+      }
+    },
+    "frame_time_display": {
+      "name": "Tampilan Frame Time",
+      "desc": "Menampilkan waktu yang dibutuhkan untuk merender satu frame.",
+      "interval": {
+        "name": "Interval Pembaruan",
+        "desc": "Seberapa sering frame time diperbarui (dalam ms)."
+      }
+    },
+    "clock": {
+      "name": "Jam",
+      "desc": "Menampilkan waktu saat ini.",
+      "twenty_four_hour_time": {
+        "name": "Waktu 24 Jam",
+        "desc": "Tampilkan waktu dalam format 24 jam."
+      },
+      "date_format": {
+        "name": "Format Tanggal",
+        "values": {
+          "mmddyyyy": "MM/DD/YYYY",
+          "ddmmyyyy": "DD/MM/YYYY",
+          "yyyymmdd": "YYYY/MM/DD"
+        }
+      },
+      "show_seconds": {
+        "name": "Tampilkan Detik",
+        "desc": "Tampilkan detik di jam."
+      },
+      "show_date": {
+        "name": "Tampilkan Tanggal",
+        "desc": "Tampilkan tanggal saat ini."
+      }
+    },
+    "fullbright": {
+      "name": "Fullbright",
+      "desc": "Membuat dunia terang sepenuhnya (bukan Vibrant Visuals).",
+      "gamma": {
+        "name": "Gamma"
+      }
+    },
+    "hitboxes": {
+      "name": "Hitbox",
+      "desc": "Menampilkan area entitas yang bisa terkena serangan.",
+      "box_color": {
+        "name": "Warna Kotak"
+      },
+      "outline_thickness": {
+        "name": "Ketebalan Garis Tepi",
+        "desc": "Ketebalan garis tepi hitbox di dunia, maksimal seperempat blok. Angka 0 mempertahankan garis tepi 1 px."
+      },
+      "players_only": {
+        "name": "Hanya Pemain"
+      },
+      "show_eye_line": {
+        "name": "Tampilkan Garis Mata"
+      },
+      "eye_line_color": {
+        "name": "Warna Garis Mata"
+      },
+      "show_looking_at": {
+        "name": "Tampilkan Arah Pandang"
+      },
+      "looking_at_color": {
+        "name": "Warna Arah Pandang"
+      },
+      "bounding_box": {
+        "name": "Bounding Box"
+      }
+    },
+    "ping_display": {
+      "name": "Tampilan Ping",
+      "desc": "Menampilkan pingmu saat terhubung ke server."
+    },
+    "quick_drop": {
+      "name": "Buang Cepat",
+      "desc": "Membuang item dengan cepat saat menekan tombol di mode layar sentuh.",
+      "java_drop": {
+        "name": "Tahan untuk Buang (Java)"
+      }
+    },
+    "offhand_shortcut": {
+      "name": "Pintasan Tangan Sekunder",
+      "desc": "Menukar item yang dipilih dengan item di tangan sekundermu. Dunia atau server harus mengaktifkan eksperimen tangan sekunder."
+    },
+    "inventory_hotkeys": {
+      "name": "Pintasan Hotbar",
+      "desc": "Tombol di layar dan keybind untuk beralih ke tiap slot hotbar.",
+      "slots": {
+        "slot_1": "Slot 1",
+        "slot_2": "Slot 2",
+        "slot_3": "Slot 3",
+        "slot_4": "Slot 4",
+        "slot_5": "Slot 5",
+        "slot_6": "Slot 6",
+        "slot_7": "Slot 7",
+        "slot_8": "Slot 8",
+        "slot_9": "Slot 9"
+      }
+    },
+    "quick_perspective": {
+      "name": "Perspektif Cepat",
+      "desc": "Memungkinkan kamu mengganti perspektif dengan cepat saat bermain, untuk perangkat layar sentuh.",
+      "quick_switch": {
+        "name": "Ganti Cepat",
+        "desc": "Beralih sementara ke perspektif yang dipilih selama ditahan, lalu kembali ke perspektif sebelumnya."
+      },
+      "perspective": {
+        "name": "Perspektif",
+        "desc": "Perspektif tujuan saat Ganti Cepat ditahan."
+      }
+    },
+    "speed_display": {
+      "name": "Tampilan Kecepatan",
+      "desc": "Menampilkan kecepatanmu."
+    },
+    "zoom": {
+      "name": "Zoom",
+      "desc": "Membuat kamera memperbesar ke kejauhan.",
+      "zoom_amount": {
+        "name": "Pengali Zoom"
+      },
+      "animation": {
+        "name": "Animasi",
+        "desc": "Pakai animasi zoom atau tidak."
+      },
+      "animation_speed": {
+        "name": "Kecepatan Animasi",
+        "desc": "Kecepatan animasi."
+      },
+      "hold": {
+        "name": "Tahan"
+      },
+      "dpi_adjust": {
+        "name": "Penyesuaian Sensitivitas"
+      }
+    },
+    "command_shortcuts": {
+      "name": "Pintasan Perintah",
+      "desc": "Pintasan untuk perintah seperti /gms, /gmc, dll.",
+      "alias": {
+        "name": "Alias"
+      },
+      "replacement": {
+        "name": "Pengganti"
+      },
+      "shortcuts": {
+        "name": "Pintasan Perintah"
+      }
+    },
+    "command_hotkey": {
+      "name": "Hotkey Perintah",
+      "desc": "Hubungkan perintah Minecraft (/) atau Atlas (.) ke tombol di layar dan tombol keyboard.",
+      "command": {
+        "name": "Perintah"
+      },
+      "atlas_command": {
+        "name": "Jalankan Perintah Atlas"
+      },
+      "hotkeys": {
+        "name": "Hotkey Perintah"
+      }
+    },
+    "environment": {
+      "name": "Lingkungan & Cuaca",
+      "desc": "Mengubah tampilan lingkungan, warna kabut, dan cuaca.",
+      "editing_time": {
+        "name": "Ubah Waktu"
+      },
+      "new_time": {
+        "name": "Waktu"
+      },
+      "edit_weather": {
+        "name": "Ubah Cuaca"
+      },
+      "rain_amount": {
+        "name": "Jumlah Hujan"
+      },
+      "thunderstorm_amount": {
+        "name": "Jumlah Petir"
+      },
+      "editing_fog": {
+        "name": "Ubah Kabut"
+      },
+      "fog_color": {
+        "name": "Warna Kabut"
+      }
+    },
+    "coordinates_display": {
+      "name": "Koordinat",
+      "desc": "Menampilkan koordinat pemain."
+    },
+    "text_hotkey": {
+      "name": "Hotkey Teks Chat",
+      "desc": "Hubungkan pesan chat ke tombol di layar dan tombol keyboard.",
+      "hotkeys": {
+        "name": "Hotkey Teks"
+      }
+    },
+    "view_model": {
+      "name": "View Model",
+      "desc": "Menyesuaikan tampilan item di tangan.",
+      "translation_x": {
+        "name": "Pergeseran X"
+      },
+      "translation_y": {
+        "name": "Pergeseran Y"
+      },
+      "translation_z": {
+        "name": "Pergeseran Z"
+      },
+      "rotation_x": {
+        "name": "Rotasi X"
+      },
+      "rotation_y": {
+        "name": "Rotasi Y"
+      },
+      "rotation_z": {
+        "name": "Rotasi Z"
+      },
+      "scale_x": {
+        "name": "Skala X"
+      },
+      "scale_y": {
+        "name": "Skala Y"
+      },
+      "scale_z": {
+        "name": "Skala Z"
+      },
+      "left_hand": {
+        "name": "Mode Tangan Kiri"
+      }
+    },
+    "hurt_cam": {
+      "name": "Hurt Cam",
+      "desc": "Mematikan guncangan kamera saat terluka."
+    },
+    "server_display": {
+      "name": "Tampilan Server",
+      "desc": "Menampilkan nama server.",
+      "show_featured_name": {
+        "name": "Tampilkan Server Unggulan"
+      },
+      "show_numeric_ip": {
+        "name": "Tampilkan IP Numerik (x.x.x.x)"
+      },
+      "messages": {
+        "no_server": "Tidak ada server"
+      }
+    },
+    "keystrokes": {
+      "name": "Keystrokes",
+      "desc": "Menampilkan tombol gerak dan statusnya.",
+      "keystroke_size": {
+        "name": "Ukuran Tombol"
+      },
+      "space_bar": {
+        "name": "Spasi"
+      },
+      "space_bar_size": {
+        "name": "Tinggi Spasi"
+      },
+      "unpressed_color": {
+        "name": "Warna Tidak Ditekan"
+      },
+      "pressed_color": {
+        "name": "Warna Ditekan"
+      },
+      "unpressed_text_color": {
+        "name": "Warna Teks Tidak Ditekan"
+      },
+      "pressed_text_color": {
+        "name": "Warna Teks Ditekan"
+      }
+    },
+    "cinematic_camera": {
+      "name": "Kamera Sinematik",
+      "desc": "Membuat kameramu mulus dan sinematik seperti di Java Edition.",
+      "intensity": {
+        "name": "Intensitas"
+      }
+    },
+    "gyro": {
+      "name": "Gyro",
+      "desc": "Membidik dengan memutar ponsel atau controller yang kompatibel.",
+      "input_source": {
+        "name": "Sumber Input",
+        "desc": "Pilih jenis perangkat yang mengendalikan bidikan gyro.",
+        "values": {
+          "auto": "Otomatis",
+          "phone": "Ponsel",
+          "controller": "Controller"
+        }
+      },
+      "device": {
+        "name": "Perangkat Gyro",
+        "desc": "Pilih gyro terhubung yang dipakai.",
+        "values": {
+          "auto": "Otomatis"
+        }
+      },
+      "sensitivity": {
+        "name": "Sensitivitas",
+        "desc": "Kecepatan bidik per derajat rotasi perangkat."
+      },
+      "vertical_ratio": {
+        "name": "Rasio Vertikal",
+        "desc": "Kecepatan bidik vertikal dibanding bidik horizontal."
+      },
+      "dynamic_sensitivity": {
+        "name": "Sensitivitas Dinamis",
+        "desc": "Menaikkan sensitivitas saat kamu bergerak lebih cepat."
+      },
+      "fast_sensitivity": {
+        "name": "Sensitivitas Cepat",
+        "desc": "Sensitivitas saat sensitivitas dinamis aktif."
+      },
+      "acceleration_start_speed": {
+        "name": "Awal Akselerasi (deg/s)",
+        "desc": "Kecepatan gerak saat penskalaan dimulai."
+      },
+      "acceleration_full_speed": {
+        "name": "Akselerasi Penuh (deg/s)",
+        "desc": "Kecepatan gerak saat sensitivitas cepat tercapai."
+      },
+      "deadzone_cutoff": {
+        "name": "Deadzone (deg/s)",
+        "desc": "Mengabaikan gerakan gyro di bawah kecepatan ini."
+      },
+      "deadzone_recovery_width": {
+        "name": "Pelunakan Deadzone (deg/s)",
+        "desc": "Memperhalus tepi deadzone."
+      },
+      "smoothing_time": {
+        "name": "Waktu Penghalusan (ms)",
+        "desc": "Menstabilkan gerakan bidik kecil. Nilai lebih tinggi menambah jeda."
+      },
+      "smoothing_bypass_speed": {
+        "name": "Lewati Penghalusan (deg/s)",
+        "desc": "Mengurangi penghalusan saat gerakan makin cepat."
+      },
+      "activation_mode": {
+        "name": "Mode Aktivasi",
+        "desc": "Mengatur kapan bidikan gyro aktif.",
+        "values": {
+          "toggle": "Toggle",
+          "hold_to_enable": "Tahan untuk Aktif",
+          "hold_to_pause": "Tahan untuk Jeda"
+        }
+      },
+      "calibrate": {
+        "name": "Kalibrasi",
+        "desc": "Mengoreksi drift gyro untuk sesi ini (tidak sempurna, tergantung sensor gyroscope-mu)."
+      },
+      "measure_noise": {
+        "name": "Diagnostik",
+        "desc": "Mengukur drift dan noise tanpa mengubah kalibrasi."
+      },
+      "invert_horizontal": {
+        "name": "Balik Horizontal",
+        "desc": "Membalik bidikan horizontal."
+      },
+      "invert_vertical": {
+        "name": "Balik Vertikal",
+        "desc": "Membalik bidikan vertikal."
+      },
+      "messages": {
+        "calibration": {
+          "requires_enabled": "Aktifkan Gyro sebelum memulai kalibrasi.",
+          "prompt": "Letakkan ponsel atau controller di permukaan yang stabil dan datar.",
+          "diagnostics_prompt": "Letakkan ponsel atau controller di permukaan yang stabil dan datar.",
+          "success": "Kalibrasi selesai. Koreksi drift diterapkan untuk sesi ini.",
+          "failed_samples": "Kalibrasi gagal: sampel gyro tidak cukup. Coba lagi.",
+          "failed_accelerometer_samples": "Kalibrasi gagal: sampel pemeriksaan gerak tidak cukup. Coba lagi.",
+          "failed_motion": "Kalibrasi gagal: perangkat bergerak. Jaga agar tetap diam dan coba lagi.",
+          "failed_stability": "Kalibrasi gagal: pembacaan drift tidak stabil. Jaga perangkat tetap diam dan coba lagi.",
+          "verification_failed_samples": "Kalibrasi gagal: sampel verifikasi tidak cukup. Kalibrasi sebelumnya tidak diubah.",
+          "verification_failed_accelerometer_samples": "Kalibrasi gagal: sampel pemeriksaan gerak saat verifikasi tidak cukup. Kalibrasi sebelumnya tidak diubah.",
+          "verification_failed_motion": "Kalibrasi gagal: perangkat bergerak saat verifikasi. Kalibrasi sebelumnya tidak diubah.",
+          "verification_failed_stability": "Kalibrasi gagal: pembacaan verifikasi tidak stabil. Kalibrasi sebelumnya tidak diubah.",
+          "verification_failed_bias_mismatch": "Kalibrasi gagal: pembacaan verifikasi tidak cocok. Kalibrasi sebelumnya tidak diubah.",
+          "unexpected_failure": "Kalibrasi tidak bisa diselesaikan karena status verifikasinya hilang. Kalibrasi sebelumnya tidak diubah.",
+          "source_changed": "Input gyro berubah atau terputus, jadi pengukuran dibatalkan.",
+          "diagnostics_success": "Diagnostik gyro lolos.",
+          "diagnostics_failed": "Diagnostik gyro mendeteksi masalah pada sensor atau stabilitas."
+        },
+        "unavailable": "Tidak ada gyroscope ponsel atau controller yang bisa dipakai saat ini.",
+        "phone_unavailable": "Gyroscope tidak ditemukan di ponsel.",
+        "controller_unavailable": "Gyroscope tidak ditemukan di controller.",
+        "report": {
+          "verification_difference": "Selisih drift verifikasi (X / Y / Z):",
+          "limit": "batas:",
+          "accelerometer_sample_rate": "Laju sampel akselerometer:",
+          "accelerometer_samples": "Sampel akselerometer:",
+          "applied_correction": "Koreksi yang diterapkan (X / Y / Z):",
+          "motion_check": "Pemeriksaan gerak:",
+          "gyro_and_accelerometer": "gyro + akselerometer",
+          "gyro_only": "gyro saja",
+          "stationary_noise": "Noise saat diam:",
+          "samples": "Sampel:",
+          "complete": "Diagnostik selesai. Tidak ada perubahan pada kalibrasi.",
+          "cause_both": "Penyebab: pembacaan gyro dan pemeriksaan gerak berubah terlalu jauh.",
+          "cause_motion_check": "Penyebab: pembacaan pemeriksaan gerak berubah terlalu jauh.",
+          "cause_variation_and_movement": "Penyebab: pembacaan gyro terlalu bervariasi dan gerakannya terlalu besar.",
+          "cause_variation": "Penyebab: pembacaan gyro terlalu bervariasi.",
+          "cause_movement": "Penyebab: gerakan gyro terlalu besar.",
+          "mean_acceleration": "Rata-rata akselerasi (X / Y / Z):",
+          "acceleration_deviation": "Deviasi RMS akselerasi:",
+          "gravity_error": "Rata-rata galat gravitasi:",
+          "peak_acceleration_error": "Galat besar akselerasi puncak:",
+          "acceleration_change": "Perubahan akselerasi maksimum antarblok bersebelahan:",
+          "mean_rate": "Rata-rata laju (X / Y / Z):",
+          "standard_deviation": "Simpangan baku (X / Y / Z):",
+          "peak_sample": "Sampel puncak (X / Y / Z):",
+          "peak_speed": "Kecepatan sudut puncak:",
+          "mean_change": "Perubahan rata-rata maksimum antarblok bersebelahan (X / Y / Z):",
+          "sample_rate": "Laju sampel:",
+          "few_samples": "Diagnostik tidak mendapat cukup sampel gyro. Hasil pengukuran ditampilkan di bawah.",
+          "few_motion_check_samples": "Diagnostik tidak mendapat cukup sampel pemeriksaan gerak. Hasil pengukuran ditampilkan di bawah.",
+          "unstable": "Pembacaan drift tidak stabil. Hasil pengukuran ditampilkan di bawah.",
+          "moved": "Perangkat bergerak saat diagnostik. Hasil pengukuran ditampilkan di bawah."
+        }
+      }
+    },
+    "haptics": {
+      "name": "Haptik",
+      "desc": "Menambahkan umpan balik getaran pada aksi dalam permainan.",
+      "vibrate_on_attack": {
+        "name": "Getar Saat Menyerang",
+        "desc": "Bergetar singkat saat kamu menyerang entitas."
+      },
+      "vibrate_while_breaking_blocks": {
+        "name": "Getar Saat Menghancurkan Blok",
+        "desc": "Berdenyut saat menambang, dengan sensasi yang berubah sesuai jenis blok."
+      },
+      "vibrate_while_charging_bow": {
+        "name": "Getar Saat Menarik Busur",
+        "desc": "Denyutan makin cepat saat menarik busur, busur silang, atau trident."
+      },
+      "vibrate_on_damage": {
+        "name": "Getar Saat Terkena Damage",
+        "desc": "Memberi getaran tegas saat kamu terkena damage."
+      },
+      "vibrate_on_low_health": {
+        "name": "Getar Saat Darah Rendah",
+        "desc": "Berdenyut seperti detak jantung saat darahmu sangat rendah."
+      },
+      "low_health_threshold": {
+        "name": "Batas Darah Detak Jantung",
+        "desc": "Mulai detak jantung saat darah sebanyak ini atau kurang. Dua poin darah sama dengan satu hati."
+      }
+    },
+    "crosshair": {
+      "name": "Crosshair",
+      "desc": "Opsi terkait crosshair Minecraft-mu.",
+      "red_when_entity_in_reach": {
+        "name": "Merah Saat Entitas di Jangkauan",
+        "desc": "Membuat crosshair menjadi merah saat musuh berada dalam jangkauan serang."
+      }
+    },
+    "reach_display": {
+      "name": "Tampilan Jangkauan",
+      "desc": "Menampilkan jangkauanmu saat menyerang entitas."
+    },
+    "third_person_nametag": {
+      "name": "Label Nama",
+      "desc": "Menampilkan label namamu di orang ketiga. Masuk ulang ke game untuk menerapkan."
+    },
+    "audio_subtitles": {
+      "name": "Subtitle Audio",
+      "desc": "Menampilkan nama dan arah suara yang sedang diputar."
+    },
+    "freelook": {
+      "name": "Freelook",
+      "desc": "Memungkinkan kamu melihat sekeliling tanpa menggerakkan karaktermu. (Perspektif 360°)",
+      "hold": {
+        "name": "Tahan"
+      }
+    },
+    "waypoints": {
+      "name": "Waypoint",
+      "desc": "Lihat waypoint client, yaitu penanda yang bisa kamu pasang di mana saja. Gunakan perintah waypoint (ketik .waypoint di chat) untuk mengelola waypoint.",
+      "add_death_waypoint": {
+        "name": "Tambah Waypoint Saat Mati",
+        "desc": "Membuat waypoint di tempat kamu mati."
+      },
+      "remove_death_waypoints_on_leave": {
+        "name": "Hapus Waypoint Kematian Saat Keluar",
+        "desc": "Menghapus waypoint kematian dari dunia saat ini ketika kamu keluar dari dunia itu."
+      },
+      "messages": {
+        "waypoint_already_exists": "Waypoint ini sudah ada",
+        "not_in_world": "Kamu harus berada di dunia untuk membuat waypoint"
+      }
+    },
+    "render_options": {
+      "name": "Opsi Render",
+      "desc": "Ubah opsi render demi performa. Bisa menaikkan FPS.",
+      "disable_entities": {
+        "name": "Matikan Render Entitas"
+      },
+      "disable_block_entities": {
+        "name": "Matikan Render Entitas Blok"
+      },
+      "disable_particles": {
+        "name": "Matikan Partikel"
+      }
+    },
+    "block_overlay": {
+      "name": "Overlay Blok",
+      "desc": "Mengubah tampilan overlay blok bawaan.",
+      "outline": {
+        "name": "Garis Tepi"
+      },
+      "outline_thickness": {
+        "name": "Ketebalan Garis Tepi",
+        "desc": "Ketebalan garis tepi blok di dunia, maksimal seperempat blok. Angka 0 mempertahankan garis tepi 1 px."
+      },
+      "color": {
+        "name": "Warna"
+      },
+      "color2": {
+        "name": "Warna 2"
+      },
+      "color_wave": {
+        "name": "Gelombang Warna"
+      },
+      "color_wave_speed": {
+        "name": "Kecepatan Gelombang Warna"
+      },
+      "render_through_blocks": {
+        "name": "Garis Tepi Tembus Blok"
+      }
+    },
+    "motion_blur": {
+      "name": "Motion Blur",
+      "desc": "Membuat efek motion blur di layar. Paling bagus dengan FPS tinggi dan FPS tanpa batas/VSync mati.",
+      "intensity": {
+        "name": "Intensitas"
+      },
+      "frame_blending": {
+        "name": "Motion Blur Lama",
+        "desc": "Pakai metode motion blur frame blending lama, bukan motion blur kamera."
+      },
+      "exclude_yourself": {
+        "name": "Kecualikan Dirimu",
+        "desc": "Kecualikan dirimu dari motion blur saat di orang ketiga."
+      }
+    },
+    "tnt_timer": {
+      "name": "Timer TNT",
+      "desc": "Menampilkan waktu sebelum TNT meledak.",
+      "fg_color": {
+        "name": "Warna Depan"
+      }
+    },
+    "auto_gg": {
+      "name": "Auto GG",
+      "desc": "Mengirim pesan di chat saat minigame di The Hive, CubeCraft, Lifeboat, atau Galaxite berakhir.",
+      "text": {
+        "name": "Pesan"
+      },
+      "messages": {
+        "invalid_text_length": "Pesan AutoGG harus kurang dari 20 karakter"
+      }
+    },
+    "auto_requeue": {
+      "name": "Auto Requeue",
+      "desc": "Mengantre lagi ke minigame yang sama setelah kamu tersingkir atau game berakhir, di The Hive dan Galaxite.",
+      "on_elimination": {
+        "name": "Requeue Saat Tersingkir"
+      },
+      "delay": {
+        "name": "Jeda (detik)"
+      }
+    },
+    "nickname": {
+      "name": "Nickname",
+      "desc": "Atur nickname-mu sendiri sebagai label nama dan di chat.",
+      "nickname": {
+        "name": "Nickname"
+      }
+    },
+    "player_effect_hud": {
+      "name": "HUD Efek Ramuan",
+      "desc": "Menampilkan efek ramuanmu di HUD.",
+      "show_effect_names": {
+        "name": "Tampilkan Nama Efek"
+      },
+      "hud_size": {
+        "name": "Ukuran HUD"
+      }
+    },
+    "paperdoll": {
+      "name": "Paper Doll",
+      "desc": "Ubah posisi dan ukuran paper doll di HUD.",
+      "size": {
+        "name": "Pengali Ukuran"
+      },
+      "always_show": {
+        "name": "Selalu Tampilkan Pemain"
+      }
+    },
+    "light_overlay": {
+      "name": "Overlay Cahaya",
+      "desc": "Menampilkan area tempat monster bisa spawn pada malam hari (kuning) dan kapan saja (merah).",
+      "distance": {
+        "name": "Jarak Render"
+      }
+    },
+    "minimap": {
+      "name": "Minimap",
+      "desc": "Menampilkan peta kecil di HUD.",
+      "size": {
+        "name": "Ukuran"
+      },
+      "zoom_out": {
+        "name": "Zoom"
+      },
+      "bg_opacity": {
+        "name": "Opasitas Latar"
+      },
+      "shading_enabled": {
+        "name": "Bayangan"
+      },
+      "show_chunk_borders": {
+        "name": "Tampilkan Batas Chunk",
+        "desc": "Tampilkan garis batas chunk di minimap."
+      },
+      "player_heads": {
+        "name": "Kepala Pemain",
+        "desc": "Tampilkan pemain lain sebagai kepala skin mereka, dengan panah arah hadapnya. Hanya di dunia lokal."
+      },
+      "mob_heads": {
+        "name": "Kepala Mob",
+        "desc": "Tampilkan mob di sekitar sebagai kepalanya dari texture pack-mu. Hanya di dunia lokal."
+      }
+    },
+    "health_warn": {
+      "name": "Peringatan Darah Rendah",
+      "desc": "Menampilkan peringatan di layar saat darahmu di bawah batas.",
+      "health_threshold": {
+        "name": "Batas Darah"
+      },
+      "vignette_color": {
+        "name": "Warna Vignette"
+      },
+      "fade": {
+        "name": "Pudar Dalam"
+      }
+    },
+    "cps_limiter": {
+      "name": "Pembatas CPS",
+      "desc": "Membatasi rata-rata klik per detikmu.",
+      "max_cps": {
+        "name": "CPS Maks"
+      }
+    },
+    "direction_hud": {
+      "name": "HUD Arah",
+      "desc": "Menampilkan tampilan mirip kompas dari rotasi pemain.",
+      "fade_out_factor": {
+        "name": "Pudar"
+      }
+    },
+    "dynamic_lighting": {
+      "name": "Pencahayaan Dinamis",
+      "desc": "Mensimulasikan pencahayaan dinamis dari item yang kamu pegang (bukan Vibrant Visuals)."
+    },
+    "quick_hide_hud": {
+      "name": "Sembunyikan HUD Cepat",
+      "desc": "Menyembunyikan atau menampilkan HUD dengan satu tombol.",
+      "hold": {
+        "name": "Tahan, Bukan Ketuk, untuk Menampilkan HUD"
+      },
+      "hide_hand": {
+        "name": "Sembunyikan Tangan"
+      },
+      "hide_outline": {
+        "name": "Sembunyikan Garis Tepi Blok"
+      },
+      "messages": {
+        "tip_hold": "Ketuk & tahan di sini atau tekan kembali untuk menampilkan HUD",
+        "tip_tap": "Ketuk di sini atau tekan kembali untuk menampilkan HUD"
+      }
+    },
+    "item_counter": {
+      "name": "Penghitung Item",
+      "desc": "Menampilkan jumlah ramuan, panah, kristal, dll. di inventarismu.",
+      "potions": {
+        "name": "Tampilkan Ramuan"
+      },
+      "arrows": {
+        "name": "Tampilkan Panah"
+      },
+      "crystals": {
+        "name": "Tampilkan Kristal"
+      },
+      "totems": {
+        "name": "Tampilkan Totem"
+      },
+      "xp_bottles": {
+        "name": "Tampilkan Botol XP"
+      },
+      "overlay_color": {
+        "name": "Warna Overlay"
+      },
+      "always_show": {
+        "name": "Tampilkan 0"
+      }
+    },
+    "debug_menu": {
+      "name": "Menu Debug",
+      "desc": "Menampilkan menu debug rinci seperti F3 di Java Edition. Tekan tombol kembali untuk mematikannya.",
+      "hide_mods": {
+        "name": "Sembunyikan Mod"
+      }
+    },
+    "disable_ore_ui": {
+      "name": "Matikan OreUI",
+      "desc": "Pakai antarmuka klasik di layar yang mendukungnya. Mulai ulang game untuk menerapkan perubahan.",
+      "play_screen": {
+        "name": "Layar Bermain",
+        "desc": "Pakai layar dunia, teman, dan server yang klasik."
+      },
+      "main_menu": {
+        "name": "Menu Utama",
+        "desc": "Pakai menu utama klasik."
+      },
+      "create_world": {
+        "name": "Buat Dunia",
+        "desc": "Pakai layar buat dunia dan template yang klasik."
+      },
+      "edit_world": {
+        "name": "Edit Dunia",
+        "desc": "Pakai layar pengaturan dunia klasik."
+      },
+      "death_screen": {
+        "name": "Layar Kematian",
+        "desc": "Pakai layar kematian klasik."
+      },
+      "bed_screen": {
+        "name": "Layar Tempat Tidur",
+        "desc": "Pakai layar tidur klasik."
+      },
+      "settings_screens": {
+        "name": "Pengaturan",
+        "desc": "Pakai layar pengaturan klasik."
+      },
+      "realms_screens": {
+        "name": "Realms",
+        "desc": "Pakai layar Realms klasik."
+      },
+      "misc": {
+        "name": "Layar Lainnya",
+        "desc": "Pakai versi klasik dari layar lain yang punya versi klasik."
+      }
+    },
+    "combo_counter": {
+      "name": "Penghitung Combo",
+      "desc": "Menampilkan jumlah combo seranganmu."
+    },
+    "fast_inventory": {
+      "name": "Inventaris Cepat",
+      "desc": "Membuka inventarismu langsung tanpa menunggu respons server, berguna saat ping tinggi.",
+      "ping_threshold": {
+        "name": "Aktif di Atas Ping"
+      }
+    },
+    "touch_controls_unlocker": {
+      "name": "Pembuka Kontrol Sentuh",
+      "desc": "Menghapus batas di layar kustomisasi kontrol sentuh.",
+      "unlock_top_zone": {
+        "name": "Buka Zona Atas",
+        "desc": "Memungkinkan tombol dipindahkan ke zona merah di bagian atas layar."
+      },
+      "unlock_opacity": {
+        "name": "Buka Opasitas",
+        "desc": "Menurunkan opasitas minimum tombol dari 15% menjadi 0%."
+      },
+      "unlock_size": {
+        "name": "Buka Ukuran",
+        "desc": "Menaikkan ukuran maksimum tombol hingga 400%."
+      }
+    },
+    "invert_hotbar": {
+      "name": "Hotbar Terbalik",
+      "desc": "Mengisi slot hotbar dari kanan ke kiri saat item diambil atau dipindah cepat/shift-click."
+    },
+    "gui_scale_changer": {
+      "name": "Pengubah Skala GUI",
+      "desc": "(PERINGATAN: Di layar sentuh, mod ini bisa merusak sentuhan hotbar! Masuk ulang ke game untuk mereset skala GUI.) Mengubah skala GUI Minecraft dengan nilai kustom.",
+      "gui_scale": {
+        "name": "Skala GUI"
+      }
+    },
+    "movable_bossbar": {
+      "name": "Bar Bos Bisa Dipindah",
+      "desc": "Memindahkan bar bos dalam game."
+    },
+    "movable_scoreboard": {
+      "name": "Papan Skor Bisa Dipindah",
+      "desc": "Memindahkan papan skor dalam game."
+    },
+    "movable_chat": {
+      "name": "Chat Bisa Dipindah",
+      "desc": "Memindahkan chat dalam game."
+    },
+    "crystal_optimizer": {
+      "name": "Optimizer Kristal",
+      "desc": "Langsung menghapus kristal saat kamu menyerangnya tanpa menunggu respons server, terutama berguna saat ping tinggi."
+    },
+    "item_physics": {
+      "name": "Fisika Item",
+      "desc": "Fisika realistis untuk item yang dijatuhkan.",
+      "disable_shadows": {
+        "name": "Hapus Bayangan"
+      }
+    },
+    "air_swing": {
+      "name": "Ayun di Udara",
+      "desc": "Mengayun saat mengetuk udara di layar sentuh."
+    },
+    "shulker_preview": {
+      "name": "Pratinjau Shulker",
+      "desc": "Menampilkan isi kotak shulker saat diarahkan di inventarismu.",
+      "messages": {
+        "contains": "Berisi {} tumpukan"
+      }
+    },
+    "glint_color": {
+      "name": "Warna Kilau Enchantment",
+      "desc": "Ubah warna semua kilau enchantment.",
+      "glint_color": {
+        "name": "Warna Kilau"
+      }
+    },
+    "slime_chunk_overlay": {
+      "name": "Overlay Chunk Slime",
+      "desc": "Menampilkan overlay dalam game di chunk yang merupakan chunk slime.",
+      "render_radius": {
+        "name": "Radius Overlay (dalam Chunk)"
+      },
+      "overlay_bottom": {
+        "name": "Ketinggian Y Awal Kotak Overlay"
+      },
+      "overlay_height": {
+        "name": "Tinggi Kotak Overlay"
+      }
+    },
+    "quick_item_move": {
+      "name": "Pindah Item Cepat",
+      "desc": "Memindahkan item di inventaris atau wadah dengan cepat lewat ketukan."
+    },
+    "control_debug": {
+      "name": "Control Debug",
+      "desc": "Debug builds only"
+    }
+  },
+  "screen": {
+    "gyro_calibration": {
+      "calibration_title": "Kalibrasi Gyro",
+      "diagnostics_title": "Diagnostik Gyro",
+      "input": "Input",
+      "no_device": "Tidak ada sensor gerak",
+      "calibration_instructions": "Jaga perangkatmu tetap diam sepenuhnya selama pengujian.",
+      "diagnostics_instructions": "Jaga perangkatmu tetap diam sampai pengukuran selesai. Ini TIDAK akan mengalibrasi gyro.",
+      "start_calibration": "Mulai Kalibrasi",
+      "start_diagnostics": "Mulai Diagnostik",
+      "starting": "Menyiapkan sensor gerak",
+      "measuring": "Mengukur drift saat diam",
+      "verifying": "Memverifikasi koreksi",
+      "diagnosing": "Menganalisis kualitas sensor",
+      "keep_still": "Jangan gerakkan atau sentuh perangkat sampai langkah ini selesai.",
+      "preparing": "Menyiapkan sensor",
+      "remaining": "tersisa",
+      "samples": "sampel gyro"
+    }
+  },
+  "premium": {
+    "unlock_all": "Upgrade ke Premium untuk membuka semua mod, termasuk Minimap, Overlay Cahaya, Waypoint, Freelook, dan lainnya!",
+    "unlock_feature": "Upgrade ke Premium untuk membuka {} dan semua mod Premium lainnya.",
+    "offer_ad": "Atau tonton iklan berhadiah untuk membuka semua mod Premium yang didukung selama sesi game ini.",
+    "offer_trial": "Atau mulai uji coba gratis satu kali untuk membuka semua mod Premium yang didukung selama satu jam. Uji coba berakhir saat kamu menutup game.",
+    "watch_ad": "Tonton Iklan",
+    "start_trial": "Mulai Uji Coba",
+    "get": "Dapatkan Premium",
+    "no_thanks": "Tidak, Terima Kasih",
+    "trial_error": "Tidak bisa memulai uji coba, coba lagi nanti.",
+    "trial_unavailable": "Uji coba gratis tidak tersedia di perangkat ini.",
+    "trial_started": "Mod Premium terbuka selama satu jam.",
+    "trial_ending": "Uji coba Premium-mu berakhir dalam 5 menit.",
+    "trial_ended": "Uji coba Premium-mu telah berakhir.",
+    "ad_multiplayer_warning": "Menonton iklan akan keluar sementara dari Minecraft. Kamu mungkin terputus dari game multiplayer ini. Lanjutkan?"
+  },
+  "message": {
+    "vsync_disable_warning": "Membuka batas FPS bisa membuat perangkatmu terlalu panas dan baterai lebih cepat aus. Yakin mau melakukannya?",
+    "reset_settings_warning": "Reset semua pengaturan di halaman ini ke bawaan?",
+    "safe_mode": "Mode Aman aktif, mod dan pengaturan Atlas tidak akan disimpan!",
+    "skin_saved": "Skin disimpan di folder Download",
+    "blocked_hive": "Freelook dan Inventaris Cepat akan dimatikan di The Hive.",
+    "blocked_galaxite": "Freelook akan dimatikan di Galaxite.",
+    "blocked_cubecraft": "Gyro akan dimatikan di CubeCraft.",
+    "blocked_on_server": "Mod ini diblokir di {}",
+    "blocked_no_experiment": "Server atau dunia ini tidak mengaktifkan eksperimen Off-hand Parity"
+  },
+  "command": {
+    "internal_error_message": "Terjadi kesalahan internal saat menjalankan perintah ini",
+    "toggle": {
+      "module_not_found": "Mod tidak ditemukan",
+      "desc": "Mengaktifkan atau mematikan mod.",
+      "enabled": "{} telah diaktifkan",
+      "disabled": "{} telah dimatikan"
+    },
+    "say": {
+      "invalid_length": "Panjang pesan tidak valid (harus 1-255 karakter)",
+      "desc": "Kirim sesuatu ke chat."
+    },
+    "not_in_game": "Kamu harus berada di dunia untuk memakai perintah ini",
+    "usage": "Penggunaan: {}",
+    "unknown": "Perintah tidak dikenal.",
+    "valid_commands": "Semua perintah yang valid:",
+    "set": {
+      "desc": "Mengatur atau men-toggle sebuah pengaturan.",
+      "no_group": "Tidak ada grup pengaturan bernama {}",
+      "options": "Opsi yang tersedia:",
+      "missing_value": "Tentukan nilai pengaturan, atau pakai 'toggle' untuk beralih antara true/false",
+      "not_settable": "Nilai pengaturan ini tidak bisa diubah",
+      "not_toggleable": "Nilai pengaturan ini tidak bisa di-toggle",
+      "success": "'{}' diatur ke {}",
+      "current": "{} diatur ke {}",
+      "no_setting": "Tidak ada pengaturan bernama '{}'"
+    },
+    "waypoint": {
+      "desc": "Kelola waypoint (mod Waypoint harus aktif)",
+      "module_disabled": "Mod Waypoint harus diaktifkan",
+      "created": "Waypoint {} berhasil dibuat di {}, {}, {}",
+      "removed": "Waypoint {} berhasil dihapus",
+      "not_found": "Waypoint tidak ditemukan: {}",
+      "teleporting": "Teleportasi ke waypoint {}"
+    }
+  },
+  "services": {
+    "ingame_pack_changing": {
+      "hint": "Dengan Atlas Client, kini kamu bisa mengganti paket sumber daya tanpa keluar! Coba di Sumber Daya Global."
+    },
+    "custom_skins": {
+      "hint": "Atlas kini mendukung skin 4D dari paket skinmu sendiri! Pilih satu di Skin Klasik.",
+      "load_failed": "Game tidak dapat memuat paket skin ini.",
+      "skins_rejected": "Beberapa skin dalam paket ini tidak dapat dimuat."
+    },
+    "shader_packs": {
+      "checking": "Memeriksa shader...",
+      "older_format": "Dibuat untuk versi game lama (format {})",
+      "newer_format": "Dibuat untuk versi game lebih baru (format {})",
+      "unreadable": "Dibuat untuk versi game lain, atau rusak (material {} tidak dapat dibaca)",
+      "other_platform": "Dibuat untuk platform lain (tidak ada shader untuk perangkat ini)",
+      "compile_failed": "Sebuah shader tidak berfungsi di perangkat ini (material {} gagal dikompilasi)",
+      "encrypted": "Shader terenkripsi tidak dapat diperiksa"
+    }
+  }
+}

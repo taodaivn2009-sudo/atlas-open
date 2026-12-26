@@ -1,0 +1,1349 @@
+{
+  "enums": {
+    "camera_perspective": {
+      "first_person": "Primeira pessoa",
+      "third_person_back": "Terceira pessoa (atrás)",
+      "third_person_front": "Terceira pessoa (frente)"
+    }
+  },
+  "generic": {
+    "delete": "Excluir",
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "yes": "Sim",
+    "no": "Não",
+    "ok": "OK",
+    "done": "Concluído",
+    "add": "Adicionar",
+    "edit": "Editar",
+    "reset": "Redefinir",
+    "or": "ou",
+    "none": "Nenhuma"
+  },
+  "color": {
+    "red": "Vermelho",
+    "green": "Verde",
+    "blue": "Azul"
+  },
+  "menu": {
+    "mods_settings": "Mods e configurações",
+    "show_menu_hint": "Pressione {} para mostrar o menu do Atlas",
+    "profiles": "Perfis",
+    "shaders": "Shaders",
+    "skins": "Skins e geometria",
+    "shaders_screen": {
+      "load_from_packs": "Carregar shaders material.bin dos pacotes de recursos",
+      "detail": "v{} · {} materiais",
+      "detail_one": "v{} · 1 material",
+      "working": "Funciona",
+      "broken": "Quebrado",
+      "unknown": "Desconhecido",
+      "empty": "Nenhum pacote de recursos global ativo tem shaders material.bin.",
+      "footer": "Ative ou desative pacotes de shaders em Configurações > Recursos globais."
+    },
+    "skins_screen": {
+      "load_custom_geometry": "Carregar geometria personalizada dos pacotes de skins",
+      "detail": "v{} · {} skins",
+      "detail_one": "v{} · 1 skin",
+      "detail_geometry": " · {} com geometria personalizada",
+      "geometry_on": "4D",
+      "geometry_off": "Bloqueado",
+      "geometry_disabled": "4D desativado",
+      "empty": "Nenhum pacote de skins carregado ainda. Abra Skins clássicas no Provador para carregar seus próprios pacotes.",
+      "footer": "Escolha uma skin no Provador."
+    },
+    "add_profile": "Adicionar perfil",
+    "profile_exists": "Já existe um perfil com esse nome. Escolha outro nome.",
+    "profile_name_invalid": "Digite um nome de perfil com 2 a 29 letras, números ou espaços.",
+    "search_modules": "Buscar mods",
+    "client_settings": "Configurações do cliente",
+    "player_skins": "Skins de jogadores",
+    "client_settings_description": "Configurações globais do cliente",
+    "keybind_selector_tip": "Pressione uma tecla ou botão do controle",
+    "hud": {
+      "tip": "Toque/clique e arraste para mover os mods",
+      "tip2": "Toque longo/clique direito para abrir as configurações do mod",
+      "controller_tip": "D-Pad / Analógico esq.: selecionar    LB / RB: percorrer    A: pegar    Y: configurações",
+      "controller_tip2": "X: config. do cliente    Start: perfis    B: fechar",
+      "controller_tip3": "L3: shaders    R3: skins e geometria",
+      "controller_tip_grabbed": "D-Pad / Analógico esq.: mover    LT: ajuste fino    A ou B: soltar"
+    },
+    "upgrade_watermark": "Faça upgrade para o Premium e desative a marca d'água para sempre",
+    "upgrade_color_picker": "Faça upgrade para o Premium e edite cores com o seletor de cores",
+    "upgrade_unlock_mods": "Upgrade para Premium",
+    "safe_mode_active": "O modo seguro está ativo no momento",
+    "enable_to_preview": "Ative para visualizar",
+    "import_profile": "Importar",
+    "export_profile": "Exportar",
+    "change_key": "Mudar tecla",
+    "waiting_for_key": "Aguardando tecla...",
+    "unbound": "Sem tecla",
+    "users_online": "Usuários Atlas online: {}"
+  },
+  "settings": {
+    "menu_key": {
+      "name": "Tecla do editor de HUD"
+    },
+    "secondary_menu_key": {
+      "name": "Abrir menu secundário"
+    },
+    "mod_list_key": {
+      "name": "Tecla das configurações do cliente"
+    },
+    "show_modules_everywhere": {
+      "name": "Mostrar mods nas telas do jogo"
+    },
+    "search_descriptions": {
+      "name": "Buscar nas descrições dos mods"
+    },
+    "hud_snap_lines": {
+      "name": "Alinhar às linhas da tela"
+    },
+    "hud_snap_modules": {
+      "name": "Alinhar a outros mods"
+    },
+    "menu_button": {
+      "name": "Botão para abrir o menu do Atlas",
+      "values": {
+        "hide": "Nunca",
+        "menus": "Nos menus",
+        "always": "Sempre"
+      }
+    },
+    "menu_button_opacity": {
+      "name": "Opacidade do botão do menu do Atlas"
+    },
+    "disable_vsync": {
+      "name": "Desbloquear limite de FPS"
+    },
+    "performance_mode": {
+      "name": "Modo de desempenho"
+    },
+    "send_user_presence": {
+      "name": "Mostrar a outros que você usa o Atlas Client"
+    },
+    "show_online_users": {
+      "name": "Mostrar nº de usuários Atlas online"
+    },
+    "disable_watermark": {
+      "name": "Desativar marca d'água no jogo"
+    },
+    "menu_blur": {
+      "name": "Desfoque do menu"
+    },
+    "menu_blur_intensity": {
+      "name": "Intensidade do desfoque do menu"
+    },
+    "menu_layout": {
+      "name": "Layout do menu",
+      "values": {
+        "auto": "Auto",
+        "compact": "Compacto",
+        "expanded": "Expandido"
+      }
+    },
+    "ui_scale": {
+      "name": "Escala da interface do Atlas"
+    },
+    "ui_click_sounds": {
+      "name": "Sons de clique na interface"
+    },
+    "language": {
+      "name": "Idioma",
+      "values": {
+        "system": "Padrão do sistema"
+      }
+    }
+  },
+  "shared_settings": {
+    "text_size": {
+      "name": "Tamanho do texto"
+    },
+    "rounding": {
+      "name": "Arredondamento"
+    },
+    "opacity": {
+      "name": "Opacidade"
+    },
+    "border": {
+      "name": "Borda"
+    },
+    "scale": {
+      "name": "Escala"
+    },
+    "precision": {
+      "name": "Precisão"
+    },
+    "text": {
+      "name": "Texto"
+    },
+    "prefix": {
+      "name": "Prefixo"
+    },
+    "suffix": {
+      "name": "Sufixo"
+    },
+    "width": {
+      "name": "Largura"
+    },
+    "height": {
+      "name": "Altura"
+    },
+    "minecraft_font": {
+      "name": "Usar fonte do Minecraft"
+    },
+    "padding_x": {
+      "name": "Espaçamento X"
+    },
+    "padding_y": {
+      "name": "Espaçamento Y"
+    },
+    "button_text": {
+      "name": "Texto do botão"
+    },
+    "hide_element": {
+      "name": "Ocultar"
+    },
+    "bar_visual": {
+      "name": "Modo de barra",
+      "desc": "Mostra uma barra de progresso preenchida em vez de uma porcentagem em texto."
+    },
+    "bar_horizontal": {
+      "name": "Horizontal",
+      "desc": "Preenche a barra da esquerda para a direita, e não de baixo para cima."
+    },
+    "bar_fill": {
+      "name": "Cor do preenchimento",
+      "desc": "Cor da parte preenchida da barra."
+    },
+    "bar_background": {
+      "name": "Cor do fundo",
+      "desc": "Cor do fundo da barra."
+    },
+    "bar_length": {
+      "name": "Comprimento",
+      "desc": "Comprimento da barra na direção do preenchimento."
+    },
+    "bar_thickness": {
+      "name": "Espessura",
+      "desc": "Espessura da barra no sentido perpendicular ao preenchimento."
+    },
+    "bar_rounding": {
+      "name": "Arredondamento",
+      "desc": "Arredondamento dos cantos da barra."
+    },
+    "bar_padding": {
+      "name": "Espaçamento",
+      "desc": "Espaço entre o fundo e o preenchimento."
+    },
+    "key_bind": {
+      "name": "Tecla de ativação"
+    },
+    "action_bind": {
+      "name": "Tecla"
+    },
+    "background": {
+      "name": "Fundo"
+    },
+    "background_color": {
+      "name": "Cor do fundo"
+    },
+    "text_color": {
+      "name": "Cor do texto"
+    },
+    "border_color": {
+      "name": "Cor da borda"
+    },
+    "enabled": {
+      "name": "Ativado"
+    },
+    "hud": {
+      "name": "HUD"
+    }
+  },
+  "mods": {
+    "auto_sprint": {
+      "name": "Corrida automática",
+      "desc": "Corre automaticamente ao andar."
+    },
+    "no_disconnect": {
+      "name": "Sem desconexão",
+      "desc": "Evita a desconexão ao colocar o app em segundo plano."
+    },
+    "cps_display": {
+      "name": "Exibição de CPS",
+      "desc": "Mostra seus cliques por segundo.",
+      "mode": {
+        "name": "Tipo de clique",
+        "values": {
+          "left": "Esquerdo",
+          "right": "Direito",
+          "both": "Ambos"
+        }
+      },
+      "attacks_for_left": {
+        "name": "Contar só ataques como clique esquerdo"
+      }
+    },
+    "break_indicator": {
+      "name": "Indicador de quebra",
+      "desc": "Mostra o quanto você já avançou na quebra de um bloco.",
+      "last": {
+        "name": "Último progresso",
+        "desc": "Usa o progresso de quebra do último bloco minerado."
+      }
+    },
+    "bow_indicator": {
+      "name": "Indicador de arco",
+      "desc": "Mostra a carga de um arco, besta ou tridente puxado.",
+      "hide_when_charged": {
+        "name": "Ocultar quando carregado",
+        "desc": "Oculta o indicador quando o arco estiver totalmente carregado."
+      }
+    },
+    "player_tab": {
+      "name": "Lista de jogadores",
+      "desc": "Mostra os jogadores do mundo atual.",
+      "column_gap": {
+        "name": "Espaço entre colunas",
+        "desc": "Espaço entre as colunas da lista de jogadores."
+      },
+      "hold": {
+        "name": "Mostrar ao segurar",
+        "desc": "Mostra a lista de jogadores só enquanto a tecla estiver pressionada."
+      }
+    },
+    "armor_hud": {
+      "name": "HUD de armadura",
+      "desc": "Mostra sua armadura e o item na sua mão no HUD.",
+      "horizontal": {
+        "name": "Horizontal"
+      },
+      "durability": {
+        "name": "Mostrar durabilidade"
+      },
+      "adaptive_durability_color": {
+        "name": "Cor de durabilidade adaptativa"
+      },
+      "item_size": {
+        "name": "Tamanho dos itens"
+      }
+    },
+    "inventory_hud": {
+      "name": "HUD de inventário",
+      "desc": "Mostra seu inventário no HUD.",
+      "background_style": {
+        "name": "Estilo do fundo",
+        "desc": "Minecraft usa o painel de inventário e as texturas de espaço do jogo. Básico desenha um retângulo mais claro com contorno atrás de cada espaço.",
+        "values": {
+          "minecraft": "Minecraft",
+          "basic": "Básico"
+        }
+      },
+      "show_hotbar": {
+        "name": "Mostrar barra rápida",
+        "desc": "Mostra também a barra rápida abaixo do inventário."
+      },
+      "show_counts": {
+        "name": "Mostrar quantidades",
+        "desc": "Desenha a quantidade da pilha em cada item."
+      },
+      "scale": {
+        "name": "Escala",
+        "desc": "Tamanho da exibição do inventário."
+      },
+      "minecraft_color": {
+        "name": "Cor do Minecraft",
+        "desc": "Estilo Minecraft: tonalidade do painel e das texturas de espaço."
+      },
+      "background_color": {
+        "name": "Cor do fundo",
+        "desc": "Estilo Básico: cor do fundo do painel."
+      },
+      "slot_color": {
+        "name": "Cor do espaço",
+        "desc": "Estilo Básico: o retângulo mais claro atrás de cada espaço."
+      },
+      "outline_color": {
+        "name": "Cor do contorno",
+        "desc": "Estilo Básico: cor do contorno do espaço."
+      }
+    },
+    "chunk_borders": {
+      "name": "Bordas de chunk",
+      "desc": "Mostra as bordas entre os chunks."
+    },
+    "fps_display": {
+      "name": "Exibição de FPS",
+      "desc": "Mostra seus quadros por segundo (FPS) na tela.",
+      "show_lows": {
+        "name": "Mostrar menor taxa de quadros"
+      },
+      "lows_prefix": {
+        "name": "Prefixo do mínimo"
+      },
+      "lows_suffix": {
+        "name": "Sufixo do mínimo"
+      }
+    },
+    "frame_time_display": {
+      "name": "Exibição de tempo de quadro",
+      "desc": "Mostra o tempo que leva para renderizar um quadro",
+      "interval": {
+        "name": "Intervalo de atualização",
+        "desc": "Com que frequência o tempo de quadro é atualizado (em ms)"
+      }
+    },
+    "clock": {
+      "name": "Relógio",
+      "desc": "Mostra a hora atual.",
+      "twenty_four_hour_time": {
+        "name": "Formato de 24 horas",
+        "desc": "Mostra a hora no formato de 24 horas."
+      },
+      "date_format": {
+        "name": "Formato da data",
+        "values": {
+          "mmddyyyy": "MM/DD/AAAA",
+          "ddmmyyyy": "DD/MM/AAAA",
+          "yyyymmdd": "AAAA/MM/DD"
+        }
+      },
+      "show_seconds": {
+        "name": "Mostrar segundos",
+        "desc": "Mostra os segundos no relógio."
+      },
+      "show_date": {
+        "name": "Mostrar data",
+        "desc": "Mostra a data atual."
+      }
+    },
+    "fullbright": {
+      "name": "Fullbright",
+      "desc": "Deixa o mundo totalmente iluminado (exceto no Vibrant Visuals).",
+      "gamma": {
+        "name": "Gama"
+      }
+    },
+    "hitboxes": {
+      "name": "Hitboxes",
+      "desc": "Revela as áreas de acerto das entidades.",
+      "box_color": {
+        "name": "Cor da caixa"
+      },
+      "outline_thickness": {
+        "name": "Espessura do contorno",
+        "desc": "Espessura do contorno da hitbox no mundo, até um quarto de bloco. 0 mantém o contorno de 1 px."
+      },
+      "players_only": {
+        "name": "Só jogadores"
+      },
+      "show_eye_line": {
+        "name": "Mostrar linha dos olhos"
+      },
+      "eye_line_color": {
+        "name": "Cor da linha dos olhos"
+      },
+      "show_looking_at": {
+        "name": "Mostrar linha de visão"
+      },
+      "looking_at_color": {
+        "name": "Cor da linha de visão"
+      },
+      "bounding_box": {
+        "name": "Caixa delimitadora"
+      }
+    },
+    "ping_display": {
+      "name": "Exibição de ping",
+      "desc": "Mostra seu ping ao estar conectado a um servidor."
+    },
+    "quick_drop": {
+      "name": "Soltar rápido",
+      "desc": "Solta um item rapidamente ao pressionar um botão no modo touchscreen.",
+      "java_drop": {
+        "name": "Segurar para soltar (Java)"
+      }
+    },
+    "offhand_shortcut": {
+      "name": "Atalho para a mão secundária",
+      "desc": "Troca o item selecionado pelo da sua mão secundária. O mundo ou servidor precisa ter o experimento de mão secundária ativado."
+    },
+    "inventory_hotkeys": {
+      "name": "Atalhos da barra rápida",
+      "desc": "Botões na tela e teclas para trocar para cada espaço da barra rápida.",
+      "slots": {
+        "slot_1": "Espaço 1",
+        "slot_2": "Espaço 2",
+        "slot_3": "Espaço 3",
+        "slot_4": "Espaço 4",
+        "slot_5": "Espaço 5",
+        "slot_6": "Espaço 6",
+        "slot_7": "Espaço 7",
+        "slot_8": "Espaço 8",
+        "slot_9": "Espaço 9"
+      }
+    },
+    "quick_perspective": {
+      "name": "Perspectiva rápida",
+      "desc": "Permite mudar de perspectiva rapidamente durante o jogo, para dispositivos touchscreen.",
+      "quick_switch": {
+        "name": "Troca rápida",
+        "desc": "Muda temporariamente para a perspectiva selecionada enquanto você segura o botão e depois restaura a perspectiva anterior."
+      },
+      "perspective": {
+        "name": "Perspectiva",
+        "desc": "A perspectiva para a qual trocar enquanto você segura a Troca rápida."
+      }
+    },
+    "speed_display": {
+      "name": "Exibição de velocidade",
+      "desc": "Mostra sua velocidade."
+    },
+    "zoom": {
+      "name": "Zoom",
+      "desc": "Aproxima a câmera para enxergar ao longe.",
+      "zoom_amount": {
+        "name": "Modificador de zoom"
+      },
+      "animation": {
+        "name": "Animação",
+        "desc": "Define se o zoom terá animação ou não"
+      },
+      "animation_speed": {
+        "name": "Velocidade da animação",
+        "desc": "A velocidade da animação"
+      },
+      "hold": {
+        "name": "Segurar"
+      },
+      "dpi_adjust": {
+        "name": "Ajuste de sensibilidade"
+      }
+    },
+    "command_shortcuts": {
+      "name": "Atalhos de comando",
+      "desc": "Atalhos para comandos como /gms, /gmc etc.",
+      "alias": {
+        "name": "Alias"
+      },
+      "replacement": {
+        "name": "Substituição"
+      },
+      "shortcuts": {
+        "name": "Atalhos de comando"
+      }
+    },
+    "command_hotkey": {
+      "name": "Botão de comando",
+      "desc": "Atribui um comando do Minecraft (/) ou do Atlas (.) a um botão na tela e a uma tecla do teclado.",
+      "command": {
+        "name": "Comando"
+      },
+      "atlas_command": {
+        "name": "Executar comando do Atlas"
+      },
+      "hotkeys": {
+        "name": "Botões de comando"
+      }
+    },
+    "environment": {
+      "name": "Ambiente e clima",
+      "desc": "Edita os visuais do ambiente, a cor da neblina e o clima.",
+      "editing_time": {
+        "name": "Editar hora"
+      },
+      "new_time": {
+        "name": "Hora"
+      },
+      "edit_weather": {
+        "name": "Editar clima"
+      },
+      "rain_amount": {
+        "name": "Quantidade de chuva"
+      },
+      "thunderstorm_amount": {
+        "name": "Quantidade de trovões"
+      },
+      "editing_fog": {
+        "name": "Editar neblina"
+      },
+      "fog_color": {
+        "name": "Cor da neblina"
+      }
+    },
+    "coordinates_display": {
+      "name": "Coordenadas",
+      "desc": "Veja as coordenadas do jogador."
+    },
+    "text_hotkey": {
+      "name": "Botão de texto no chat",
+      "desc": "Atribui uma mensagem do chat a um botão na tela e a uma tecla do teclado.",
+      "hotkeys": {
+        "name": "Botões de texto"
+      }
+    },
+    "view_model": {
+      "name": "Visão da mão",
+      "desc": "Personaliza a visão do item na mão.",
+      "translation_x": {
+        "name": "Deslocamento X"
+      },
+      "translation_y": {
+        "name": "Deslocamento Y"
+      },
+      "translation_z": {
+        "name": "Deslocamento Z"
+      },
+      "rotation_x": {
+        "name": "Rotação X"
+      },
+      "rotation_y": {
+        "name": "Rotação Y"
+      },
+      "rotation_z": {
+        "name": "Rotação Z"
+      },
+      "scale_x": {
+        "name": "Escala X"
+      },
+      "scale_y": {
+        "name": "Escala Y"
+      },
+      "scale_z": {
+        "name": "Escala Z"
+      },
+      "left_hand": {
+        "name": "Modo canhoto"
+      }
+    },
+    "hurt_cam": {
+      "name": "Hurt Cam",
+      "desc": "Desativa o tremor da câmera ao levar dano."
+    },
+    "server_display": {
+      "name": "Exibição de servidor",
+      "desc": "Mostra o nome do servidor.",
+      "show_featured_name": {
+        "name": "Mostrar servidor em destaque"
+      },
+      "show_numeric_ip": {
+        "name": "Mostrar IP numérico (x.x.x.x)"
+      },
+      "messages": {
+        "no_server": "Sem servidor"
+      }
+    },
+    "keystrokes": {
+      "name": "Keystrokes",
+      "desc": "Mostra as teclas de movimento e seus estados.",
+      "keystroke_size": {
+        "name": "Tamanho das teclas"
+      },
+      "space_bar": {
+        "name": "Barra de espaço"
+      },
+      "space_bar_size": {
+        "name": "Altura da barra de espaço"
+      },
+      "unpressed_color": {
+        "name": "Cor sem pressionar"
+      },
+      "pressed_color": {
+        "name": "Cor pressionada"
+      },
+      "unpressed_text_color": {
+        "name": "Cor do texto sem pressionar"
+      },
+      "pressed_text_color": {
+        "name": "Cor do texto pressionado"
+      }
+    },
+    "cinematic_camera": {
+      "name": "Câmera cinematográfica",
+      "desc": "Deixa sua câmera suave e cinematográfica como na Java Edition.",
+      "intensity": {
+        "name": "Intensidade"
+      }
+    },
+    "gyro": {
+      "name": "Giroscópio",
+      "desc": "Mire girando o celular ou um controle compatível.",
+      "input_source": {
+        "name": "Fonte de entrada",
+        "desc": "Escolha qual tipo de dispositivo controla a mira por giroscópio.",
+        "values": {
+          "auto": "Auto",
+          "phone": "Celular",
+          "controller": "Controle"
+        }
+      },
+      "device": {
+        "name": "Dispositivo giroscópico",
+        "desc": "Escolha qual giroscópio conectado usar.",
+        "values": {
+          "auto": "Automático"
+        }
+      },
+      "sensitivity": {
+        "name": "Sensibilidade",
+        "desc": "Velocidade da mira por grau de rotação do dispositivo."
+      },
+      "vertical_ratio": {
+        "name": "Proporção vertical",
+        "desc": "Velocidade da mira vertical em comparação com a horizontal."
+      },
+      "dynamic_sensitivity": {
+        "name": "Sensibilidade dinâmica",
+        "desc": "Aumenta a sensibilidade conforme você se move mais rápido."
+      },
+      "fast_sensitivity": {
+        "name": "Sensibilidade rápida",
+        "desc": "Sensibilidade quando a sensibilidade dinâmica é ativada"
+      },
+      "acceleration_start_speed": {
+        "name": "Início da aceleração (°/s)",
+        "desc": "Velocidade de movimento em que o escalonamento começa."
+      },
+      "acceleration_full_speed": {
+        "name": "Aceleração total (°/s)",
+        "desc": "Velocidade de movimento em que a sensibilidade rápida é atingida."
+      },
+      "deadzone_cutoff": {
+        "name": "Zona morta (°/s)",
+        "desc": "Ignora movimentos do giroscópio abaixo desta velocidade."
+      },
+      "deadzone_recovery_width": {
+        "name": "Suavização da zona morta (°/s)",
+        "desc": "Suaviza a borda da zona morta."
+      },
+      "smoothing_time": {
+        "name": "Tempo de suavização (ms)",
+        "desc": "Estabiliza pequenos movimentos da mira. Valores maiores adicionam atraso."
+      },
+      "smoothing_bypass_speed": {
+        "name": "Ignorar suavização (°/s)",
+        "desc": "Reduz a suavização conforme o movimento fica mais rápido."
+      },
+      "activation_mode": {
+        "name": "Modo de ativação",
+        "desc": "Controla quando a mira por giroscópio fica ativa.",
+        "values": {
+          "toggle": "Alternar",
+          "hold_to_enable": "Segurar para ativar",
+          "hold_to_pause": "Segurar para pausar"
+        }
+      },
+      "calibrate": {
+        "name": "Calibrar",
+        "desc": "Corrige a deriva do giroscópio nesta sessão (não é perfeito, depende do sensor do seu giroscópio)."
+      },
+      "measure_noise": {
+        "name": "Diagnóstico",
+        "desc": "Mede a deriva e o ruído sem alterar a calibração."
+      },
+      "invert_horizontal": {
+        "name": "Inverter horizontal",
+        "desc": "Inverte a mira horizontal."
+      },
+      "invert_vertical": {
+        "name": "Inverter vertical",
+        "desc": "Inverte a mira vertical."
+      },
+      "messages": {
+        "calibration": {
+          "requires_enabled": "Ative o giroscópio antes de iniciar a calibração.",
+          "prompt": "Coloque seu celular ou controle em uma superfície estável e plana.",
+          "diagnostics_prompt": "Coloque seu celular ou controle em uma superfície estável e plana.",
+          "success": "Calibração concluída. A correção de deriva foi aplicada nesta sessão.",
+          "failed_samples": "Falha na calibração: amostras do giroscópio insuficientes. Tente de novo.",
+          "failed_accelerometer_samples": "Falha na calibração: amostras insuficientes da verificação de movimento. Tente de novo.",
+          "failed_motion": "Falha na calibração: o dispositivo se mexeu. Mantenha-o parado e tente de novo.",
+          "failed_stability": "Falha na calibração: a leitura da deriva não ficou estável. Mantenha o dispositivo parado e tente de novo.",
+          "verification_failed_samples": "Falha na calibração: amostras de verificação insuficientes. Sua calibração anterior não foi alterada.",
+          "verification_failed_accelerometer_samples": "Falha na calibração: amostras de verificação de movimento insuficientes na etapa de verificação. Sua calibração anterior não foi alterada.",
+          "verification_failed_motion": "Falha na calibração: o dispositivo se mexeu durante a verificação. Sua calibração anterior não foi alterada.",
+          "verification_failed_stability": "Falha na calibração: a leitura de verificação não ficou estável. Sua calibração anterior não foi alterada.",
+          "verification_failed_bias_mismatch": "Falha na calibração: a leitura de verificação não coincidiu. Sua calibração anterior não foi alterada.",
+          "unexpected_failure": "A calibração não pôde terminar porque o estado de verificação foi perdido. Sua calibração anterior não foi alterada.",
+          "source_changed": "A entrada do giroscópio mudou ou foi desconectada, então a medição foi cancelada.",
+          "diagnostics_success": "Diagnóstico do giroscópio aprovado.",
+          "diagnostics_failed": "O diagnóstico do giroscópio detectou um problema no sensor ou na estabilidade."
+        },
+        "unavailable": "Nenhum giroscópio de celular ou controle disponível no momento.",
+        "phone_unavailable": "Nenhum giroscópio encontrado no celular.",
+        "controller_unavailable": "Nenhum giroscópio encontrado no controle.",
+        "report": {
+          "verification_difference": "Diferença de deriva na verificação (X / Y / Z):",
+          "limit": "limite:",
+          "accelerometer_sample_rate": "Taxa de amostragem do acelerômetro:",
+          "accelerometer_samples": "Amostras do acelerômetro:",
+          "applied_correction": "Correção aplicada (X / Y / Z):",
+          "motion_check": "Verificação de movimento:",
+          "gyro_and_accelerometer": "giroscópio + acelerômetro",
+          "gyro_only": "só giroscópio",
+          "stationary_noise": "Ruído em repouso:",
+          "samples": "Amostras:",
+          "complete": "Diagnóstico concluído. Nenhuma alteração de calibração foi feita.",
+          "cause_both": "Causa: as leituras do giroscópio e da verificação de movimento variaram demais.",
+          "cause_motion_check": "Causa: as leituras da verificação de movimento variaram demais.",
+          "cause_variation_and_movement": "Causa: as leituras do giroscópio variaram demais e o movimento ficou alto demais.",
+          "cause_variation": "Causa: as leituras do giroscópio variaram demais.",
+          "cause_movement": "Causa: o movimento do giroscópio ficou alto demais.",
+          "mean_acceleration": "Aceleração média (X / Y / Z):",
+          "acceleration_deviation": "Desvio RMS da aceleração:",
+          "gravity_error": "Erro médio de gravidade:",
+          "peak_acceleration_error": "Erro de pico na magnitude da aceleração:",
+          "acceleration_change": "Maior variação de aceleração entre blocos adjacentes:",
+          "mean_rate": "Taxa média (X / Y / Z):",
+          "standard_deviation": "Desvio padrão (X / Y / Z):",
+          "peak_sample": "Amostra de pico (X / Y / Z):",
+          "peak_speed": "Velocidade angular de pico:",
+          "mean_change": "Maior variação da média entre blocos adjacentes (X / Y / Z):",
+          "sample_rate": "Taxa de amostragem:",
+          "few_samples": "O diagnóstico não obteve amostras suficientes do giroscópio. As medições estão abaixo.",
+          "few_motion_check_samples": "O diagnóstico não obteve amostras suficientes da verificação de movimento. As medições estão abaixo.",
+          "unstable": "A leitura da deriva não ficou estável. As medições estão abaixo.",
+          "moved": "O dispositivo se mexeu durante o diagnóstico. As medições estão abaixo."
+        }
+      }
+    },
+    "haptics": {
+      "name": "Retorno tátil",
+      "desc": "Adiciona retorno tátil às ações do jogo.",
+      "vibrate_on_attack": {
+        "name": "Vibrar ao atacar",
+        "desc": "Vibra brevemente ao atacar uma entidade."
+      },
+      "vibrate_while_breaking_blocks": {
+        "name": "Vibrar ao quebrar blocos",
+        "desc": "Pulsa ao minerar, com uma sensação que muda conforme o tipo de bloco."
+      },
+      "vibrate_while_charging_bow": {
+        "name": "Vibrar ao carregar arcos",
+        "desc": "Pulsos cada vez mais rápidos ao carregar arco, besta ou tridente."
+      },
+      "vibrate_on_damage": {
+        "name": "Vibrar ao levar dano",
+        "desc": "Gera um impacto tátil firme quando você leva dano."
+      },
+      "vibrate_on_low_health": {
+        "name": "Vibrar com vida baixa",
+        "desc": "Pulsa como um batimento cardíaco quando sua vida está criticamente baixa."
+      },
+      "low_health_threshold": {
+        "name": "Limite de vida do batimento",
+        "desc": "Inicia o batimento quando a vida estiver neste valor ou abaixo, em pontos de vida. Dois pontos de vida equivalem a um coração."
+      }
+    },
+    "crosshair": {
+      "name": "Mira",
+      "desc": "Opções relacionadas à mira do Minecraft.",
+      "red_when_entity_in_reach": {
+        "name": "Vermelha com entidade ao alcance",
+        "desc": "Deixa a mira vermelha quando um inimigo está ao alcance de ataque."
+      }
+    },
+    "reach_display": {
+      "name": "Exibição de alcance",
+      "desc": "Mostra seu alcance ao atacar uma entidade."
+    },
+    "third_person_nametag": {
+      "name": "Nametag",
+      "desc": "Mostra sua nametag em terceira pessoa. Reentre no jogo para aplicar."
+    },
+    "audio_subtitles": {
+      "name": "Legendas de áudio",
+      "desc": "Mostra os nomes e a direção dos sons que estão tocando."
+    },
+    "freelook": {
+      "name": "Freelook",
+      "desc": "Permite olhar ao redor sem mover seu personagem. (Perspectiva de 360°)",
+      "hold": {
+        "name": "Segurar"
+      }
+    },
+    "waypoints": {
+      "name": "Waypoints",
+      "desc": "Veja os waypoints do cliente, que são marcadores que você pode colocar em qualquer lugar. Use o comando waypoint (digite .waypoint no chat) para gerenciá-los.",
+      "add_death_waypoint": {
+        "name": "Criar waypoint ao morrer",
+        "desc": "Cria um waypoint onde você morreu."
+      },
+      "remove_death_waypoints_on_leave": {
+        "name": "Remover waypoint de morte ao sair",
+        "desc": "Exclui os waypoints de morte do mundo atual ao sair dele."
+      },
+      "messages": {
+        "waypoint_already_exists": "Este waypoint já existe",
+        "not_in_world": "Você precisa estar em um mundo para criar um waypoint"
+      }
+    },
+    "render_options": {
+      "name": "Opções de renderização",
+      "desc": "Altera opções de renderização para melhorar o desempenho. Pode aumentar o FPS.",
+      "disable_entities": {
+        "name": "Desativar renderização de entidades"
+      },
+      "disable_block_entities": {
+        "name": "Desativar renderização de entidades de bloco"
+      },
+      "disable_particles": {
+        "name": "Desativar partículas"
+      }
+    },
+    "block_overlay": {
+      "name": "Realce de bloco",
+      "desc": "Muda a aparência do realce de bloco original do jogo",
+      "outline": {
+        "name": "Contorno"
+      },
+      "outline_thickness": {
+        "name": "Espessura do contorno",
+        "desc": "Espessura do contorno do bloco no mundo, até um quarto de bloco. 0 mantém o contorno de 1 px."
+      },
+      "color": {
+        "name": "Cor"
+      },
+      "color2": {
+        "name": "Cor 2"
+      },
+      "color_wave": {
+        "name": "Onda de cor"
+      },
+      "color_wave_speed": {
+        "name": "Velocidade da onda de cor"
+      },
+      "render_through_blocks": {
+        "name": "Contorno atravessa blocos"
+      }
+    },
+    "motion_blur": {
+      "name": "Desfoque de movimento",
+      "desc": "Cria um efeito de desfoque de movimento na tela. Melhor com FPS alto e FPS desbloqueado/VSync desligado",
+      "intensity": {
+        "name": "Intensidade"
+      },
+      "frame_blending": {
+        "name": "Desfoque de movimento antigo",
+        "desc": "Usa o método antigo de mistura de quadros em vez do desfoque de movimento da câmera."
+      },
+      "exclude_yourself": {
+        "name": "Excluir você mesmo",
+        "desc": "Exclui você do desfoque de movimento em terceira pessoa"
+      }
+    },
+    "tnt_timer": {
+      "name": "Timer de TNT",
+      "desc": "Mostra o tempo antes das explosões de TNT.",
+      "fg_color": {
+        "name": "Cor do primeiro plano"
+      }
+    },
+    "auto_gg": {
+      "name": "Auto GG",
+      "desc": "Envia uma mensagem no chat quando um minigame termina na The Hive, CubeCraft, Lifeboat ou Galaxite.",
+      "text": {
+        "name": "Mensagem"
+      },
+      "messages": {
+        "invalid_text_length": "A mensagem do AutoGG deve ter menos de 20 caracteres"
+      }
+    },
+    "auto_requeue": {
+      "name": "Fila automática",
+      "desc": "Coloca você na fila do mesmo minigame de novo depois de ser eliminado ou quando ele termina, na The Hive e na Galaxite.",
+      "on_elimination": {
+        "name": "Voltar à fila ao ser eliminado"
+      },
+      "delay": {
+        "name": "Atraso (segundos)"
+      }
+    },
+    "nickname": {
+      "name": "Apelido",
+      "desc": "Define seu próprio apelido como nametag e no chat",
+      "nickname": {
+        "name": "Apelido"
+      }
+    },
+    "player_effect_hud": {
+      "name": "HUD de efeitos de poção",
+      "desc": "Mostra seus efeitos de poção no HUD.",
+      "show_effect_names": {
+        "name": "Mostrar nomes dos efeitos"
+      },
+      "hud_size": {
+        "name": "Tamanho do HUD"
+      }
+    },
+    "paperdoll": {
+      "name": "Boneco do jogador",
+      "desc": "Modifica a posição e o tamanho do boneco do jogador no HUD",
+      "size": {
+        "name": "Modificador de tamanho"
+      },
+      "always_show": {
+        "name": "Sempre mostrar o jogador"
+      }
+    },
+    "light_overlay": {
+      "name": "Sobreposição de luz",
+      "desc": "Mostra as áreas onde monstros podem surgir à noite (amarelo) e a qualquer hora (vermelho).",
+      "distance": {
+        "name": "Distância de renderização"
+      }
+    },
+    "minimap": {
+      "name": "Minimapa",
+      "desc": "Mostra um mapa pequeno no HUD.",
+      "size": {
+        "name": "Tamanho"
+      },
+      "zoom_out": {
+        "name": "Zoom"
+      },
+      "bg_opacity": {
+        "name": "Opacidade do fundo"
+      },
+      "shading_enabled": {
+        "name": "Sombras"
+      },
+      "show_chunk_borders": {
+        "name": "Mostrar bordas de chunk",
+        "desc": "Mostra as linhas de borda de chunk no minimapa."
+      },
+      "player_heads": {
+        "name": "Cabeças de jogadores",
+        "desc": "Mostra os outros jogadores como a cabeça da skin deles, com uma seta indicando a direção em que estão olhando. Só em mundos locais."
+      },
+      "mob_heads": {
+        "name": "Cabeças de mobs",
+        "desc": "Mostra os mobs próximos como a cabeça do seu pacote de texturas. Só em mundos locais."
+      }
+    },
+    "health_warn": {
+      "name": "Alerta de vida baixa",
+      "desc": "Mostra um alerta na tela quando sua vida está abaixo do limite.",
+      "health_threshold": {
+        "name": "Limite de vida"
+      },
+      "vignette_color": {
+        "name": "Cor da vinheta"
+      },
+      "fade": {
+        "name": "Esmaecimento interno"
+      }
+    },
+    "cps_limiter": {
+      "name": "Limitador de CPS",
+      "desc": "Limita sua média de cliques por segundo.",
+      "max_cps": {
+        "name": "CPS máximo"
+      }
+    },
+    "direction_hud": {
+      "name": "HUD de direção",
+      "desc": "Mostra uma visão estilo bússola da rotação do jogador",
+      "fade_out_factor": {
+        "name": "Esmaecer"
+      }
+    },
+    "dynamic_lighting": {
+      "name": "Iluminação dinâmica",
+      "desc": "Simula iluminação dinâmica a partir do item segurado na mão (exceto no Vibrant Visuals)."
+    },
+    "quick_hide_hud": {
+      "name": "Ocultar HUD rápido",
+      "desc": "Ativa e desativa a ocultação do HUD com um botão.",
+      "hold": {
+        "name": "Segurar em vez de tocar para mostrar o HUD"
+      },
+      "hide_hand": {
+        "name": "Ocultar mão"
+      },
+      "hide_outline": {
+        "name": "Ocultar contorno do bloco"
+      },
+      "messages": {
+        "tip_hold": "Toque e segure aqui ou pressione voltar para mostrar o HUD",
+        "tip_tap": "Toque aqui ou pressione voltar para mostrar o HUD"
+      }
+    },
+    "item_counter": {
+      "name": "Contador de itens",
+      "desc": "Mostra a quantidade de poções, flechas, cristais etc. no seu inventário.",
+      "potions": {
+        "name": "Mostrar poções"
+      },
+      "arrows": {
+        "name": "Mostrar flechas"
+      },
+      "crystals": {
+        "name": "Mostrar cristais"
+      },
+      "totems": {
+        "name": "Mostrar totens"
+      },
+      "xp_bottles": {
+        "name": "Mostrar frascos de XP"
+      },
+      "overlay_color": {
+        "name": "Cor da sobreposição"
+      },
+      "always_show": {
+        "name": "Mostrar 0"
+      }
+    },
+    "debug_menu": {
+      "name": "Menu de depuração",
+      "desc": "Mostra um menu de depuração detalhado, parecido com o F3 da Java Edition. Pressione o botão voltar para desativar.",
+      "hide_mods": {
+        "name": "Ocultar mods"
+      }
+    },
+    "disable_ore_ui": {
+      "name": "Desativar OreUI",
+      "desc": "Usa a interface clássica nas telas compatíveis. Reinicie o jogo para aplicar as mudanças.",
+      "play_screen": {
+        "name": "Tela de jogar",
+        "desc": "Usa a tela clássica de mundos, amigos e servidores."
+      },
+      "main_menu": {
+        "name": "Menu principal",
+        "desc": "Usa o menu principal clássico."
+      },
+      "create_world": {
+        "name": "Criar mundo",
+        "desc": "Usa as telas clássicas de criar mundo e de modelos."
+      },
+      "edit_world": {
+        "name": "Editar mundo",
+        "desc": "Usa a tela clássica de configurações do mundo."
+      },
+      "death_screen": {
+        "name": "Tela de morte",
+        "desc": "Usa a tela clássica de morte."
+      },
+      "bed_screen": {
+        "name": "Tela da cama",
+        "desc": "Usa a tela clássica de dormir."
+      },
+      "settings_screens": {
+        "name": "Configurações",
+        "desc": "Usa as telas clássicas de configurações."
+      },
+      "realms_screens": {
+        "name": "Realms",
+        "desc": "Usa as telas clássicas do Realms."
+      },
+      "misc": {
+        "name": "Outras telas",
+        "desc": "Usa a versão clássica de qualquer outra tela que tenha uma."
+      }
+    },
+    "combo_counter": {
+      "name": "Contador de combo",
+      "desc": "Mostra sua contagem de combo de ataques."
+    },
+    "fast_inventory": {
+      "name": "Inventário rápido",
+      "desc": "Abre seu inventário imediatamente em vez de esperar a resposta do servidor, útil quando o ping está alto.",
+      "ping_threshold": {
+        "name": "Ativar com ping acima de"
+      }
+    },
+    "touch_controls_unlocker": {
+      "name": "Desbloqueio dos controles de toque",
+      "desc": "Remove os limites da tela de personalização dos controles de toque.",
+      "unlock_top_zone": {
+        "name": "Desbloquear zona superior",
+        "desc": "Permite mover botões para a zona vermelha no topo da tela."
+      },
+      "unlock_opacity": {
+        "name": "Desbloquear opacidade",
+        "desc": "Reduz a opacidade mínima dos botões de 15% para 0%."
+      },
+      "unlock_size": {
+        "name": "Desbloquear tamanho",
+        "desc": "Aumenta o tamanho máximo dos botões para 400%."
+      }
+    },
+    "invert_hotbar": {
+      "name": "Inverter barra rápida",
+      "desc": "Preenche os espaços da barra rápida da direita para a esquerda ao pegar itens ou movê-los rapidamente (shift + clique)."
+    },
+    "gui_scale_changer": {
+      "name": "Alterador de escala da GUI",
+      "desc": "(AVISO: em telas touchscreen, este mod pode quebrar o toque na barra rápida! Reentre no jogo para redefinir a escala da GUI.) Altera a escala da GUI do Minecraft com valores personalizados.",
+      "gui_scale": {
+        "name": "Escala da GUI"
+      }
+    },
+    "movable_bossbar": {
+      "name": "Barra de chefão móvel",
+      "desc": "Move a barra de chefão do jogo."
+    },
+    "movable_scoreboard": {
+      "name": "Placar móvel",
+      "desc": "Move o placar do jogo."
+    },
+    "movable_chat": {
+      "name": "Chat móvel",
+      "desc": "Move o chat do jogo."
+    },
+    "crystal_optimizer": {
+      "name": "Otimizador de cristais",
+      "desc": "Remove os cristais imediatamente quando você os ataca em vez de esperar a resposta do servidor, especialmente útil quando o ping está alto."
+    },
+    "item_physics": {
+      "name": "Física de itens",
+      "desc": "Física realista para itens largados",
+      "disable_shadows": {
+        "name": "Remover sombras"
+      }
+    },
+    "air_swing": {
+      "name": "Golpe no ar",
+      "desc": "Balança o braço ao tocar no ar no touchscreen."
+    },
+    "shulker_preview": {
+      "name": "Prévia de shulker",
+      "desc": "Mostra o conteúdo de uma caixa de shulker ao passar o cursor sobre ela no inventário.",
+      "messages": {
+        "contains": "Contém {} pilha(s)"
+      }
+    },
+    "glint_color": {
+      "name": "Cor do brilho de encantamento",
+      "desc": "Personaliza a cor de todos os brilhos de encantamento.",
+      "glint_color": {
+        "name": "Cor do brilho"
+      }
+    },
+    "slime_chunk_overlay": {
+      "name": "Sobreposição de chunk de slime",
+      "desc": "Mostra no jogo uma sobreposição nos chunks que são chunks de slime.",
+      "render_radius": {
+        "name": "Raio, em chunks, para renderizar a sobreposição"
+      },
+      "overlay_bottom": {
+        "name": "Altura Y em que a caixa da sobreposição começa"
+      },
+      "overlay_height": {
+        "name": "Altura da caixa da sobreposição"
+      }
+    },
+    "quick_item_move": {
+      "name": "Mover item rápido",
+      "desc": "Move rapidamente um item em um inventário ou contêiner ao tocar nele."
+    },
+    "control_debug": {
+      "name": "Control Debug",
+      "desc": "Debug builds only"
+    }
+  },
+  "screen": {
+    "gyro_calibration": {
+      "calibration_title": "Calibração do giroscópio",
+      "diagnostics_title": "Diagnóstico do giroscópio",
+      "input": "Entrada",
+      "no_device": "Sem sensor de movimento",
+      "calibration_instructions": "Mantenha o dispositivo completamente parado durante o teste.",
+      "diagnostics_instructions": "Mantenha o dispositivo completamente parado até a medição terminar. Isto NÃO calibra o giroscópio.",
+      "start_calibration": "Iniciar calibração",
+      "start_diagnostics": "Iniciar diagnóstico",
+      "starting": "Preparando o sensor de movimento",
+      "measuring": "Medindo a deriva em repouso",
+      "verifying": "Verificando a correção",
+      "diagnosing": "Analisando a qualidade do sensor",
+      "keep_still": "Não mova nem toque no dispositivo até esta etapa terminar.",
+      "preparing": "Preparando sensor",
+      "remaining": "restantes",
+      "samples": "amostras do giroscópio"
+    }
+  },
+  "premium": {
+    "unlock_all": "Faça upgrade para o Premium e desbloqueie todos os mods, incluindo Minimapa, Sobreposição de luz, Waypoints, Freelook e mais!",
+    "unlock_feature": "Faça upgrade para o Premium e desbloqueie {} e todos os outros mods Premium.",
+    "offer_ad": "Ou assista a um anúncio com recompensa para desbloquear todos os mods Premium compatíveis nesta sessão de jogo.",
+    "offer_trial": "Ou inicie um teste grátis único para desbloquear todos os mods Premium compatíveis por uma hora. O teste termina quando você fecha o jogo.",
+    "watch_ad": "Ver anúncio",
+    "start_trial": "Iniciar teste",
+    "get": "Obter Premium",
+    "no_thanks": "Não, obrigado",
+    "trial_error": "Não foi possível iniciar o teste. Tente de novo mais tarde.",
+    "trial_unavailable": "O teste grátis não está disponível neste dispositivo.",
+    "trial_started": "Mods Premium desbloqueados por uma hora.",
+    "trial_ending": "Seu teste Premium termina em 5 minutos.",
+    "trial_ended": "Seu teste Premium terminou.",
+    "ad_multiplayer_warning": "Assistir a um anúncio sai temporariamente do Minecraft. Você pode ser desconectado deste jogo multijogador. Continuar?"
+  },
+  "message": {
+    "vsync_disable_warning": "Desbloquear o FPS pode superaquecer o dispositivo e gastar a bateria mais rápido. Quer mesmo fazer isso?",
+    "reset_settings_warning": "Redefinir todas as configurações desta página para o padrão?",
+    "safe_mode": "O modo seguro está ativo: os mods e as configurações do Atlas não serão salvos!",
+    "skin_saved": "Skin salva na pasta Downloads",
+    "blocked_hive": "Freelook e Inventário rápido serão desativados na The Hive.",
+    "blocked_galaxite": "Freelook será desativado na Galaxite.",
+    "blocked_cubecraft": "O giroscópio será desativado na CubeCraft.",
+    "blocked_on_server": "Este mod está bloqueado em {}",
+    "blocked_no_experiment": "Este servidor ou mundo não tem o experimento Off-hand Parity habilitado"
+  },
+  "command": {
+    "internal_error_message": "Ocorreu um erro interno ao executar este comando",
+    "toggle": {
+      "module_not_found": "Mod não encontrado",
+      "desc": "Ativa ou desativa mods.",
+      "enabled": "Ativado: {}",
+      "disabled": "Desativado: {}"
+    },
+    "say": {
+      "invalid_length": "Tamanho de mensagem inválido (deve ter de 1 a 255 caracteres)",
+      "desc": "Diz algo no chat."
+    },
+    "not_in_game": "Você precisa estar em um mundo para usar este comando",
+    "usage": "Uso: {}",
+    "unknown": "Comando desconhecido.",
+    "valid_commands": "Todos os comandos válidos:",
+    "set": {
+      "desc": "Define ou alterna uma configuração.",
+      "no_group": "Nenhum grupo de configurações com o nome {}",
+      "options": "Opções possíveis:",
+      "missing_value": "Especifique o valor da configuração ou use 'toggle' para alternar entre true/false",
+      "not_settable": "Você não pode definir o valor desta configuração",
+      "not_toggleable": "Você não pode alternar o valor desta configuração",
+      "success": "'{}' definido como {}",
+      "current": "{} está definido como {}",
+      "no_setting": "Nenhuma configuração com o nome '{}'"
+    },
+    "waypoint": {
+      "desc": "Gerencia waypoints (é preciso ativar o mod Waypoints)",
+      "module_disabled": "O mod Waypoints precisa estar ativado",
+      "created": "Waypoint {} criado em {}, {}, {}",
+      "removed": "Waypoint {} removido",
+      "not_found": "Waypoint não encontrado: {}",
+      "teleporting": "Teletransportando para o waypoint {}"
+    }
+  },
+  "services": {
+    "ingame_pack_changing": {
+      "hint": "Com o Atlas Client, agora você pode trocar pacotes de recursos sem sair! Experimente em Recursos globais."
+    },
+    "custom_skins": {
+      "hint": "O Atlas agora suporta skins 4D dos seus próprios pacotes de skins! Escolha uma em Skins clássicas.",
+      "load_failed": "O jogo não conseguiu carregar este pacote de skins.",
+      "skins_rejected": "Algumas skins deste pacote não puderam ser carregadas."
+    },
+    "shader_packs": {
+      "checking": "Verificando shaders...",
+      "older_format": "Feito para uma versão anterior do jogo (formato {})",
+      "newer_format": "Feito para uma versão mais nova do jogo (formato {})",
+      "unreadable": "Feito para outra versão do jogo, ou danificado (o material {} não pode ser lido)",
+      "other_platform": "Feito para outra plataforma (sem shaders para este dispositivo)",
+      "compile_failed": "Um shader não funciona neste dispositivo (o material {} não compila)",
+      "encrypted": "Shaders criptografados não podem ser verificados"
+    }
+  }
+}
