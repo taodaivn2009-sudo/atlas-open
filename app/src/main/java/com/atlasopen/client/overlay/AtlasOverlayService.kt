@@ -1,14 +1,22 @@
 package com.atlasopen.client.overlay
 
 import android.app.ActivityManager
+import android.app.AppOpsManager
 import android.app.Service
+import android.app.usage.UsageEvents
+import android.app.usage.UsageStatsManager
+import android.content.BroadcastReceiver
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
+import android.content.res.ColorStateList
+import android.content.res.Configuration
+import android.os.Process
 import java.net.InetSocketAddress
 import java.net.Socket
 import java.util.concurrent.Executors
-import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Typeface
@@ -124,7 +132,26 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
     private var compassDegrees = 0f
     private var currentPingMs = -1
     private var hudHidden = false
+    private var inMinecraftContext = true
+    private var lastForegroundPkg: String? = null
     private val netExecutor = Executors.newSingleThreadExecutor()
+
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == Intent.ACTION_SCREEN_OFF) {
+                setOverlayVisibilityForGame(false)
+            }
+        }
+    }
+
+    private val foregroundWatcher = object : Runnable {
+        override fun run() {
+            if (!isRunning) return
+            val shouldShow = isMinecraftLikelyForeground()
+            setOverlayVisibilityForGame(shouldShow)
+            handler.postDelayed(this, 600L)
+        }
+    }
 
     private val pingTicker = object : Runnable {
         override fun run() {
@@ -184,6 +211,15 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                     Choreographer.getInstance().postFrameCallback(this)
                     handler.post(ticker)
                     handler.post(pingTicker)
+                    handler.post(foregroundWatcher)
+                    runCatching {
+                        val filter = IntentFilter(Intent.ACTION_SCREEN_OFF)
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            registerReceiver(screenReceiver, filter, RECEIVER_NOT_EXPORTED)
+                        } else {
+                            registerReceiver(screenReceiver, filter)
+                        }
+                    }
                     sensorManager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)?.let { sensor ->
                         sensorManager?.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
                     }
@@ -198,10 +234,81 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         Choreographer.getInstance().removeFrameCallback(this)
         handler.removeCallbacks(ticker)
         handler.removeCallbacks(pingTicker)
+        handler.removeCallbacks(foregroundWatcher)
+        runCatching { unregisterReceiver(screenReceiver) }
         netExecutor.shutdownNow()
         sensorManager?.unregisterListener(this)
         removeAllWindows()
         super.onDestroy()
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        stopSelf()
+        super.onTaskRemoved(rootIntent)
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        if (newConfig.orientation != Configuration.ORIENTATION_LANDSCAPE) {
+            setOverlayVisibilityForGame(false)
+        } else {
+            setOverlayVisibilityForGame(isMinecraftLikelyForeground())
+        }
+    }
+
+    private fun hasUsageStatsPermission(): Boolean {
+        val appOps = getSystemService(APP_OPS_SERVICE) as? AppOpsManager ?: return false
+        val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            appOps.unsafeCheckOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), packageName)
+        } else {
+            @Suppress("DEPRECATION")
+            appOps.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS, Process.myUid(), packageName)
+        }
+        return mode == AppOpsManager.MODE_ALLOWED
+    }
+
+    private fun isMinecraftLikelyForeground(): Boolean {
+        val isLandscape = resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        if (!isLandscape) return false
+
+        if (hasUsageStatsPermission()) {
+            val usm = getSystemService(USAGE_STATS_SERVICE) as? UsageStatsManager
+            if (usm != null) {
+                val now = System.currentTimeMillis()
+                val events = usm.queryEvents(now - 5000L, now)
+                val ev = UsageEvents.Event()
+                while (events.hasNextEvent()) {
+                    events.getNextEvent(ev)
+                    if (ev.eventType == UsageEvents.Event.ACTIVITY_RESUMED) {
+                        lastForegroundPkg = ev.packageName
+                    }
+                }
+                val pkg = lastForegroundPkg
+                if (pkg != null) {
+                    return pkg.startsWith("com.mojang.minecraftpe")
+                }
+            }
+        }
+        return true
+    }
+
+    private fun setOverlayVisibilityForGame(visible: Boolean) {
+        if (inMinecraftContext == visible) return
+        inMinecraftContext = visible
+        if (!visible) {
+            removeViewSafe(splitMenuOverlay)
+            removeViewSafe(hudHubOverlay)
+            splitMenuOverlay = null
+            hudHubOverlay = null
+            liveHudLayer?.visibility = View.GONE
+            menuButtonView?.visibility = View.GONE
+        } else {
+            if (splitMenuOverlay == null && hudHubOverlay == null) {
+                menuButtonView?.visibility = View.VISIBLE
+                if (liveHudLayer == null) rebuildLiveHud()
+                else liveHudLayer?.visibility = if (hudHidden) View.GONE else View.VISIBLE
+            }
+        }
     }
 
     override fun doFrame(frameTimeNanos: Long) {
@@ -374,8 +481,8 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         liveHudViews.clear()
         crosshairView = null
 
-        // Never draw gameplay HUD over the Atlas Menu or HUD Hub, or when Quick Hide HUD is active
-        if (splitMenuOverlay != null || hudHubOverlay != null || hudHidden) return
+        // Never draw gameplay HUD over the Atlas Menu, HUD Hub, Home Screen (portrait), or when Quick Hide HUD is active
+        if (splitMenuOverlay != null || hudHubOverlay != null || hudHidden || !inMinecraftContext) return
 
         val dm = resources.displayMetrics
         val screenW = dm.widthPixels
