@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.update
 data class AtlasUiState(
     val bundle: AtlasConfigBundle = AtlasConfigBundle(),
     val mcInfo: MinecraftInstallInfo = MinecraftInstallInfo(installed = false),
+    val overlayGranted: Boolean = false,
     val shaderPacks: List<ShaderPackInfo> = emptyList(),
     val skinPacks: List<SkinPackInfo> = emptyList(),
     val engineVersion: String = "1.0.0-open",
@@ -47,6 +48,7 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.value = AtlasUiState(
             bundle = loaded,
             mcInfo = mcInfo,
+            overlayGranted = MinecraftLauncher.hasOverlayPermission(application),
             shaderPacks = MinecraftLauncher.scanShaderPacks(application),
             skinPacks = MinecraftLauncher.scanSkinPacks(application, loaded.settings.loadCustomSkinGeometry),
             engineVersion = AtlasNativeBridge.safeVersion(),
@@ -148,8 +150,13 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun requestOverlayPermission() {
+        MinecraftLauncher.requestOverlayPermission(getApplication())
+    }
+
     fun launchMinecraft() {
         val ctx = getApplication<Application>()
+        refreshEnvironment()
         val state = _uiState.value
         repository.save(state.bundle)
         val result = MinecraftLauncher.launchWithAtlas(
@@ -161,8 +168,11 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update {
             it.copy(
                 statusBanner = result.fold(
-                    onSuccess = { "Launching Minecraft Bedrock with Atlas Open..." },
-                    onFailure = { err -> err.message ?: "Unable to launch Minecraft." }
+                    onSuccess = {
+                        if (it.overlayGranted) "Đang mở Minecraft Bedrock + Atlas HUD Overlay..."
+                        else "Đang mở Minecraft Bedrock (bật quyền Overlay để hiện HUD trong game)."
+                    },
+                    onFailure = { err -> err.message ?: "Không thể mở Minecraft." }
                 )
             )
         }
@@ -173,6 +183,7 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
         _uiState.update { state ->
             state.copy(
                 mcInfo = MinecraftLauncher.detectMinecraft(ctx),
+                overlayGranted = MinecraftLauncher.hasOverlayPermission(ctx),
                 shaderPacks = MinecraftLauncher.scanShaderPacks(ctx),
                 skinPacks = MinecraftLauncher.scanSkinPacks(ctx, state.bundle.settings.loadCustomSkinGeometry)
             )

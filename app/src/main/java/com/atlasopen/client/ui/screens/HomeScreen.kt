@@ -9,15 +9,19 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import com.atlasopen.client.data.ModCatalog
 import com.atlasopen.client.ui.AtlasUiState
 import com.atlasopen.client.ui.AtlasViewModel
@@ -30,6 +34,19 @@ fun HomeScreen(
     onNavigate: (String) -> Unit
 ) {
     val t = viewModel.translations
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    // Auto-refresh Minecraft & Overlay permission status when returning to app
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                viewModel.refreshEnvironment()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -96,7 +113,7 @@ fun HomeScreen(
                     )
                     Text(
                         text = if (state.mcInfo.installed) {
-                            "Minecraft Bedrock ${state.mcInfo.versionName} (${if (state.mcInfo.supportsArm64) "ARM64" else "Unknown ABI"})"
+                            "Minecraft Bedrock ${state.mcInfo.versionName} (${if (state.mcInfo.supportsArm64) "ARM64" else "OK"})"
                         } else {
                             "Minecraft Bedrock (com.mojang.minecraftpe) not detected"
                         },
@@ -131,6 +148,35 @@ fun HomeScreen(
                         shape = RoundedCornerShape(14.dp)
                     ) {
                         Icon(Icons.Default.Refresh, contentDescription = "Refresh")
+                    }
+                }
+            }
+        }
+
+        // In-Game Floating Overlay Permission Card
+        if (!state.overlayGranted) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF1A233A)),
+                shape = RoundedCornerShape(14.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Icon(Icons.Default.Layers, contentDescription = null, tint = AtlasAccent)
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text("Bật HUD & Menu nổi trong game", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = AtlasTextPrimary)
+                        Text("Cấp quyền hiển thị trên ứng dụng khác để hiện FPS, Clock và nút Atlas khi vào Minecraft.", fontSize = 11.sp, color = AtlasTextSecondary)
+                    }
+                    Button(
+                        onClick = { viewModel.requestOverlayPermission() },
+                        shape = RoundedCornerShape(10.dp),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                    ) {
+                        Text("Cấp quyền", fontSize = 12.sp)
                     }
                 }
             }
