@@ -46,6 +46,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.TextView
+import com.atlasopen.client.data.McpackGenerator
 import com.atlasopen.client.data.ModCatalog
 import com.atlasopen.client.data.ProfileRepository
 import com.atlasopen.client.data.TranslationManager
@@ -1145,9 +1146,14 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.MATCH_PARENT,
             overlayWindowType(),
-            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+                (if (bundle.settings.menuBlur && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) WindowManager.LayoutParams.FLAG_BLUR_BEHIND else 0),
             PixelFormat.TRANSLUCENT
-        )
+        ).apply {
+            if (bundle.settings.menuBlur && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                blurBehindRadius = (bundle.settings.menuBlurIntensity.coerceIn(0.1f, 1.0f) * 32).roundToInt()
+            }
+        }
         splitMenuOverlay = backdrop
         runCatching { windowManager.addView(backdrop, params) }
 
@@ -1373,6 +1379,13 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                     saveBundle(bundle.copy(settings = bundle.settings.copy(menuButtonOpacity = v)))
                     menuButtonView?.alpha = v
                 })
+                container.addView(makeSettingToggle("Menu Blur", s.menuBlur) { v ->
+                    saveBundle(bundle.copy(settings = bundle.settings.copy(menuBlur = v)))
+                    openSplitMenuOverlay()
+                })
+                container.addView(makeSettingSlider("Menu Blur Intensity", s.menuBlurIntensity, 0.1f, 1.0f, "") { v ->
+                    saveBundle(bundle.copy(settings = bundle.settings.copy(menuBlurIntensity = v)))
+                })
                 container.addView(makeSettingToggle("Disable Watermark", s.disableWatermark) { v ->
                     saveBundle(bundle.copy(settings = bundle.settings.copy(disableWatermark = v)))
                 })
@@ -1435,6 +1448,27 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                     bundle.settings.loadShaderPacks
                 ) { v ->
                     saveBundle(bundle.copy(settings = bundle.settings.copy(loadShaderPacks = v)))
+                })
+
+                val applyPackBtn = TextView(this).apply {
+                    text = "Export & Apply Visuals (.mcpack)"
+                    setTextColor(Color.WHITE)
+                    textSize = 13f
+                    typeface = Typeface.DEFAULT_BOLD
+                    gravity = Gravity.CENTER
+                    setPadding(dp(12), dp(10), dp(12), dp(10))
+                    background = GradientDrawable().apply {
+                        setColor(COL_BLUE)
+                        cornerRadius = dp(10).toFloat()
+                    }
+                    setOnClickListener {
+                        playUiFeedback()
+                        closeAllMenus()
+                        McpackGenerator.generateAndImport(this@AtlasOverlayService, activeProfile())
+                    }
+                }
+                container.addView(applyPackBtn, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                    topMargin = dp(12)
                 })
             }
 
