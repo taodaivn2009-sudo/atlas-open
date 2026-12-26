@@ -2,7 +2,12 @@ package com.atlasopen.client.overlay
 
 import android.app.ActivityManager
 import android.app.Service
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Intent
+import java.net.InetSocketAddress
+import java.net.Socket
+import java.util.concurrent.Executors
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.PixelFormat
@@ -117,6 +122,28 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
     private var onePercentLowFps = 58
     private var currentFrameMs = 16.6f
     private var compassDegrees = 0f
+    private var currentPingMs = -1
+    private var hudHidden = false
+    private val netExecutor = Executors.newSingleThreadExecutor()
+
+    private val pingTicker = object : Runnable {
+        override fun run() {
+            if (!isRunning) return
+            netExecutor.execute {
+                val start = System.currentTimeMillis()
+                val ms = try {
+                    Socket().use { sock ->
+                        sock.connect(InetSocketAddress("1.1.1.1", 443), 1500)
+                    }
+                    (System.currentTimeMillis() - start).toInt().coerceAtLeast(1)
+                } catch (_: Exception) {
+                    -1
+                }
+                currentPingMs = ms
+            }
+            handler.postDelayed(this, 4000L)
+        }
+    }
 
     private val ticker = object : Runnable {
         override fun run() {
@@ -156,6 +183,7 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                     isRunning = true
                     Choreographer.getInstance().postFrameCallback(this)
                     handler.post(ticker)
+                    handler.post(pingTicker)
                     sensorManager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)?.let { sensor ->
                         sensorManager?.registerListener(this, sensor, SensorManager.SENSOR_DELAY_UI)
                     }
@@ -169,6 +197,8 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         isRunning = false
         Choreographer.getInstance().removeFrameCallback(this)
         handler.removeCallbacks(ticker)
+        handler.removeCallbacks(pingTicker)
+        netExecutor.shutdownNow()
         sensorManager?.unregisterListener(this)
         removeAllWindows()
         super.onDestroy()
@@ -344,8 +374,8 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         liveHudViews.clear()
         crosshairView = null
 
-        // Never draw gameplay HUD over the Atlas Menu or HUD Hub
-        if (splitMenuOverlay != null || hudHubOverlay != null) return
+        // Never draw gameplay HUD over the Atlas Menu or HUD Hub, or when Quick Hide HUD is active
+        if (splitMenuOverlay != null || hudHubOverlay != null || hudHidden) return
 
         val dm = resources.displayMetrics
         val screenW = dm.widthPixels
@@ -458,13 +488,19 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                 }
                 SimpleDateFormat(pattern, Locale.getDefault()).format(Date())
             }
+            "ping_display" -> if (currentPingMs > 0) "$currentPingMs ms" else "-- ms"
+            "server_display" -> {
+                val pingTxt = if (currentPingMs > 0) " (${currentPingMs}ms)" else ""
+                "Minecraft 1.26.71.1$pingTxt"
+            }
             "direction_hud" -> formatCompass(compassDegrees)
             "debug_menu" -> {
                 val am = getSystemService(ACTIVITY_SERVICE) as? ActivityManager
                 val mi = ActivityManager.MemoryInfo()
                 am?.getMemoryInfo(mi)
                 val availMb = mi.availMem / (1024 * 1024)
-                "Atlas Open · $currentFps FPS (${"%.1f".format(currentFrameMs)}ms)\nRAM Free: ${availMb}MB"
+                val pingTxt = if (currentPingMs > 0) "${currentPingMs}ms" else "--"
+                "Atlas Open · $currentFps FPS (${"%.1f".format(currentFrameMs)}ms) · Ping: $pingTxt\nRAM Free: ${availMb}MB · MC 1.26.71.1"
             }
             else -> def.hudPreviewText.ifBlank { translations.modName(def.id) }
         }
@@ -481,7 +517,7 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
     private fun updateLiveHudValues() {
         for ((id, tv) in liveHudViews) {
             val def = ModCatalog.byId[id] ?: continue
-            if (id in listOf("fps_display", "frame_time_display", "clock", "direction_hud", "debug_menu")) {
+            if (id in listOf("fps_display", "frame_time_display", "clock", "direction_hud", "debug_menu", "ping_display", "server_display")) {
                 tv.text = computeHudText(def)
             }
         }
@@ -684,7 +720,33 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             setShadowLayer(4f, 0f, 1f, Color.BLACK)
         }
         centerCol.addView(hint1, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(4) })
-        centerCol.addView(hint2)
+        centerCol.addView(hint2, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(12) })
+
+        // Quick-Action Bar (Quick Hide HUD + Auto GG / Command Hotkey copy)
+        val quickRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+        }
+        val hideHudBtn = makeHubButton(if (hudHidden) "👁 Show HUD" else "🚫 Hide HUD", false) {
+            hudHidden = !hudHidden
+            closeAllMenus()
+        }
+        val ggText = modState("auto_gg").stringSettings["text"]?.ifBlank { "gg" } ?: "gg"
+        val ggBtn = makeHubButton("Copy '$ggText'", false) {
+            val cm = getSystemService(CLIPBOARD_SERVICE) as? ClipboardManager
+            cm?.setPrimaryClip(ClipData.newPlainText("AtlasGG", ggText))
+            closeAllMenus()
+        }
+        val cmdText = modState("command_hotkey").stringSettings["command"]?.ifBlank { "/hub" } ?: "/hub"
+        val cmdBtn = makeHubButton("Copy '$cmdText'", false) {
+            val cm = getSystemService(CLIPBOARD_SERVICE) as? ClipboardManager
+            cm?.setPrimaryClip(ClipData.newPlainText("AtlasCmd", cmdText))
+            closeAllMenus()
+        }
+        quickRow.addView(hideHudBtn, LinearLayout.LayoutParams(dp(112), dp(34)).apply { rightMargin = dp(6) })
+        quickRow.addView(ggBtn, LinearLayout.LayoutParams(dp(96), dp(34)).apply { rightMargin = dp(6) })
+        quickRow.addView(cmdBtn, LinearLayout.LayoutParams(dp(106), dp(34)))
+        centerCol.addView(quickRow)
 
         root.addView(
             centerCol,

@@ -2,6 +2,7 @@ package com.atlasopen.client.ui
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
+import com.atlasopen.client.data.McpackGenerator
 import com.atlasopen.client.data.ModCatalog
 import com.atlasopen.client.data.ProfileRepository
 import com.atlasopen.client.data.TranslationManager
@@ -152,6 +153,19 @@ class AtlasViewModel(application: Application) : AndroidViewModel(application) {
 
     fun requestOverlayPermission() {
         MinecraftLauncher.requestOverlayPermission(getApplication())
+    }
+
+    fun applyVisualMcpack() {
+        val ctx = getApplication<Application>()
+        val result = McpackGenerator.generateAndImport(ctx, _uiState.value.currentProfile)
+        _uiState.update { ui ->
+            ui.copy(
+                statusBanner = result.fold(
+                    onSuccess = { "Đã xuất gói AtlasOpen_Visuals.mcpack sang Minecraft! Hãy bật trong Settings > Global Resources." },
+                    onFailure = { err -> err.message ?: "Không thể xuất gói .mcpack." }
+                )
+            )
+        }
     }
 
     fun launchMinecraft() {

@@ -224,6 +224,33 @@ fun HomeScreen(
             )
         }
 
+        // Apply Visual Mods (.mcpack) directly to Minecraft 1.26.71.1
+        Card(
+            colors = CardDefaults.cardColors(containerColor = AtlasSurface),
+            shape = RoundedCornerShape(14.dp)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = AtlasAccent)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Gói Visual Mod (.mcpack)", fontWeight = FontWeight.SemiBold, fontSize = 13.sp, color = AtlasTextPrimary)
+                    Text("Xuất Fullbright, Glint Color & Render Options trực tiếp vào Minecraft 1.26.71.1.", fontSize = 11.sp, color = AtlasTextSecondary)
+                }
+                FilledTonalButton(
+                    onClick = { viewModel.applyVisualMcpack() },
+                    shape = RoundedCornerShape(10.dp),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
+                ) {
+                    Text("Cài Pack", fontSize = 12.sp)
+                }
+            }
+        }
+
         // Safe Mode Toggle
         Card(
             colors = CardDefaults.cardColors(containerColor = AtlasSurface),
