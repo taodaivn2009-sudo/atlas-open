@@ -14,6 +14,8 @@ struct HookEntry {
 
 class HookManager {
 public:
+    static constexpr const char* TARGET_MC_VERSION = "1.26.71.1";
+
     static HookManager& instance();
 
     void setSafeMode(bool safeMode) { safeMode_ = safeMode; }

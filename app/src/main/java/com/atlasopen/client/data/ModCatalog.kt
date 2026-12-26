@@ -41,10 +41,10 @@ object ModCatalog {
             id = "cps_display",
             category = ModCategory.HUD,
             hasHud = true,
-            defaultEnabled = true,
+            defaultEnabled = false,
             defaultHudX = 0.03f,
             defaultHudY = 0.20f,
-            hudPreviewText = "12 | 8 CPS",
+            hudPreviewText = "0 | 0 CPS",
             settings = listOf(
                 Choice("mode", listOf("both", "left", "right"), "both", fallbackLabel = "Mode"),
                 Toggle("attacks_for_left", true, fallbackLabel = "Count Attacks as Left")
@@ -54,10 +54,10 @@ object ModCatalog {
             id = "coordinates_display",
             category = ModCategory.HUD,
             hasHud = true,
-            defaultEnabled = true,
+            defaultEnabled = false,
             defaultHudX = 0.03f,
             defaultHudY = 0.28f,
-            hudPreviewText = "X: 124  Y: 64  Z: -310"
+            hudPreviewText = "X: 0  Y: 64  Z: 0"
         ),
         ModDefinition(
             id = "ping_display",
@@ -93,7 +93,7 @@ object ModCatalog {
             id = "keystrokes",
             category = ModCategory.HUD,
             hasHud = true,
-            defaultEnabled = true,
+            defaultEnabled = false,
             defaultHudX = 0.82f,
             defaultHudY = 0.16f,
             hudPreviewText = "[W]\n[A][S][D]\n[SPACE]",

@@ -12,10 +12,13 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.media.AudioManager
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.provider.Settings
 import android.text.Editable
 import android.text.TextWatcher
@@ -29,7 +32,6 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.SeekBar
-import android.widget.Switch
 import android.widget.TextView
 import com.atlasopen.client.data.ModCatalog
 import com.atlasopen.client.data.ProfileRepository
@@ -46,11 +48,10 @@ import kotlin.math.roundToInt
 
 /**
  * Full Atlas Client-style in-game overlay:
- * 1) Floating draggable Atlas button
- * 2) Stage 1 HUD Hub (2x2 Client Settings / Profiles / Shaders / Skins & Geometry + drag-to-move HUD mods)
- * 3) Stage 2 Split-Pane Atlas Menu (2-column A-Z mod list + search on left, full mod/client settings on right)
- * 4) Live non-touchable HUD overlay during gameplay (FPS + 1% low, Frame Time, Clock, Compass Direction,
- *    Crosshair, Debug Menu, Keystrokes, and all enabled HUD widgets at their saved positions).
+ * - Zero HUD overlap when menu or HUD Hub is open
+ * - Custom Atlas royal-blue pill toggles (consistent across Samsung One UI / Xiaomi / Pixel)
+ * - Full 74-mod A-Z 2-column Split-Pane menu with all setting types (Toggle, Slider, Choice, Color, Text, Keybind)
+ * - Real UI click sounds + Haptics + Live FPS / 1% Low / Frame Time / Clock / Compass / Crosshair / Debug Menu
  */
 class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventListener {
 
@@ -61,14 +62,20 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         var isRunning: Boolean = false
             private set
 
-        private val COL_PANEL_BG = Color.parseColor("#EB1C1E22")
-        private val COL_PILL_BG = Color.parseColor("#CC2A2D33")
+        private val COL_PANEL_BG = Color.parseColor("#F01C1E22")
+        private val COL_PILL_BG = Color.parseColor("#D92A2D33")
         private val COL_PILL_STROKE = Color.parseColor("#FF3E424B")
         private val COL_BLUE = Color.parseColor("#FF5865F2")
+        private val COL_GRAY_OFF = Color.parseColor("#FF686C75")
         private val COL_LIGHT_BTN = Color.parseColor("#E6D4D7DD")
         private val COL_RED = Color.parseColor("#FFEF4444")
         private val COL_TEXT = Color.parseColor("#FFF3F4F6")
         private val COL_MUTED = Color.parseColor("#FF9CA3AF")
+
+        private val PRESET_COLORS = listOf(
+            0xFFFFFFFFL, 0xFF5865F2L, 0xFF38BDF8L, 0xFF34D399L,
+            0xFFFACC15L, 0xFFEF4444L, 0xFFA855F7L, 0xFF111827L
+        )
     }
 
     private enum class RightPaneMode {
@@ -80,13 +87,14 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
     private lateinit var translations: TranslationManager
     private lateinit var bundle: AtlasConfigBundle
     private var sensorManager: SensorManager? = null
+    private var audioManager: AudioManager? = null
+    private var vibrator: Vibrator? = null
 
     private var menuButtonView: View? = null
     private var liveHudLayer: FrameLayout? = null
     private var hudHubOverlay: FrameLayout? = null
     private var splitMenuOverlay: FrameLayout? = null
 
-    // Live HUD view references for real-time updates
     private val liveHudViews = mutableMapOf<String, TextView>()
     private var crosshairView: View? = null
 
@@ -97,10 +105,10 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
     private var modGridContainer: LinearLayout? = null
     private var rightPaneContainer: LinearLayout? = null
     private var rightHeaderTitle: TextView? = null
-    private var rightHeaderSwitch: Switch? = null
+    private var rightHeaderToggleSlot: FrameLayout? = null
     private var rightHeaderReset: TextView? = null
 
-    // Metrics
+    // Live metrics
     private val handler = Handler(Looper.getMainLooper())
     private var lastFrameNanos = 0L
     private var frameCount = 0
@@ -125,6 +133,9 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         repository = ProfileRepository(this)
         translations = TranslationManager(this)
         sensorManager = getSystemService(SENSOR_SERVICE) as? SensorManager
+        audioManager = getSystemService(AUDIO_SERVICE) as? AudioManager
+        @Suppress("DEPRECATION")
+        vibrator = getSystemService(VIBRATOR_SERVICE) as? Vibrator
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -201,6 +212,22 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
 
     private fun dp(v: Int): Int = (v * resources.displayMetrics.density).roundToInt()
 
+    private fun playUiFeedback() {
+        if (bundle.settings.uiClickSounds) {
+            runCatching { audioManager?.playSoundEffect(AudioManager.FX_KEY_CLICK) }
+        }
+        if (modState("haptics").enabled) {
+            runCatching {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    vibrator?.vibrate(VibrationEffect.createOneShot(18L, VibrationEffect.DEFAULT_AMPLITUDE))
+                } else {
+                    @Suppress("DEPRECATION")
+                    vibrator?.vibrate(18L)
+                }
+            }
+        }
+    }
+
     private fun overlayWindowType(): Int =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
@@ -231,7 +258,10 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             else p.copy(mods = p.mods + (modId to updated))
         }
         saveBundle(bundle.copy(profiles = updatedProfiles))
-        rebuildLiveHud()
+        // IMPORTANT: Only rebuild live gameplay HUD when NO menu is currently open!
+        if (splitMenuOverlay == null && hudHubOverlay == null) {
+            rebuildLiveHud()
+        }
     }
 
     private fun removeViewSafe(v: View?) {
@@ -256,10 +286,55 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         removeViewSafe(menuButtonView)
         liveHudLayer = null
         menuButtonView = null
-        rebuildLiveHud()
+        if (splitMenuOverlay == null && hudHubOverlay == null) {
+            rebuildLiveHud()
+        }
         if (bundle.settings.menuButton) {
             createFloatingAtlasButton()
         }
+    }
+
+    // ==================== CUSTOM ATLAS PILL TOGGLE (CONSISTENT ON ALL DEVICES) ====================
+    private fun createAtlasToggle(
+        initialChecked: Boolean,
+        onToggle: (Boolean) -> Unit
+    ): View {
+        var checked = initialChecked
+        val trackW = dp(42)
+        val trackH = dp(22)
+        val thumbSize = dp(16)
+        val pad = dp(3)
+
+        val trackBg = GradientDrawable().apply {
+            cornerRadius = (trackH / 2f)
+            setColor(if (checked) COL_BLUE else COL_GRAY_OFF)
+        }
+        val thumbView = View(this).apply {
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.WHITE)
+            }
+        }
+        val thumbLp = FrameLayout.LayoutParams(thumbSize, thumbSize).apply {
+            gravity = Gravity.CENTER_VERTICAL or (if (checked) Gravity.END else Gravity.START)
+            leftMargin = pad
+            rightMargin = pad
+        }
+
+        val container = FrameLayout(this).apply {
+            background = trackBg
+            layoutParams = LinearLayout.LayoutParams(trackW, trackH)
+            addView(thumbView, thumbLp)
+            setOnClickListener {
+                checked = !checked
+                playUiFeedback()
+                trackBg.setColor(if (checked) COL_BLUE else COL_GRAY_OFF)
+                thumbLp.gravity = Gravity.CENTER_VERTICAL or (if (checked) Gravity.END else Gravity.START)
+                thumbView.layoutParams = thumbLp
+                onToggle(checked)
+            }
+        }
+        return container
     }
 
     // ==================== LIVE GAMEPLAY HUD OVERLAY ====================
@@ -269,6 +344,9 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         liveHudViews.clear()
         crosshairView = null
 
+        // Never draw gameplay HUD over the Atlas Menu or HUD Hub
+        if (splitMenuOverlay != null || hudHubOverlay != null) return
+
         val dm = resources.displayMetrics
         val screenW = dm.widthPixels
         val screenH = dm.heightPixels
@@ -276,9 +354,8 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         val root = FrameLayout(this)
         val enabledHudMods = ModCatalog.allMods.filter { it.hasHud && modState(it.id).enabled }
 
-        // Watermark if enabled
         if (!bundle.settings.disableWatermark) {
-            val wm = makeHudTextView("ATLAS OPEN", Color.parseColor("#5865F2"), 0.85f, 1.0f, true)
+            val wm = makeHudTextView("ATLAS OPEN", COL_BLUE, 0.85f, 1.0f, true)
             val lp = FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT,
                 FrameLayout.LayoutParams.WRAP_CONTENT
@@ -289,7 +366,6 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             root.addView(wm, lp)
         }
 
-        // Crosshair mod
         if (modState("crosshair").enabled) {
             val cross = TextView(this).apply {
                 text = "+"
@@ -306,7 +382,6 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             root.addView(cross, lp)
         }
 
-        // Render all enabled HUD mods at their saved X/Y coordinates
         for (def in enabledHudMods) {
             val st = modState(def.id)
             val tv = makeHudTextView(
@@ -469,8 +544,8 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                 }
                 MotionEvent.ACTION_UP -> {
                     if (!moved) {
-                        if (splitMenuOverlay != null) closeAllMenus()
-                        else if (hudHubOverlay != null) closeAllMenus()
+                        playUiFeedback()
+                        if (splitMenuOverlay != null || hudHubOverlay != null) closeAllMenus()
                         else openHudHubOverlay()
                     }
                     true
@@ -488,15 +563,19 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         removeViewSafe(hudHubOverlay)
         splitMenuOverlay = null
         hudHubOverlay = null
+        menuButtonView?.visibility = View.VISIBLE
         rebuildLiveHud()
     }
 
-    // ==================== STAGE 1: ATLAS HUD HUB (SCREENSHOT 1) ====================
+    // ==================== STAGE 1: ATLAS HUD HUB ====================
     private fun openHudHubOverlay() {
-        closeAllMenus()
-        // Temporarily hide non-interactive HUD layer so draggable HUD items replace it cleanly
+        removeViewSafe(splitMenuOverlay)
+        removeViewSafe(hudHubOverlay)
         removeViewSafe(liveHudLayer)
+        splitMenuOverlay = null
+        hudHubOverlay = null
         liveHudLayer = null
+        menuButtonView?.visibility = View.GONE
 
         val dm = resources.displayMetrics
         val screenW = dm.widthPixels
@@ -506,7 +585,6 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             setBackgroundColor(Color.argb(75, 0, 0, 0))
         }
 
-        // Top-right "Close" button matching Screenshot 1
         val closeBtn = TextView(this).apply {
             text = translations.get("generic.close", "Close")
             setTextColor(Color.WHITE)
@@ -518,7 +596,10 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                 cornerRadius = dp(10).toFloat()
                 setStroke(dp(1), COL_BLUE)
             }
-            setOnClickListener { closeAllMenus() }
+            setOnClickListener {
+                playUiFeedback()
+                closeAllMenus()
+            }
         }
         root.addView(
             closeBtn,
@@ -532,12 +613,10 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             }
         )
 
-        // Center 2x2 Atlas Hub Buttons + Hint Text
         val centerCol = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
         }
-
         val row1 = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
@@ -547,7 +626,7 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             gravity = Gravity.CENTER
         }
 
-        val btnW = dp(158)
+        val btnW = dp(160)
         val btnH = dp(42)
 
         val clientSettingsBtn = makeHubButton(
@@ -616,7 +695,7 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             )
         )
 
-        // Draggable enabled HUD widgets right over Minecraft!
+        // Draggable enabled HUD widgets
         val enabledHudMods = ModCatalog.allMods.filter { it.hasHud && modState(it.id).enabled }
         for (def in enabledHudMods) {
             val st = modState(def.id)
@@ -628,7 +707,7 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                 mcFont = st.hud.minecraftFont
             ).apply {
                 background = GradientDrawable().apply {
-                    setColor(Color.argb(200, 20, 22, 28))
+                    setColor(Color.argb(210, 20, 22, 28))
                     cornerRadius = dp(6).toFloat()
                     setStroke(dp(1), COL_BLUE)
                 }
@@ -673,7 +752,8 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                             val nx = lp.leftMargin.toFloat() / screenW.coerceAtLeast(1)
                             val ny = lp.topMargin.toFloat() / screenH.coerceAtLeast(1)
                             updateMod(def.id) { cur -> cur.copy(hud = cur.hud.copy(x = nx, y = ny)) }
-                        } else if (System.currentTimeMillis() - downTime >= 350L) {
+                        } else if (System.currentTimeMillis() - downTime >= 300L) {
+                            playUiFeedback()
                             selectedModId = def.id
                             rightPaneMode = RightPaneMode.MOD_SETTINGS
                             openSplitMenuOverlay()
@@ -708,26 +788,31 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                 setColor(if (highlighted) COL_BLUE else COL_LIGHT_BTN)
                 cornerRadius = dp(10).toFloat()
             }
-            setOnClickListener { onClick() }
+            setOnClickListener {
+                playUiFeedback()
+                onClick()
+            }
         }
     }
 
-    // ==================== STAGE 2: ATLAS SPLIT-PANE MENU (SCREENSHOTS 2-6) ====================
+    // ==================== STAGE 2: ATLAS SPLIT-PANE MENU ====================
     private fun openSplitMenuOverlay() {
         removeViewSafe(hudHubOverlay)
         removeViewSafe(splitMenuOverlay)
+        removeViewSafe(liveHudLayer)
         hudHubOverlay = null
         splitMenuOverlay = null
+        liveHudLayer = null
+        menuButtonView?.visibility = View.GONE
 
         val dm = resources.displayMetrics
         val panelW = (dm.widthPixels * 0.90f).roundToInt()
         val panelH = (dm.heightPixels * 0.85f).roundToInt()
 
         val backdrop = FrameLayout(this).apply {
-            setBackgroundColor(Color.argb(125, 10, 12, 16))
+            setBackgroundColor(Color.argb(135, 10, 12, 16))
         }
 
-        // Main Atlas Dark Charcoal Split Panel
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             background = GradientDrawable().apply {
@@ -737,13 +822,12 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             }
         }
 
-        // ---------- LEFT PANE (60%) ----------
+        // ---------- LEFT PANE (59%) ----------
         val leftPane = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(14), dp(12), dp(12), dp(12))
         }
 
-        // Left Header: [A] Atlas Open [Search modules...]
         val leftHeader = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -790,7 +874,6 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             bottomMargin = dp(10)
         })
 
-        // Thin horizontal divider
         leftPane.addView(View(this).apply {
             setBackgroundColor(COL_PILL_STROKE)
         }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(1)).apply {
@@ -803,16 +886,14 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         modScroll.addView(gridCol)
         leftPane.addView(modScroll, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
 
-        // Vertical Divider
         val vDivider = View(this).apply { setBackgroundColor(COL_PILL_STROKE) }
 
-        // ---------- RIGHT PANE (40%) ----------
+        // ---------- RIGHT PANE (41%) ----------
         val rightPane = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(14), dp(12), dp(14), dp(12))
         }
 
-        // Right Header: [Reset] [Switch?] [Title] [X]
         val rightHeader = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -828,6 +909,7 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                 setStroke(dp(1), COL_RED)
             }
             setOnClickListener {
+                playUiFeedback()
                 selectedModId?.let { id ->
                     ModCatalog.byId[id]?.let { def ->
                         updateMod(id) { repository.defaultStateFor(def) }
@@ -837,8 +919,8 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                 }
             }
         }
-        val headerSwitch = Switch(this).apply {
-            visibility = View.GONE
+        val toggleSlot = FrameLayout(this).apply {
+            setPadding(dp(8), 0, 0, 0)
         }
         val headerTitle = TextView(this).apply {
             text = translations.get("menu.client_settings", "Client Settings")
@@ -852,14 +934,17 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             setTextColor(COL_TEXT)
             textSize = 18f
             setPadding(dp(10), dp(2), dp(4), dp(2))
-            setOnClickListener { closeAllMenus() }
+            setOnClickListener {
+                playUiFeedback()
+                closeAllMenus()
+            }
         }
         rightHeaderReset = resetBtn
-        rightHeaderSwitch = headerSwitch
+        rightHeaderToggleSlot = toggleSlot
         rightHeaderTitle = headerTitle
 
         rightHeader.addView(resetBtn)
-        rightHeader.addView(headerSwitch)
+        rightHeader.addView(toggleSlot)
         rightHeader.addView(headerTitle, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         rightHeader.addView(closeX)
 
@@ -918,9 +1003,7 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         val cols = if (bundle.settings.menuLayout == "list") 1 else 2
         var i = 0
         while (i < sortedMods.size) {
-            val row = LinearLayout(this).apply {
-                orientation = LinearLayout.HORIZONTAL
-            }
+            val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             for (c in 0 until cols) {
                 val idx = i + c
                 if (idx < sortedMods.size) {
@@ -951,13 +1034,14 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         val pill = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(8), dp(4), dp(10), dp(4))
+            setPadding(dp(10), dp(4), dp(10), dp(4))
             background = GradientDrawable().apply {
                 setColor(COL_PILL_BG)
                 cornerRadius = dp(12).toFloat()
                 setStroke(dp(1), if (isSelected) COL_BLUE else COL_PILL_STROKE)
             }
             setOnClickListener {
+                playUiFeedback()
                 selectedModId = def.id
                 rightPaneMode = RightPaneMode.MOD_SETTINGS
                 populateModGrid()
@@ -965,16 +1049,10 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             }
         }
 
-        val sw = Switch(this).apply {
-            isChecked = st.enabled
-            thumbTintList = ColorStateList.valueOf(Color.WHITE)
-            trackTintList = ColorStateList.valueOf(if (st.enabled) COL_BLUE else Color.parseColor("#FF6B7280"))
-            setOnCheckedChangeListener { _, checked ->
-                trackTintList = ColorStateList.valueOf(if (checked) COL_BLUE else Color.parseColor("#FF6B7280"))
-                updateMod(def.id) { it.copy(enabled = checked) }
-                if (selectedModId == def.id && rightPaneMode == RightPaneMode.MOD_SETTINGS) {
-                    rightHeaderSwitch?.isChecked = checked
-                }
+        val toggle = createAtlasToggle(st.enabled) { checked ->
+            updateMod(def.id) { it.copy(enabled = checked) }
+            if (selectedModId == def.id && rightPaneMode == RightPaneMode.MOD_SETTINGS) {
+                populateRightPane()
             }
         }
 
@@ -983,7 +1061,7 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             setTextColor(COL_TEXT)
             textSize = 12.5f
             maxLines = 1
-            setPadding(dp(6), 0, dp(4), 0)
+            setPadding(dp(10), 0, dp(4), 0)
         }
 
         val chevron = TextView(this).apply {
@@ -992,7 +1070,7 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             textSize = 18f
         }
 
-        pill.addView(sw)
+        pill.addView(toggle)
         pill.addView(nameTv, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         pill.addView(chevron)
         return pill
@@ -1001,6 +1079,7 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
     private fun populateRightPane() {
         val container = rightPaneContainer ?: return
         container.removeAllViews()
+        rightHeaderToggleSlot?.removeAllViews()
 
         when (rightPaneMode) {
             RightPaneMode.MOD_SETTINGS -> {
@@ -1010,20 +1089,11 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
 
                 rightHeaderReset?.visibility = View.VISIBLE
                 rightHeaderTitle?.text = translations.modName(id)
-                rightHeaderSwitch?.apply {
-                    visibility = View.VISIBLE
-                    setOnCheckedChangeListener(null)
-                    isChecked = st.enabled
-                    thumbTintList = ColorStateList.valueOf(Color.WHITE)
-                    trackTintList = ColorStateList.valueOf(if (st.enabled) COL_BLUE else Color.parseColor("#FF6B7280"))
-                    setOnCheckedChangeListener { _, checked ->
-                        trackTintList = ColorStateList.valueOf(if (checked) COL_BLUE else Color.parseColor("#FF6B7280"))
-                        updateMod(id) { it.copy(enabled = checked) }
-                        populateModGrid()
-                    }
-                }
+                rightHeaderToggleSlot?.addView(createAtlasToggle(st.enabled) { checked ->
+                    updateMod(id) { it.copy(enabled = checked) }
+                    populateModGrid()
+                })
 
-                // Mod description
                 val desc = translations.modDesc(id)
                 if (desc.isNotBlank()) {
                     container.addView(TextView(this).apply {
@@ -1064,11 +1134,29 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                                 populateRightPane()
                             })
                         }
-                        else -> Unit
+                        is ModSettingDef.Color -> {
+                            val curColor = st.colorSettings[setting.key] ?: setting.defaultArgb
+                            container.addView(makeColorPickerRow(label, curColor) { picked ->
+                                updateMod(id) { cur -> cur.copy(colorSettings = cur.colorSettings + (setting.key to picked)) }
+                                populateRightPane()
+                            })
+                        }
+                        is ModSettingDef.Keybind -> {
+                            val code = st.intSettings[setting.key] ?: setting.defaultKeyCode
+                            container.addView(makeKeybindRow(label, code) { nextCode ->
+                                updateMod(id) { cur -> cur.copy(intSettings = cur.intSettings + (setting.key to nextCode)) }
+                                populateRightPane()
+                            })
+                        }
+                        is ModSettingDef.Text -> {
+                            val curText = st.stringSettings[setting.key] ?: setting.defaultValue
+                            container.addView(makeTextInputRow(label, curText) { v ->
+                                updateMod(id) { cur -> cur.copy(stringSettings = cur.stringSettings + (setting.key to v)) }
+                            })
+                        }
                     }
                 }
 
-                // Shared HUD sliders
                 if (def.hasHud) {
                     container.addView(makeSettingSlider("HUD Scale", st.hud.scale, 0.5f, 2.0f, "x") { v ->
                         updateMod(id) { cur -> cur.copy(hud = cur.hud.copy(scale = v)) }
@@ -1084,7 +1172,6 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
 
             RightPaneMode.CLIENT_SETTINGS -> {
                 rightHeaderReset?.visibility = View.GONE
-                rightHeaderSwitch?.visibility = View.GONE
                 rightHeaderTitle?.text = translations.get("menu.client_settings", "Client Settings")
 
                 val s = bundle.settings
@@ -1112,7 +1199,6 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                 })
                 container.addView(makeSettingSlider("Atlas UI Scale", s.uiScale, 0.7f, 1.4f, "") { v ->
                     saveBundle(bundle.copy(settings = bundle.settings.copy(uiScale = v)))
-                    rebuildLiveHud()
                 })
                 container.addView(makeSettingSlider("Atlas menu button opacity", s.menuButtonOpacity, 0.25f, 1.0f, "") { v ->
                     saveBundle(bundle.copy(settings = bundle.settings.copy(menuButtonOpacity = v)))
@@ -1120,13 +1206,11 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                 })
                 container.addView(makeSettingToggle("Disable Watermark", s.disableWatermark) { v ->
                     saveBundle(bundle.copy(settings = bundle.settings.copy(disableWatermark = v)))
-                    rebuildLiveHud()
                 })
                 container.addView(makeSettingToggle("Performance Mode", s.performanceMode) { v ->
                     saveBundle(bundle.copy(settings = bundle.settings.copy(performanceMode = v)))
                 })
 
-                // Stop overlay button
                 val stopBtn = TextView(this).apply {
                     text = "Hide Atlas Overlay"
                     setTextColor(COL_RED)
@@ -1147,7 +1231,6 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
 
             RightPaneMode.PROFILES -> {
                 rightHeaderReset?.visibility = View.GONE
-                rightHeaderSwitch?.visibility = View.GONE
                 rightHeaderTitle?.text = translations.get("menu.profiles", "Profiles")
 
                 for (p in bundle.profiles) {
@@ -1162,10 +1245,10 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                             cornerRadius = dp(10).toFloat()
                         }
                         setOnClickListener {
+                            playUiFeedback()
                             saveBundle(bundle.copy(activeProfile = p.name))
                             populateModGrid()
                             populateRightPane()
-                            rebuildLiveHud()
                         }
                     }
                     container.addView(row, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
@@ -1176,7 +1259,6 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
 
             RightPaneMode.SHADERS -> {
                 rightHeaderReset?.visibility = View.GONE
-                rightHeaderSwitch?.visibility = View.GONE
                 rightHeaderTitle?.text = translations.get("menu.shaders", "Shaders")
 
                 container.addView(makeSettingToggle(
@@ -1189,7 +1271,6 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
 
             RightPaneMode.SKINS -> {
                 rightHeaderReset?.visibility = View.GONE
-                rightHeaderSwitch?.visibility = View.GONE
                 rightHeaderTitle?.text = translations.get("menu.skins", "Skins & Geometry")
 
                 container.addView(makeSettingToggle(
@@ -1206,24 +1287,16 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, dp(4), 0, dp(8))
+            setPadding(0, dp(4), 0, dp(10))
         }
-        val sw = Switch(this).apply {
-            isChecked = initial
-            thumbTintList = ColorStateList.valueOf(Color.WHITE)
-            trackTintList = ColorStateList.valueOf(if (initial) COL_BLUE else Color.parseColor("#FF6B7280"))
-            setOnCheckedChangeListener { _, checked ->
-                trackTintList = ColorStateList.valueOf(if (checked) COL_BLUE else Color.parseColor("#FF6B7280"))
-                onChange(checked)
-            }
-        }
+        val toggle = createAtlasToggle(initial, onChange)
         val tv = TextView(this).apply {
             text = label
             setTextColor(COL_TEXT)
             textSize = 12.5f
-            setPadding(dp(8), 0, 0, 0)
+            setPadding(dp(10), 0, 0, 0)
         }
-        row.addView(sw)
+        row.addView(toggle)
         row.addView(tv, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         return row
     }
@@ -1241,11 +1314,11 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             orientation = LinearLayout.VERTICAL
             setPadding(0, dp(4), 0, dp(10))
         }
-        val titleTv = TextView(this).apply {
+        col.addView(TextView(this).apply {
             text = label
             setTextColor(COL_TEXT)
             textSize = 12.5f
-        }
+        })
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -1279,10 +1352,9 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
             })
         }
         row.addView(seek, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        row.addView(valBox, LinearLayout.LayoutParams(dp(56), LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+        row.addView(valBox, LinearLayout.LayoutParams(dp(58), LinearLayout.LayoutParams.WRAP_CONTENT).apply {
             leftMargin = dp(6)
         })
-        col.addView(titleTv)
         col.addView(row)
         return col
     }
@@ -1318,13 +1390,113 @@ class AtlasOverlayService : Service(), Choreographer.FrameCallback, SensorEventL
                     setColor(if (isSel) COL_BLUE else COL_LIGHT_BTN)
                     cornerRadius = dp(8).toFloat()
                 }
-                setOnClickListener { onSelect(opt) }
+                setOnClickListener {
+                    playUiFeedback()
+                    onSelect(opt)
+                }
             }
             row.addView(chip, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
                 rightMargin = dp(6)
             })
         }
         col.addView(row)
+        return col
+    }
+
+    private fun makeColorPickerRow(label: String, selectedArgb: Long, onPick: (Long) -> Unit): View {
+        val col = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(4), 0, dp(10))
+        }
+        col.addView(TextView(this).apply {
+            text = label
+            setTextColor(COL_TEXT)
+            textSize = 12.5f
+        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+            bottomMargin = dp(6)
+        })
+        val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        for (argb in PRESET_COLORS) {
+            val isSel = argb == selectedArgb
+            val dot = View(this).apply {
+                background = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(argb.toInt())
+                    setStroke(if (isSel) dp(2) else dp(1), if (isSel) COL_BLUE else Color.GRAY)
+                }
+                setOnClickListener {
+                    playUiFeedback()
+                    onPick(argb)
+                }
+            }
+            row.addView(dot, LinearLayout.LayoutParams(dp(24), dp(24)).apply { rightMargin = dp(8) })
+        }
+        col.addView(row)
+        return col
+    }
+
+    private fun makeKeybindRow(label: String, keyCode: Int, onChange: (Int) -> Unit): View {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(4), 0, dp(10))
+        }
+        val tv = TextView(this).apply {
+            text = "$label: ${if (keyCode == 0) "None" else "Key #$keyCode"}"
+            setTextColor(COL_TEXT)
+            textSize = 12.5f
+        }
+        val btn = TextView(this).apply {
+            text = translations.get("menu.change_key", "Change Key")
+            setTextColor(Color.WHITE)
+            textSize = 12f
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(dp(12), dp(6), dp(12), dp(6))
+            background = GradientDrawable().apply {
+                setColor(COL_BLUE)
+                cornerRadius = dp(8).toFloat()
+            }
+            setOnClickListener {
+                playUiFeedback()
+                onChange(if (keyCode == 0) 31 else 0)
+            }
+        }
+        row.addView(tv, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+        row.addView(btn)
+        return row
+    }
+
+    private fun makeTextInputRow(label: String, initial: String, onChange: (String) -> Unit): View {
+        val col = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(0, dp(4), 0, dp(10))
+        }
+        col.addView(TextView(this).apply {
+            text = label
+            setTextColor(COL_TEXT)
+            textSize = 12.5f
+        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+            bottomMargin = dp(4)
+        })
+        val edit = EditText(this).apply {
+            setText(initial)
+            setTextColor(COL_TEXT)
+            textSize = 12.5f
+            isSingleLine = true
+            setPadding(dp(10), dp(6), dp(10), dp(6))
+            background = GradientDrawable().apply {
+                setColor(Color.parseColor("#FF2D3037"))
+                cornerRadius = dp(8).toFloat()
+            }
+            addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    onChange(s?.toString().orEmpty())
+                }
+                override fun afterTextChanged(s: Editable?) = Unit
+            })
+        }
+        col.addView(edit, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(36)))
         return col
     }
 }
